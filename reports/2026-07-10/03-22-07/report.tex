@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\title{EvoPINN: PINN Optimizer Comparison}
+\author{EvoPINN automated evaluation}
+\date{2026-07-10 03:22 UTC}
+\begin{document}
+\maketitle
+\section{Overview}
+This report compares all PINN training methods in two views: a \textbf{single-solution comparison} (one representative solution per method; MOEAs use the knee point of the final Pareto set) and a \textbf{multi-solution comparison} (Pareto-front quality metrics for MOEAs; SOO methods appear with $|P|=1$ and non-applicable front scores). Table entries are means over independent random seeds per method.
+\section{Problem setup and PINN task}\label{sec:problem-setup}
+\textbf{Task.} For each spatio-temporal PDE below, approximate the solution $u(x,t)$ with a neural network $\hat{u}_\theta(x,t)$. Training minimizes physics-informed losses on collocation samples (\S\ref{sec:training-losses}). Optimizers either minimize a scalar sum (SOO) or a three-objective vector (MOO) over network weights~$\theta$.
+\subsection{Network architecture}
+The surrogate is a fully connected \textbf{MLP}: input $(t,x)\in\mathbb{R}^2$, hidden width $w$, depth $L$ hidden layers, $\tanh$ activations, linear output $u\in\mathbb{R}$. Main experiments use $w=20$, $L=3$ (layer sizes $2 \to 20 \to 20 \to 20 \to 1$).
+This yields \textbf{921 trainable parameters}. Evolutionary methods optimize the flattened weight vector $\theta \in \mathbb{R}^d$; gradient methods update $\theta$ by automatic differentiation and first-order optimizers.
+\subsection{Collocation and data}
+Collocation draws uniform samples on $[0,1.0] \times [-1,1]$: 256 domain, 128 boundary, and 128 initial points per batch. Loss weights on PDE, IC, and BC terms are all~$1$.
+\subsection{PDE problems}
+\subsubsection{Allen--Cahn 1D}
+\begin{itemize}
+\item \textbf{PDE:} $u_t - \varepsilon^2 u_{xx} + 5u^3 - 5u = 0$ on $t \in [0,1]$, $x \in [-1,1]$.
+\item \textbf{Parameter:} $\varepsilon = 0.01$.
+\item \textbf{IC:} $u(x,0) = x^2 \cos(\pi x)$.
+\item \textbf{BC:} Dirichlet $u(t,-1)=u(t,1)=-1$.
+\item \textbf{Reference:} None (Rel.\ $L_2$ not reported).
+\end{itemize}
+\subsubsection{Burgers 1D}
+\begin{itemize}
+\item \textbf{PDE:} $u_t + u\,u_x - \nu\,u_{xx} = 0$ on $t \in [0,1]$, $x \in [-1,1]$.
+\item \textbf{Parameter:} $\nu = 0.003183\ldots$ (viscosity).
+\item \textbf{IC:} $u(x,0) = -\sin(\pi x)$.
+\item \textbf{BC:} Dirichlet $u(t,-1)=u(t,1)=0$.
+\item \textbf{Reference:} Closed-form decaying sine (used for Rel.\ $L_2$).
+\end{itemize}
+\subsection{Optimization budget and methods}
+Fair comparison uses up to \textbf{6400} function evaluations. Gradient SOO (Adam, NGD, ssBFGS): \textbf{6400} steps. EA/MOO: \textbf{100} generations/steps with population \textbf{64}. Methods compared: SOO/GD (Adam, NGD, ssBFGS), SOO/EA (CMA-ES, Open-ES, DE, GA, PSO), MOO/EA (NSGA-II, NSGA-III, MOPSO-CD). Each setting is run with seeds $0,1,2$.
+Evolutionary MOO runs use decision bounds $[-2,2]^d$; SOO EA uses the same search box where applicable.
+\section{Training losses and objectives}\label{sec:training-losses}
+Every run uses the same three physics-informed loss terms on a collocation batch. Table~\ref{tab:loss-terms} defines the symbols used in later tables.
+\begin{table}[ht]
+\centering
+\caption{PINN loss terms (unit weights in all configs).}
+\label{tab:loss-terms}
+\begin{tabular}{ll}
+\toprule Symbol & Definition \\
+\midrule
+$\mathcal{L}_{\mathrm{pde}}$ & Mean-squared PDE residual on interior $(x,t)$ samples \\
+$\mathcal{L}_{\mathrm{ic}}$ & Mean-squared initial-condition error on $t=0$ \\
+$\mathcal{L}_{\mathrm{bc}}$ & Mean-squared Dirichlet boundary error \\
+$\mathcal{L}_{\mathrm{total}}$ & $\mathcal{L}_{\mathrm{pde}} + \mathcal{L}_{\mathrm{ic}} + \mathcal{L}_{\mathrm{bc}}$ (weighted sum with unit weights) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{What optimizers minimize during training}
+\textbf{SOO} methods minimize one scalar over $\theta$. Gradient trainers (Adam, NGD, ssBFGS) minimize $\mathcal{L}_{\mathrm{total}}$ by gradient descent. Evolutionary SOO (CMA-ES, Open-ES, DE, GA, PSO) minimize the same sum $\mathcal{L}_{\mathrm{pde}} + \mathcal{L}_{\mathrm{ic}} + \mathcal{L}_{\mathrm{bc}}$ on a fixed batch via the flattened vector~$\theta$.
+
+\textbf{MOO} methods (NSGA-II, NSGA-III, MOPSO-CD) treat the vector $\mathbf{f}(\theta) = (\mathcal{L}_{\mathrm{pde}}, \mathcal{L}_{\mathrm{ic}}, \mathcal{L}_{\mathrm{bc}})$ as three competing objectives and return a Pareto set (no scalarization during search).
+\subsection{What the comparison tables report}
+Columns $\mathcal{L}_{\mathrm{pde}}$, $\mathcal{L}_{\mathrm{ic}}$, $\mathcal{L}_{\mathrm{bc}}$, and $\mathcal{L}_{\mathrm{total}}$ in \S\ref{sec:single-solution} are \emph{post-training} diagnostics on a fresh evaluation batch (not necessarily the training batch). Lower is better. For MOO runs, the single-solution row uses the \textbf{knee} point on the final Pareto front; \S\ref{sec:multi-solution} scores full-front quality.
+
+\textbf{Rel.\ $L_2$} is \emph{not} a training loss: when a reference $u_{\mathrm{ref}}$ exists (Burgers only), it reports $\|\hat{u}-u_{\mathrm{ref}}\|_2 / \|u_{\mathrm{ref}}\|_2$ on a fixed $(t,x)$ grid. Allen--Cahn has no reference ($\text{---}$).
+\section{Single-solution comparison}\label{sec:single-solution}
+Per-method means over seeds. SOO: best training solution; MOO: knee point on the final Pareto set. Loss columns match Table~\ref{tab:loss-terms}. Lower $\mathcal{L}_{\mathrm{total}}$ and Rel.\ $L_2$ are better.
+\subsection{Allen--Cahn 1D}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule Method & Seeds & Evals & $\mathcal{L}_{\mathrm{total}}$ & Rel.\ $L_2$ & $\mathcal{L}_{\mathrm{pde}}$ & $\mathcal{L}_{\mathrm{ic}}$ & $\mathcal{L}_{\mathrm{bc}}$ \\
+\midrule
+NGD & 3 & 6.400e+03 & 1.204e-09 & -- & 7.332e-10 & 3.009e-10 & 1.695e-10 \\
+Adam & 3 & 6.400e+03 & 0.0017 & -- & 1.881e-04 & 0.0013 & 2.005e-04 \\
+PSO & 3 & 6.400e+03 & 0.3510 & -- & 0.2256 & 0.0917 & 0.0337 \\
+GA (UC+GM) & 3 & 6.400e+03 & 0.7061 & -- & 0.2758 & 0.3374 & 0.0929 \\
+DE & 3 & 6.400e+03 & 0.7093 & -- & 0.2191 & 0.2909 & 0.1992 \\
+CMA-ES & 3 & 6.400e+03 & 0.8117 & -- & 0.0361 & 0.7751 & 3.838e-04 \\
+GA (SBX+PM) & 3 & 6.464e+03 & 2.7786 & -- & 1.9820 & 0.3237 & 0.4729 \\
+Open-ES & 3 & 6.400e+03 & 7.4453 & -- & 5.5388 & 0.6753 & 1.2312 \\
+MOPSO-CD & 3 & 6.400e+03 & 420.7898 & -- & 420.0600 & 0.5616 & 0.1681 \\
+NSGA-III & 3 & 6.400e+03 & 1.030e+03 & -- & 1.030e+03 & 0.1055 & 0.4809 \\
+NSGA-II & 3 & 6.400e+03 & 4.280e+03 & -- & 4.279e+03 & 0.2934 & 1.3149 \\
+ssBFGS & 3 & 6.400e+03 & 9.888e+15 & -- & 9.888e+15 & 4.364e+04 & 8.978e+04 \\
+\bottomrule
+\end{tabular}%
+}
+\subsection{Burgers 1D}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule Method & Seeds & Evals & $\mathcal{L}_{\mathrm{total}}$ & Rel.\ $L_2$ & $\mathcal{L}_{\mathrm{pde}}$ & $\mathcal{L}_{\mathrm{ic}}$ & $\mathcal{L}_{\mathrm{bc}}$ \\
+\midrule
+NSGA-II & 4 & 6.400e+03 & 7.4004 & 0.8608 & 6.2036 & 0.0593 & 1.1375 \\
+MOPSO-CD & 3 & 6.400e+03 & 13.2360 & 1.4241 & 11.0588 & 0.0550 & 2.1221 \\
+NSGA-III & 2 & 6.400e+03 & 16.6489 & 1.3897 & 15.3946 & 0.2296 & 1.0247 \\
+\bottomrule
+\end{tabular}%
+}
+\section{Multi-solution comparison}\label{sec:multi-solution}
+Pareto-front quality for $(\mathcal{L}_{\mathrm{pde}}, \mathcal{L}_{\mathrm{ic}}, \mathcal{L}_{\mathrm{bc}})$ (MOO Pareto sets; SOO single solutions with $|P|=1$). HV is hypervolume (higher is better); IGD and spacing use the same reference front built from the union of all MOO runs on each problem (lower is better). Table values are means over seeds.
+\subsection{Allen--Cahn 1D}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule Method & Seeds & $|P|$ & HV$_{2d}$ & Rel.\ HV & HV$_{3d}$ & IGD & Spacing & Evals \\
+\midrule
+Adam & 3 & 1.0 & 2.542e-09 & 0.9996 & 6.866e+04 & 687.6302 & 0.0000 & 6.400e+03 \\
+CMA-ES & 3 & 1.0 & 2.767e-04 & 1.0000 & 1.436e+04 & 687.6683 & 0.0000 & 6.400e+03 \\
+DE & 3 & 1.0 & 5.786e-04 & 1.0000 & 4.599e+04 & 687.4195 & 0.0000 & 6.400e+03 \\
+GA (UC+GM) & 3 & 1.0 & 4.498e-04 & 1.0000 & 4.393e+04 & 687.4321 & 0.0000 & 6.400e+03 \\
+GA (SBX+PM) & 3 & 1.0 & 0.0039 & 1.0000 & 4.090e+04 & 687.3930 & 0.0000 & 6.464e+03 \\
+MOPSO-CD & 3 & 23.0 & 5.942e+03 & 0.9990 & 1.301e+04 & 601.1908 & 249.8890 & 6.400e+03 \\
+NGD & 3 & 1.0 & 1.000e-12 & 0.5000 & 6.875e+04 & 687.6306 & 0.0000 & 6.400e+03 \\
+NSGA-II & 3 & 59.3 & 5.654e+03 & 0.9963 & 2.758e+04 & 456.8608 & 54.7284 & 6.400e+03 \\
+NSGA-III & 3 & 10.3 & 600.2626 & 0.9761 & 1.194e+03 & 621.9555 & 287.2910 & 6.400e+03 \\
+Open-ES & 3 & 1.0 & 0.0418 & 1.0000 & 2.199e+04 & 689.2448 & 0.0000 & 6.400e+03 \\
+PSO & 3 & 1.0 & 2.006e-04 & 1.0000 & 6.190e+04 & 687.4638 & 0.0000 & 6.400e+03 \\
+ssBFGS & 3 & 1.0 & 1.295e+19 & 1.0000 & 1.513e+04 & 9.888e+15 & 0.0000 & 6.400e+03 \\
+\bottomrule
+\end{tabular}%
+}
+\subsection{Burgers 1D}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule Method & Seeds & $|P|$ & HV$_{2d}$ & Rel.\ HV & HV$_{3d}$ & IGD & Spacing & Evals \\
+\midrule
+MOPSO-CD & 3 & 31.7 & 6.2453 & 0.9188 & 28.5500 & 0.3319 & 1.3313 & 6.400e+03 \\
+NSGA-II & 4 & 64.0 & 6.3660 & 0.9625 & 14.7949 & 0.1776 & 0.1358 & 6.400e+03 \\
+NSGA-III & 2 & 15.0 & 10.2562 & 0.9311 & 11.6366 & 0.5755 & 1.8321 & 6.400e+03 \\
+\bottomrule
+\end{tabular}%
+}
+\section{Reproducibility}
+Each experiment is defined by a YAML config (random seed, optimizer, problem, and budget). Per-seed metrics are aggregated in the comparison table; MOO runs also store Pareto objective vectors alongside each result directory.
+\end{document}

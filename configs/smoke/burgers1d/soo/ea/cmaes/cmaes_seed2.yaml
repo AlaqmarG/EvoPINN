@@ -1,0 +1,40 @@
+seed: 2
+mode: soo
+run_name: smoke_burgers1d_cmaes_seed2
+group: burgers1d_cmaes
+output_dir: results
+log_dir: logs
+problem:
+  name: burgers1d
+  width: 8
+  depth: 2
+  n_domain: 64
+  n_boundary: 32
+  n_initial: 32
+  tmax: 1.0
+  extra:
+    nu: 0.003183098861837907
+budget:
+  n_steps: 15
+  max_steps: 3
+  population_size: 8
+  max_evals: 24
+optimizer:
+  name: cmaes
+  kwargs:
+    sigma_init: 0.1
+wandb:
+  enabled: true
+  project: EvoPINN
+  entity: rasa_research
+  group: burgers1d_cmaes
+  name: smoke_burgers1d_cmaes_seed2
+  mode: online
+  tags:
+  - smoke
+  - burgers1d
+  - cmaes
+  - soo
+  - ea
+  - seed2
+result_subdir: smoke/burgers1d/soo/ea/cmaes/cmaes_seed2

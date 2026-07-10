@@ -1,0 +1,43 @@
+seed: 0
+mode: soo
+run_name: allen_cahn1d_de_seed0
+group: allen_cahn1d_de
+output_dir: results
+log_dir: logs
+problem:
+  name: allen_cahn1d
+  width: 20
+  depth: 3
+  n_domain: 256
+  n_boundary: 128
+  n_initial: 128
+  tmax: 1.0
+  extra:
+    eps: 0.01
+budget:
+  n_steps: 64000
+  max_steps: 1000
+  population_size: 64
+  max_evals: 64000
+optimizer:
+  name: de
+  kwargs:
+    sigma_init: 0.1
+    cr_prob: 0.9
+    diff_weight: 0.8
+    elitism: true
+    num_diff: 1
+wandb:
+  enabled: true
+  project: EvoPINN
+  entity: rasa_research
+  group: allen_cahn1d_de
+  name: allen_cahn1d_de_seed0
+  mode: online
+  tags:
+  - allen_cahn1d
+  - de
+  - soo
+  - ea
+  - seed0
+result_subdir: allen_cahn1d/soo/ea/de/de_seed0

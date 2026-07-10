@@ -1,0 +1,45 @@
+seed: 0
+mode: moo
+run_name: burgers1d_mopso_seed0
+group: burgers1d_mopso
+output_dir: results
+log_dir: logs
+problem:
+  name: burgers1d
+  width: 20
+  depth: 3
+  n_domain: 256
+  n_boundary: 128
+  n_initial: 128
+  tmax: 1.0
+  extra:
+    nu: 0.003183098861837907
+budget:
+  max_steps: 1000
+  population_size: 64
+  max_evals: 64000
+optimizer:
+  name: mopso
+  kwargs:
+    xl: -2.0
+    xu: 2.0
+    archive_size: 80
+    sigma_init: 0.1
+    inertia: 0.6
+    cognitive: 2.0
+    social: 2.0
+    max_velocity_rate: 0.5
+wandb:
+  enabled: true
+  project: EvoPINN
+  entity: rasa_research
+  group: burgers1d_mopso
+  name: burgers1d_mopso_seed0
+  mode: online
+  tags:
+  - burgers1d
+  - mopso
+  - moo
+  - ea
+  - seed0
+result_subdir: burgers1d/moo/ea/mopso/mopso_seed0

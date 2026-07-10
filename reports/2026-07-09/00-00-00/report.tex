@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\title{EvoPINN: PINN Optimizer Comparison}
+\author{EvoPINN automated evaluation}
+\date{2026-07-09 14:32 UTC}
+\begin{document}
+\maketitle
+\section{Overview}
+This report compares all PINN training methods in two views: a \textbf{single-solution comparison} (one representative solution per method; MOEAs use the knee point of the final Pareto set) and a \textbf{multi-solution comparison} (Pareto-front quality metrics for MOEAs; SOO methods appear with $|P|=1$ and non-applicable front scores). Table entries are means over independent random seeds per method.
+\section{Single-solution comparison}
+One solution per method. SOO optimizers use their best scalar solution; MOEAs use the knee point selected from the final Pareto set. Lower residual and relative $L_2$ are better.
+\subsection{Allen--Cahn 1D}
+\begin{tabular}{lrrrrrrr}
+\toprule Method & Seeds & Evals & Residual & Rel.\ $L_2$ & Dyn & IC & BC \\
+\midrule
+NGD & 3 & 6.400e+03 & 1.102e-09 & -- & 6.487e-10 & 2.974e-10 & 1.564e-10 \\
+Adam & 3 & 6.400e+03 & 0.0017 & -- & 1.881e-04 & 0.0013 & 2.005e-04 \\
+PSO & 3 & 3.200e+03 & 0.6471 & -- & 0.2812 & 0.1846 & 0.1813 \\
+DE & 3 & 6.400e+03 & 0.7093 & -- & 0.2191 & 0.2909 & 0.1992 \\
+CMA-ES & 3 & 6.400e+03 & 0.7750 & -- & 0.0231 & 0.7513 & 5.911e-04 \\
+Open-ES & 6 & 4.800e+03 & 8.6041 & -- & 6.5254 & 0.8085 & 1.2701 \\
+MOPSO-CD & 3 & 6.400e+03 & 420.7898 & -- & 420.0600 & 0.5616 & 0.1681 \\
+GA & 5 & 6.400e+03 & 518.9274 & -- & 510.3153 & 3.1716 & 5.4405 \\
+NSGA-III & 3 & 6.400e+03 & 1.030e+03 & -- & 1.030e+03 & 0.1055 & 0.4809 \\
+NSGA-II & 3 & 6.400e+03 & 4.280e+03 & -- & 4.279e+03 & 0.2934 & 1.3149 \\
+ssBFGS & 3 & 1.000e+03 & 9.888e+15 & -- & 9.888e+15 & 4.364e+04 & 8.978e+04 \\
+\bottomrule
+\end{tabular}
+\subsection{Burgers 1D}
+\begin{tabular}{lrrrrrrr}
+\toprule Method & Seeds & Evals & Residual & Rel.\ $L_2$ & Dyn & IC & BC \\
+\midrule
+NGD & 3 & 1.000e+03 & 3.940e-09 & 0.5200 & 2.701e-09 & 8.750e-10 & 3.634e-10 \\
+Adam & 4 & 754 & 0.1511 & 0.5825 & 0.0253 & 0.1140 & 0.0118 \\
+PSO & 3 & 3.200e+03 & 0.3239 & 0.8523 & 0.0398 & 0.2589 & 0.0251 \\
+DE & 3 & 3.200e+03 & 0.3460 & 0.7197 & 0.0450 & 0.2227 & 0.0783 \\
+CMA-ES & 3 & 3.200e+03 & 0.5055 & 0.9986 & 3.308e-04 & 0.5020 & 0.0031 \\
+ssBFGS & 3 & 1.000e+03 & 0.8268 & 0.9109 & 0.0343 & 0.4162 & 0.3762 \\
+Open-ES & 3 & 3.200e+03 & 5.6323 & 1.7200 & 3.0127 & 1.8294 & 0.7902 \\
+MOPSO-CD & 3 & 3.200e+03 & 8.3066 & 1.2708 & 5.7473 & 0.1317 & 2.4276 \\
+NSGA-II & 3 & 3.200e+03 & 24.8753 & 1.4294 & 23.0244 & 0.0812 & 1.7697 \\
+GA & 3 & 3.200e+03 & 36.9824 & 2.0231 & 29.7824 & 2.8696 & 4.3303 \\
+NSGA-III & 3 & 3.200e+03 & 201.0248 & 1.9082 & 189.1362 & 0.0727 & 11.8160 \\
+\bottomrule
+\end{tabular}
+\section{Multi-solution comparison}
+Pareto-front quality for MOEAs targeting $(L_{\mathrm{pde}}, L_{\mathrm{ic}}, L_{\mathrm{bc}})$. HV is hypervolume (higher is better); IGD and spacing are vs.\ a reference front built from the union of all MOO runs on the same problem (lower is better). SOO methods are listed with $|P|=1$; front metrics are not applicable ($\text{---}$).
+\subsection{Allen--Cahn 1D}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule Method & Seeds & $|P|$ & HV$_{2d}$ & Rel.\ HV & HV$_{3d}$ & IGD & Spacing & Evals \\
+\midrule
+Adam & 3 & 1.0 & -- & -- & -- & -- & -- & 6.400e+03 \\
+CMA-ES & 3 & 1.0 & -- & -- & -- & -- & -- & 6.400e+03 \\
+DE & 3 & 1.0 & -- & -- & -- & -- & -- & 6.400e+03 \\
+GA & 5 & 1.0 & -- & -- & -- & -- & -- & 6.400e+03 \\
+MOPSO-CD & 3 & 23.0 & 5.942e+03 & 0.9990 & 1.301e+04 & 1.8190 & 249.8890 & 6.400e+03 \\
+NGD & 3 & 1.0 & -- & -- & -- & -- & -- & 6.400e+03 \\
+NSGA-II & 3 & 59.3 & 5.654e+03 & 0.9963 & 2.758e+04 & 1.4960 & 54.7284 & 6.400e+03 \\
+NSGA-III & 3 & 10.3 & 600.2626 & 0.9761 & 1.194e+03 & 2.4678 & 287.2910 & 6.400e+03 \\
+Open-ES & 6 & 1.0 & -- & -- & -- & -- & -- & 4.800e+03 \\
+PSO & 3 & 1.0 & -- & -- & -- & -- & -- & 3.200e+03 \\
+ssBFGS & 3 & 1.0 & -- & -- & -- & -- & -- & 1.000e+03 \\
+\bottomrule
+\end{tabular}%
+}
+\subsection{Burgers 1D}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule Method & Seeds & $|P|$ & HV$_{2d}$ & Rel.\ HV & HV$_{3d}$ & IGD & Spacing & Evals \\
+\midrule
+Adam & 4 & 1.0 & -- & -- & -- & -- & -- & 754 \\
+CMA-ES & 3 & 1.0 & -- & -- & -- & -- & -- & 3.200e+03 \\
+DE & 3 & 1.0 & -- & -- & -- & -- & -- & 3.200e+03 \\
+GA & 3 & 1.0 & -- & -- & -- & -- & -- & 3.200e+03 \\
+MOPSO-CD & 3 & 21.3 & 4.8420 & 0.9350 & 12.8383 & 1.8190 & 0.9027 & 3.200e+03 \\
+NGD & 3 & 1.0 & -- & -- & -- & -- & -- & 1.000e+03 \\
+NSGA-II & 3 & 37.0 & 48.5345 & 0.8878 & 134.3283 & 1.4960 & 0.4674 & 3.200e+03 \\
+NSGA-III & 3 & 26.0 & 553.0245 & 0.9301 & 2.032e+04 & 2.4678 & 58.3179 & 3.200e+03 \\
+Open-ES & 3 & 1.0 & -- & -- & -- & -- & -- & 3.200e+03 \\
+PSO & 3 & 1.0 & -- & -- & -- & -- & -- & 3.200e+03 \\
+ssBFGS & 3 & 1.0 & -- & -- & -- & -- & -- & 1.000e+03 \\
+\bottomrule
+\end{tabular}%
+}
+\section{Reproducibility}
+Each YAML config sets \texttt{seed}, wandb \texttt{group}, and \texttt{name}=\texttt{\{problem\}\_\{optimizer\}\_seed\{seed\}}. Per-seed metrics are in \texttt{results/comparison.csv}; Pareto objective vectors in \texttt{results/<run>/pareto\_F.npy}.
+\end{document}
