@@ -28,7 +28,7 @@ optimizer:
     use_antithetic_sampling: true
 wandb:
   enabled: true
-  project: EvoPINN
+  project: EvoPINNacle
   entity: rasa_research
   group: allen_cahn1d_openes
   name: allen_cahn1d_openes_seed0
@@ -38,5 +38,4 @@ wandb:
   - openes
   - soo
   - ea
-  - seed0
 result_subdir: allen_cahn1d/soo/ea/openes/openes_seed0

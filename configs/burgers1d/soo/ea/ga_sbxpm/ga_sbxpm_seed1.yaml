@@ -31,7 +31,7 @@ optimizer:
     mutation_eta: 20.0
 wandb:
   enabled: true
-  project: EvoPINN
+  project: EvoPINNacle
   entity: rasa_research
   group: burgers1d_ga_sbxpm
   name: burgers1d_ga_sbxpm_seed1
@@ -41,5 +41,4 @@ wandb:
   - ga_sbxpm
   - soo
   - ea
-  - seed1
 result_subdir: burgers1d/soo/ea/ga_sbxpm/ga_sbxpm_seed1

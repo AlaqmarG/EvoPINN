@@ -1,0 +1,39 @@
+seed: 0
+mode: soo
+run_name: allen_cahn1d_sgd_seed0
+group: allen_cahn1d_sgd
+output_dir: results
+log_dir: logs
+problem:
+  name: allen_cahn1d
+  width: 20
+  depth: 3
+  n_domain: 256
+  n_boundary: 128
+  n_initial: 128
+  tmax: 1.0
+  extra:
+    eps: 0.01
+budget:
+  n_steps: 64000
+  max_steps: 1000
+  population_size: 64
+  max_evals: 64000
+optimizer:
+  name: sgd
+  kwargs:
+    learning_rate: 0.01
+    verbose: false
+wandb:
+  enabled: true
+  project: EvoPINNacle
+  entity: rasa_research
+  group: allen_cahn1d_sgd
+  name: allen_cahn1d_sgd_seed0
+  mode: online
+  tags:
+  - allen_cahn1d
+  - sgd
+  - soo
+  - gd
+result_subdir: allen_cahn1d/soo/gd/sgd/sgd_seed0

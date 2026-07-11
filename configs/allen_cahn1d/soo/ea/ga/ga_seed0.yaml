@@ -26,7 +26,7 @@ optimizer:
     cr_prob: 0.5
 wandb:
   enabled: true
-  project: EvoPINN
+  project: EvoPINNacle
   entity: rasa_research
   group: allen_cahn1d_ga
   name: allen_cahn1d_ga_seed0
@@ -36,5 +36,4 @@ wandb:
   - ga
   - soo
   - ea
-  - seed0
 result_subdir: allen_cahn1d/soo/ea/ga/ga_seed0

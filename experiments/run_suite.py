@@ -35,8 +35,6 @@ def _repo_root() -> Path:
 
 def recompute_knee_from_run(run_dir: Path) -> dict[str, Any] | None:
     """Rebuild knee single-solution metrics from saved Pareto artifacts."""
-    import jax
-
     from evopinn.metrics.knee_solution import evaluate_knee_solution
 
     f_path = run_dir / "pareto_F.npy"
@@ -45,7 +43,6 @@ def recompute_knee_from_run(run_dir: Path) -> dict[str, Any] | None:
     if not (f_path.exists() and x_path.exists() and cfg_path.exists()):
         return None
 
-    jax.config.update("jax_enable_x64", True)
     cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
     from evopinn.fitness import PINNFitness
     from evopinn.problems.base import build_problem
@@ -53,8 +50,7 @@ def recompute_knee_from_run(run_dir: Path) -> dict[str, Any] | None:
 
     seed = int(cfg.get("seed", 0))
     problem_name = cfg["problem"]["name"]
-    key = jax.random.PRNGKey(seed)
-    problem = build_problem(problem_name, problem_config_from_dict(cfg), key)
+    problem = build_problem(problem_name, problem_config_from_dict(cfg), seed=seed)
     fitness = PINNFitness.from_problem(problem, freeze_batch=True)
     return evaluate_knee_solution(
         problem,
@@ -545,8 +541,9 @@ def main(argv: list[str] | None = None) -> int:
         # Curated comparison set: gradient + representative EA + MOO on both PDEs
         names = [
             "burgers1d/soo/gd/adam/adam_seed0.yaml",
-            "burgers1d/soo/gd/ngd/ngd_seed0.yaml",
-            "burgers1d/soo/gd/ssbfgs/ssbfgs_seed0.yaml",
+            "burgers1d/soo/gd/sgd/sgd_seed0.yaml",
+            "burgers1d/soo/gd/sgd_nesterov/sgd_nesterov_seed0.yaml",
+            "burgers1d/soo/gd/lbfgs/lbfgs_seed0.yaml",
             "burgers1d/soo/ea/cmaes/cmaes_seed0.yaml",
             "burgers1d/soo/ea/openes/openes_seed0.yaml",
             "burgers1d/soo/ea/de/de_seed0.yaml",
@@ -557,7 +554,7 @@ def main(argv: list[str] | None = None) -> int:
             "burgers1d/moo/ea/nsga3/nsga3_seed0.yaml",
             "burgers1d/moo/ea/mopso/mopso_seed0.yaml",
             "allen_cahn1d/soo/gd/adam/adam_seed0.yaml",
-            "allen_cahn1d/soo/gd/ngd/ngd_seed0.yaml",
+            "allen_cahn1d/soo/gd/sgd/sgd_seed0.yaml",
             "allen_cahn1d/soo/ea/cmaes/cmaes_seed0.yaml",
             "allen_cahn1d/soo/ea/openes/openes_seed0.yaml",
             "allen_cahn1d/moo/ea/nsga2/nsga2_seed0.yaml",

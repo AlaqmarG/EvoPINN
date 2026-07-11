@@ -29,7 +29,7 @@ def test_resolve_wandb_group_never_empty():
 
 
 def test_wandb_config_from_dict_always_sets_group():
-    cfg = {"wandb": {"project": "EvoPINN"}}
+    cfg = {"wandb": {"project": "EvoPINNacle"}}
     wcfg = wandb_config_from_dict(
         cfg,
         defaults={},
@@ -47,7 +47,7 @@ def test_filter_wandb_tags_strips_seed_tags():
 def test_wandb_config_from_dict_strips_seed_tags():
     cfg = {
         "wandb": {
-            "project": "EvoPINN",
+            "project": "EvoPINNacle",
             "tags": ["burgers1d", "nsga2", "moo", "seed1"],
         }
     }

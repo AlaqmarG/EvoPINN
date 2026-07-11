@@ -56,8 +56,6 @@ class _PymooTrainingCallback(Callback):
             emit_training_step(self.budget, self.history, extra_metrics=mo_extra)
             return
         else:
-            import jax.numpy as jnp
-
             pop_f = pop_f.reshape(-1)
             pop_x = np.asarray(pop.get("X"), dtype=float)
             if pop_x.ndim == 1:
@@ -69,7 +67,7 @@ class _PymooTrainingCallback(Callback):
             if self.fitness is not None and hasattr(self.fitness, "evaluate_terms"):
                 append_terms_to_history(
                     self.history,
-                    self.fitness.evaluate_terms(jnp.asarray(pop_x[best_idx])),
+                    self.fitness.evaluate_terms(pop_x[best_idx]),
                 )
             else:
                 append_terms_to_history(

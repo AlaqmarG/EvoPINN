@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from typing import Any
 
-import jax
-import jax.numpy as jnp
 import numpy as np
 
 from evopinn.metrics.pareto import nondominated_front
@@ -19,16 +17,17 @@ OBJECTIVE_AXIS_LABELS = (
 )
 
 
-def population_objectives(fitness: Any, population: jnp.ndarray | np.ndarray) -> np.ndarray:
+def population_objectives(fitness: Any, population: np.ndarray) -> np.ndarray:
     """Return ``(n_pop, 3)`` objective matrix for a population."""
     if not hasattr(fitness, "loss_vector"):
         raise TypeError("fitness must expose loss_vector for objective-space plots")
-    eval_vec = jax.jit(jax.vmap(fitness.loss_vector))
-    return np.asarray(eval_vec(jnp.asarray(population)), dtype=float)
+    pop = np.asarray(population, dtype=float)
+    rows = [np.asarray(fitness.loss_vector(pop[i]), dtype=float) for i in range(pop.shape[0])]
+    return np.stack(rows, axis=0)
 
 
 def nondominated_population_objectives(
-    fitness: Any, population: jnp.ndarray | np.ndarray
+    fitness: Any, population: np.ndarray
 ) -> np.ndarray:
     return nondominated_front(population_objectives(fitness, population))
 

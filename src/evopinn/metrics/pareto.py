@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from typing import Any
 
-import jax
-import jax.numpy as jnp
 import numpy as np
 
 
@@ -152,6 +150,18 @@ def relative_hypervolume(F: np.ndarray) -> float:
     return float(hv / (box + 1e-12))
 
 
+def _pymoo_hypervolume(F: np.ndarray, ref_point: np.ndarray) -> float:
+    """3-D (or n-D) Lebesgue hypervolume via ``pymoo.indicators.hv.HV``."""
+    from pymoo.indicators.hv import HV
+
+    F = np.asarray(F, dtype=float)
+    if F.ndim == 1:
+        F = F.reshape(1, -1)
+    nd = nondominated_front(F)
+    ref = np.asarray(ref_point, dtype=float)
+    return float(HV(ref_point=ref).do(nd))
+
+
 def hypervolume_nd(F: np.ndarray, ref_point: np.ndarray | None = None) -> float:
     """Hypervolume over all objectives (3-D for PINN MOO: PDE, IC, BC)."""
     F = np.asarray(F, dtype=float)
@@ -159,13 +169,9 @@ def hypervolume_nd(F: np.ndarray, ref_point: np.ndarray | None = None) -> float:
         return float("nan")
     if F.ndim == 1:
         F = F.reshape(1, -1)
-    nd = nondominated_front(F)
     if ref_point is None:
-        ref_point = nd.max(axis=0) * 1.1 + 1e-6
-    ref_point = np.asarray(ref_point, dtype=float)
-    from pymoo.indicators.hv import HV
-
-    return float(HV(ref_point=ref_point).do(nd))
+        ref_point = nondominated_front(F).max(axis=0) * 1.1 + 1e-6
+    return _pymoo_hypervolume(F, ref_point)
 
 
 DEFAULT_RANDOM_REFERENCE_SAMPLES = 16
@@ -174,7 +180,7 @@ UNIT_HV_REFERENCE = 1.0
 
 def sample_random_network_objectives(
     fitness: Any,
-    key: jax.Array,
+    seed: int,
     *,
     n_samples: int = DEFAULT_RANDOM_REFERENCE_SAMPLES,
 ) -> np.ndarray:
@@ -184,18 +190,16 @@ def sample_random_network_objectives(
 
     n_samples = max(1, int(n_samples))
     cfg = fitness.problem.config
-    keys = jax.random.split(key, n_samples)
     rows: list[np.ndarray] = []
-    for k in keys:
-        _, init_nn_params = create_pinn_mlp(
-            k,
-            eq_type="PDENonStatio",
+    for i in range(n_samples):
+        _, init_model = create_pinn_mlp(
+            int(seed) + i,
             in_size=2,
             width=int(cfg.width),
             depth=int(cfg.depth),
             out_size=1,
         )
-        flat, _ = flatten_params(init_nn_params)
+        flat, _ = flatten_params(init_model)
         rows.append(np.asarray(fitness.loss_vector(flat), dtype=float))
     return np.stack(rows, axis=0)
 
@@ -255,9 +259,11 @@ def normalized_hypervolume(
     *,
     hv_ref: float = UNIT_HV_REFERENCE,
 ) -> float:
-    """Nadir-normalized hypervolume: ``HV(front / nadir_random, ref=1)``."""
+    """Nadir-normalized hypervolume via pymoo ``HV`` (ref corner ``1.0`` per objective)."""
     F = np.asarray(F, dtype=float)
     random_F = np.asarray(random_objectives, dtype=float)
+    if F.size == 0:
+        return float("nan")
     if F.ndim == 1:
         F = F.reshape(1, -1)
     if random_F.ndim == 1:
@@ -265,7 +271,7 @@ def normalized_hypervolume(
     nadir = nadir_point(random_F)
     F_norm = normalize_objectives_by_nadir(F, nadir)
     ref_point = _unit_hypervolume_ref(F_norm.shape[1], hv_ref=hv_ref)
-    return float(hypervolume_nd(F_norm, ref_point=ref_point))
+    return _pymoo_hypervolume(F_norm, ref_point)
 
 
 def mo_front_metrics(

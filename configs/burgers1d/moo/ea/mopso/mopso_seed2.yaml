@@ -31,7 +31,7 @@ optimizer:
     max_velocity_rate: 0.5
 wandb:
   enabled: true
-  project: EvoPINN
+  project: EvoPINNacle
   entity: rasa_research
   group: burgers1d_mopso
   name: burgers1d_mopso_seed2
@@ -41,5 +41,4 @@ wandb:
   - mopso
   - moo
   - ea
-  - seed2
 result_subdir: burgers1d/moo/ea/mopso/mopso_seed2

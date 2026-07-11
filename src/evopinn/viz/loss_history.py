@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from typing import Any
 
-import jax.numpy as jnp
 import numpy as np
 
 LOSS_HISTORY_KEYS = ("dyn_loss", "initial_condition", "boundary_loss", "total_loss")
@@ -117,8 +116,8 @@ def emit_training_step(
 def record_best_in_population(
     history: dict[str, list],
     fitness: Any,
-    population: jnp.ndarray | np.ndarray,
-    fitness_vals: jnp.ndarray | np.ndarray,
+    population: np.ndarray,
+    fitness_vals: np.ndarray,
 ) -> None:
     """Track component losses of the best-scoring member in a population."""
     fit = np.asarray(fitness_vals, dtype=float).reshape(-1)
@@ -126,7 +125,7 @@ def record_best_in_population(
     best_idx = int(np.argmin(fit))
     theta = pop[best_idx]
     if hasattr(fitness, "evaluate_terms"):
-        append_terms_to_history(history, fitness.evaluate_terms(jnp.asarray(theta)))
+        append_terms_to_history(history, fitness.evaluate_terms(theta))
     else:
         append_terms_to_history(
             history,

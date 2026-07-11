@@ -26,7 +26,7 @@ optimizer:
     cr_prob: 0.5
 wandb:
   enabled: true
-  project: EvoPINN
+  project: EvoPINNacle
   entity: rasa_research
   group: burgers1d_ga
   name: burgers1d_ga_seed1
@@ -36,5 +36,4 @@ wandb:
   - ga
   - soo
   - ea
-  - seed1
 result_subdir: burgers1d/soo/ea/ga/ga_seed1

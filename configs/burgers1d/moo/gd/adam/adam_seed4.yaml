@@ -1,0 +1,38 @@
+seed: 4
+mode: moo
+run_name: burgers1d_adam_moo_seed4
+group: burgers1d_adam_moo
+output_dir: results
+log_dir: logs
+problem:
+  name: burgers1d
+  width: 20
+  depth: 3
+  n_domain: 256
+  n_boundary: 128
+  n_initial: 128
+  tmax: 1.0
+  extra:
+    nu: 0.003183098861837907
+budget:
+  max_steps: 1000
+  population_size: 64
+  max_evals: 64000
+optimizer:
+  name: adam
+  kwargs:
+    learning_rate: 0.001
+    verbose: false
+wandb:
+  enabled: true
+  project: EvoPINNacle
+  entity: rasa_research
+  group: burgers1d_adam_moo
+  name: burgers1d_adam_moo_seed4
+  mode: online
+  tags:
+  - burgers1d
+  - adam
+  - moo
+  - gd
+result_subdir: burgers1d/moo/gd/adam/adam_seed4

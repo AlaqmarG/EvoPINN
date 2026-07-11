@@ -1,40 +1,48 @@
-"""Flatten / unflatten jinns neural-network parameter PyTrees."""
+"""Flatten / unflatten PyTorch neural-network parameters."""
 
 from __future__ import annotations
 
 from typing import Any
 
-import equinox as eqx
-import jax
-import jax.numpy as jnp
-from jax.flatten_util import ravel_pytree
+import numpy as np
+import torch
 
 
-def flatten_params(nn_params: Any) -> tuple[jnp.ndarray, Any]:
-    """Return a 1-D parameter vector and an unflatten callable."""
-    flat, unravel = ravel_pytree(nn_params)
-    return jnp.asarray(flat), unravel
+def flatten_params(model: torch.nn.Module) -> tuple[np.ndarray, torch.nn.Module]:
+    """Return a 1-D parameter vector and the model (used as unflatten target)."""
+    vec = torch.cat([p.detach().reshape(-1) for p in model.parameters()]).cpu().numpy()
+    return np.asarray(vec, dtype=np.float64), model
 
 
-def unflatten_params(vec: jnp.ndarray, unravel: Any) -> Any:
-    """Rebuild nn_params from a flat vector using the stored unravel fn."""
-    return unravel(jnp.asarray(vec))
+def unflatten_params(vec: np.ndarray, model: torch.nn.Module) -> torch.nn.Module:
+    """Load a flat vector into ``model`` parameters in-place."""
+    load_vector(model, vec)
+    return model
 
 
-def replace_nn_params(params: Any, nn_params: Any) -> Any:
-    """Return a copy of jinns ``Params`` with updated ``nn_params``."""
-    return eqx.tree_at(lambda p: p.nn_params, params, nn_params)
+def load_vector(model: torch.nn.Module, vec: np.ndarray) -> None:
+    """Copy flat weights into ``model`` (respecting each parameter's dtype)."""
+    theta = np.asarray(vec, dtype=np.float64)
+    offset = 0
+    with torch.no_grad():
+        for param in model.parameters():
+            n = param.numel()
+            chunk = torch.as_tensor(theta[offset : offset + n], dtype=param.dtype).view_as(param)
+            param.copy_(chunk)
+            offset += n
 
 
-def count_params(nn_params: Any) -> int:
-    flat, _ = flatten_params(nn_params)
-    return int(flat.size)
+def replace_nn_params(model: torch.nn.Module, nn_params: torch.nn.Module) -> torch.nn.Module:
+    """Return ``nn_params`` (PINA stores weights directly on the module)."""
+    return nn_params
 
 
-def tree_l2(a: Any, b: Any) -> jnp.ndarray:
-    """L2 distance between two PyTrees with matching structure."""
-    leaves_a = jax.tree_util.tree_leaves(a)
-    leaves_b = jax.tree_util.tree_leaves(b)
-    return jnp.sqrt(
-        sum(jnp.sum((x - y) ** 2) for x, y in zip(leaves_a, leaves_b, strict=True))
-    )
+def count_params(model: torch.nn.Module) -> int:
+    return int(sum(p.numel() for p in model.parameters()))
+
+
+def tree_l2(a: torch.nn.Module, b: torch.nn.Module) -> float:
+    """L2 distance between two models' parameters."""
+    va, _ = flatten_params(a)
+    vb, _ = flatten_params(b)
+    return float(np.linalg.norm(va - vb))

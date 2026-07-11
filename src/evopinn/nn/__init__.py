@@ -1,1 +1,1 @@
-"""Neural network helpers around jinns / Equinox PINNs."""
+"""Neural network helpers around PINA FeedForward."""

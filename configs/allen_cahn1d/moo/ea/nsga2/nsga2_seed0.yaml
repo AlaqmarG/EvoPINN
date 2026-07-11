@@ -30,7 +30,7 @@ optimizer:
     mutation_eta: 20.0
 wandb:
   enabled: true
-  project: EvoPINN
+  project: EvoPINNacle
   entity: rasa_research
   group: allen_cahn1d_nsga2
   name: allen_cahn1d_nsga2_seed0
@@ -40,5 +40,4 @@ wandb:
   - nsga2
   - moo
   - ea
-  - seed0
 result_subdir: allen_cahn1d/moo/ea/nsga2/nsga2_seed0

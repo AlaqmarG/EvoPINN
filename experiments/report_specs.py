@@ -130,11 +130,12 @@ def problem_setup_section(df: pd.DataFrame) -> list[str]:
     lines.append(r"\subsection{Optimization budget and methods}")
     lines.append(
         rf"Fair comparison uses up to \textbf{{{b['max_evals']}}} function evaluations. "
-        rf"Gradient SOO (Adam, NGD, ssBFGS): \textbf{{{b['gd_steps']}}} steps. "
+        rf"Gradient SOO (Adam, SGD, SGD+Nesterov, L-BFGS): \textbf{{{b['gd_steps']}}} steps. "
         rf"EA/MOO: \textbf{{{b['max_steps']}}} generations/steps with population "
-        rf"\textbf{{{b['population_size']}}}. Methods compared: SOO/GD (Adam, NGD, "
-        r"ssBFGS), SOO/EA (CMA-ES, Open-ES, DE, GA, PSO), MOO/EA (NSGA-II, "
-        r"NSGA-III, MOPSO-CD). Each setting is run with seeds $0,1,2$."
+        rf"\textbf{{{b['population_size']}}}. Methods compared: SOO/GD (Adam, SGD, "
+        r"SGD+Nesterov, L-BFGS), SOO/EA (CMA-ES, Open-ES, DE, GA, PSO), MOO/GD (Adam, SGD, "
+        r"SGD+Nesterov, L-BFGS with parallel weighted-sum scalarization), MOO/EA (NSGA-II, "
+        r"NSGA-III, MOPSO-CD). Each setting is run with seeds $0,1,2,3,4$."
     )
     lines.append(
         r"Evolutionary MOO runs use decision bounds $[-2,2]^d$; SOO EA uses the "
@@ -177,7 +178,7 @@ def training_objectives_section() -> list[str]:
     lines.append(r"\subsection{What optimizers minimize during training}")
     lines.append(
         rf"\textbf{{SOO}} methods minimize one scalar over $\theta$. Gradient trainers "
-        rf"(Adam, NGD, ssBFGS) minimize ${L_TOTAL}$ by gradient descent. "
+        rf"(Adam, SGD, SGD+Nesterov, L-BFGS) minimize ${L_TOTAL}$ by gradient descent. "
         rf"Evolutionary SOO (CMA-ES, Open-ES, DE, GA, PSO) minimize the same sum "
         rf"${L_SUM}$ on a fixed batch via the flattened vector~$\theta$."
     )

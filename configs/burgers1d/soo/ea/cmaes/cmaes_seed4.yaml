@@ -1,0 +1,38 @@
+seed: 4
+mode: soo
+run_name: burgers1d_cmaes_seed4
+group: burgers1d_cmaes
+output_dir: results
+log_dir: logs
+problem:
+  name: burgers1d
+  width: 20
+  depth: 3
+  n_domain: 256
+  n_boundary: 128
+  n_initial: 128
+  tmax: 1.0
+  extra:
+    nu: 0.003183098861837907
+budget:
+  n_steps: 64000
+  max_steps: 1000
+  population_size: 64
+  max_evals: 64000
+optimizer:
+  name: cmaes
+  kwargs:
+    sigma_init: 0.1
+wandb:
+  enabled: true
+  project: EvoPINNacle
+  entity: rasa_research
+  group: burgers1d_cmaes
+  name: burgers1d_cmaes_seed4
+  mode: online
+  tags:
+  - burgers1d
+  - cmaes
+  - soo
+  - ea
+result_subdir: burgers1d/soo/ea/cmaes/cmaes_seed4

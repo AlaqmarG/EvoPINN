@@ -1,0 +1,40 @@
+seed: 0
+mode: soo
+run_name: burgers1d_lbfgs_seed0
+group: burgers1d_lbfgs
+output_dir: results
+log_dir: logs
+problem:
+  name: burgers1d
+  width: 20
+  depth: 3
+  n_domain: 256
+  n_boundary: 128
+  n_initial: 128
+  tmax: 1.0
+  extra:
+    nu: 0.003183098861837907
+budget:
+  n_steps: 64000
+  max_steps: 1000
+  population_size: 64
+  max_evals: 64000
+optimizer:
+  name: lbfgs
+  kwargs:
+    learning_rate: 1.0
+    history_size: 10
+    verbose: false
+wandb:
+  enabled: true
+  project: EvoPINNacle
+  entity: rasa_research
+  group: burgers1d_lbfgs
+  name: burgers1d_lbfgs_seed0
+  mode: online
+  tags:
+  - burgers1d
+  - lbfgs
+  - soo
+  - gd
+result_subdir: burgers1d/soo/gd/lbfgs/lbfgs_seed0

@@ -1,56 +1,42 @@
-"""PINN MLP construction via jinns."""
+"""PINN MLP construction via PINA FeedForward."""
 
 from __future__ import annotations
 
-from typing import Any, Sequence
-
-import equinox as eqx
-import jax
-import jax.numpy as jnp
+import torch
+from pina.model import FeedForward
 
 
-def default_eqx_list(
-    in_size: int = 2,
+def create_feedforward(
+    *,
+    input_dimensions: int = 2,
     width: int = 32,
     depth: int = 3,
-    out_size: int = 1,
-    activation: Any = jax.nn.tanh,
-) -> tuple:
-    """Build an Equinox layer-spec tuple for ``jinns.nn.PINN_MLP.create``."""
-    layers: list = []
-    sizes = [in_size] + [width] * depth + [out_size]
-    for i in range(len(sizes) - 1):
-        layers.append((eqx.nn.Linear, sizes[i], sizes[i + 1]))
-        if i < len(sizes) - 2:
-            layers.append((activation,))
-    return tuple(layers)
+    output_dimensions: int = 1,
+) -> FeedForward:
+    """Create a PINA ``FeedForward`` MLP with ``depth`` hidden layers of width ``width``."""
+    layers = [int(width)] * int(depth)
+    return FeedForward(
+        input_dimensions=int(input_dimensions),
+        output_dimensions=int(output_dimensions),
+        layers=layers,
+    )
 
 
 def create_pinn_mlp(
-    key: jax.Array,
+    seed: int,
     *,
-    eq_type: str = "PDENonStatio",
     in_size: int = 2,
     width: int = 32,
     depth: int = 3,
     out_size: int = 1,
-    activation: Any = jax.nn.tanh,
-    eqx_list: Sequence | None = None,
-):
-    """Create a jinns PINN MLP and its initial parameters."""
-    import jinns
-
-    if eqx_list is None:
-        eqx_list = default_eqx_list(
-            in_size=in_size,
-            width=width,
-            depth=depth,
-            out_size=out_size,
-            activation=activation,
-        )
-    u, init_nn_params = jinns.nn.PINN_MLP.create(
-        key=key,
-        eqx_list=eqx_list,
-        eq_type=eq_type,
+    **_,
+) -> tuple[FeedForward, FeedForward]:
+    """Create a PINA MLP with a deterministic seed (compat with random-ref sampling)."""
+    torch.manual_seed(int(seed))
+    model = create_feedforward(
+        input_dimensions=int(in_size),
+        width=int(width),
+        depth=int(depth),
+        output_dimensions=int(out_size),
     )
-    return u, init_nn_params
+    return model, model

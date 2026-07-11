@@ -9,17 +9,18 @@ import pandas as pd
 Objective = Literal["soo", "moo"]
 Paradigm = Literal["gd", "ea"]
 
-SOO_GD = frozenset({"adam", "ngd", "ssbfgs"})
+SOO_GD = frozenset({"adam", "sgd", "sgd_nesterov", "lbfgs"})
 SOO_EA = frozenset({"cmaes", "openes", "de", "ga", "ga_sbxpm", "pso"})
-MOO_GD = frozenset()  # e.g. MGDA, PCGrad — reserved for future work
+MOO_GD = frozenset({"adam", "sgd", "sgd_nesterov", "lbfgs"})
 MOO_EA = frozenset({"nsga2", "nsga3", "mopso"})
 
 ALL_OPTIMIZERS = SOO_GD | SOO_EA | MOO_GD | MOO_EA
 
 OPTIMIZER_DISPLAY_NAMES: dict[str, str] = {
     "adam": "Adam",
-    "ngd": "NGD",
-    "ssbfgs": "ssBFGS",
+    "sgd": "SGD",
+    "sgd_nesterov": "SGD (Nesterov)",
+    "lbfgs": "L-BFGS",
     "cmaes": "CMA-ES",
     "openes": "Open-ES",
     "de": "DE",
@@ -52,11 +53,13 @@ def problem_display_name(problem: str) -> str:
 def objective_type(optimizer: str, *, mode: str | None = None) -> Objective:
     """Return ``soo`` or ``moo`` for an optimizer name."""
     key = optimizer.lower().strip()
-    if key in MOO_EA | MOO_GD:
-        return "moo"
-    if key in SOO_GD | SOO_EA:
-        return "soo"
-    if mode in ("moo",):
+    if mode is not None:
+        m = mode.lower().strip()
+        if m == "moo":
+            return "moo"
+        if m == "soo":
+            return "soo"
+    if key in MOO_EA:
         return "moo"
     return "soo"
 
@@ -64,10 +67,10 @@ def objective_type(optimizer: str, *, mode: str | None = None) -> Objective:
 def paradigm(optimizer: str, *, mode: str | None = None) -> Paradigm:
     """Return ``gd`` (gradient-based) or ``ea`` (evolutionary algorithm)."""
     key = optimizer.lower().strip()
-    if key in SOO_GD | MOO_GD:
-        return "gd"
     if key in SOO_EA | MOO_EA:
         return "ea"
+    if key in SOO_GD | MOO_GD:
+        return "gd"
     # Legacy metrics used mode="gradient" for GD single-objective runs.
     if mode == "gradient":
         return "gd"

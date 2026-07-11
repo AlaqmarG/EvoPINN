@@ -1,0 +1,38 @@
+seed: 0
+mode: moo
+run_name: allen_cahn1d_adam_moo_seed0
+group: allen_cahn1d_adam_moo
+output_dir: results
+log_dir: logs
+problem:
+  name: allen_cahn1d
+  width: 20
+  depth: 3
+  n_domain: 256
+  n_boundary: 128
+  n_initial: 128
+  tmax: 1.0
+  extra:
+    eps: 0.01
+budget:
+  max_steps: 1000
+  population_size: 64
+  max_evals: 64000
+optimizer:
+  name: adam
+  kwargs:
+    learning_rate: 0.001
+    verbose: false
+wandb:
+  enabled: true
+  project: EvoPINNacle
+  entity: rasa_research
+  group: allen_cahn1d_adam_moo
+  name: allen_cahn1d_adam_moo_seed0
+  mode: online
+  tags:
+  - allen_cahn1d
+  - adam
+  - moo
+  - gd
+result_subdir: allen_cahn1d/moo/gd/adam/adam_seed0

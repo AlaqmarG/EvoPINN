@@ -4,25 +4,21 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-import jax
-import jax.numpy as jnp
+import numpy as np
 
 
 def relative_l2_error(
-    predict_fn: Callable[[jnp.ndarray], jnp.ndarray],
-    u_ref: Callable[[jnp.ndarray], jnp.ndarray],
-    t_grid: jnp.ndarray,
-    x_grid: jnp.ndarray,
+    predict_fn: Callable[[np.ndarray], np.ndarray],
+    u_ref: Callable[[np.ndarray], np.ndarray],
+    t_grid: np.ndarray,
+    x_grid: np.ndarray,
 ) -> float:
     """Compute ||u_hat - u_ref||_2 / ||u_ref||_2 on a tensor-product grid."""
-    tt, xx = jnp.meshgrid(t_grid, x_grid, indexing="ij")
-    t_x = jnp.stack([tt.ravel(), xx.ravel()], axis=-1)
+    tt, xx = np.meshgrid(t_grid, x_grid, indexing="ij")
+    t_x = np.stack([tt.ravel(), xx.ravel()], axis=-1)
 
-    def _pred(z):
-        return jnp.asarray(predict_fn(z)).reshape(())
-
-    u_hat = jax.vmap(_pred)(t_x)
-    u_true = jax.vmap(lambda z: jnp.asarray(u_ref(z)).reshape(()))(t_x)
-    num = jnp.linalg.norm(u_hat - u_true)
-    den = jnp.linalg.norm(u_true) + 1e-12
+    u_hat = np.asarray([float(np.asarray(predict_fn(z)).reshape(())) for z in t_x])
+    u_true = np.asarray([float(np.asarray(u_ref(z)).reshape(())) for z in t_x])
+    num = np.linalg.norm(u_hat - u_true)
+    den = np.linalg.norm(u_true) + 1e-12
     return float(num / den)

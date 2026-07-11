@@ -5,17 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "evopinn"
 version = "0.1.0"
-description = "Evolutionary and multi-objective training of physics-informed neural networks (JAX + jinns)"
+description = "Evolutionary and multi-objective training of physics-informed neural networks (PINA + PyTorch)"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Apache-2.0" }
 authors = [{ name = "EvoPINN contributors" }]
 dependencies = [
-  "jinns>=1.9.2",
-  "jax>=0.8.1",
-  "equinox>=0.13.2",
-  "optax>=0.2.6",
+  "pina-mathlab>=0.2.0",
+  "torch>=2.0.0",
+  "jax>=0.4.0",
   "evosax>=0.2.0",
+  "optax>=0.2.0",
   "pymoo>=0.6.1",
   "numpy>=2.0.0",
   "matplotlib>=3.8",

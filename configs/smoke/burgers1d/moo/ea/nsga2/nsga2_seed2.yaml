@@ -30,7 +30,7 @@ optimizer:
     mutation_eta: 20.0
 wandb:
   enabled: true
-  project: EvoPINN
+  project: EvoPINNacle
   entity: rasa_research
   group: burgers1d_nsga2
   name: smoke_burgers1d_nsga2_seed2
@@ -41,5 +41,4 @@ wandb:
   - nsga2
   - moo
   - ea
-  - seed2
 result_subdir: smoke/burgers1d/moo/ea/nsga2/nsga2_seed2

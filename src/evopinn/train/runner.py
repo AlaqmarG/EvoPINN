@@ -7,9 +7,8 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
-import jax
-import jax.numpy as jnp
 import numpy as np
+import torch
 import yaml
 
 from evopinn.fitness import PINNFitness
@@ -22,11 +21,10 @@ from evopinn.metrics.pareto import (
 )
 from evopinn.metrics.residual import residual_on_grid
 from evopinn.metrics.solution_error import relative_l2_error
-from evopinn.nn.params import replace_nn_params, unflatten_params
 from evopinn.paths import resolve_log_dir, resolve_run_dir
 from evopinn.optimizers import create_optimizer, is_moo
 from evopinn.optimizers.base import Budget, RunResult
-from evopinn.optimizers.taxonomy import objective_type, paradigm, taxonomy_label
+from evopinn.optimizers.taxonomy import SOO_GD, objective_type, paradigm, taxonomy_label
 from evopinn.problems.base import ProblemConfig, build_problem
 from evopinn.train.logging_utils import ExperimentLogger, wandb_config_from_dict, wandb_final_metrics
 from evopinn.viz.loss_curves import plot_loss_curves
@@ -98,10 +96,8 @@ def budget_from_dict(cfg: dict[str, Any]) -> Budget:
 
 
 def _apply_theta(problem, fitness: PINNFitness, theta: np.ndarray):
-    nn = unflatten_params(jnp.asarray(theta), fitness.unravel)
-    params = replace_nn_params(fitness.base_params, nn)
-    problem.params = params
-    return params
+    fitness.params_from_vector(theta)
+    return problem.model
 
 
 def _default_group(problem_name: str, optimizer_name: str) -> str:
@@ -205,9 +201,8 @@ def run_experiment(
     if not isinstance(config, dict):
         config = load_config(config)
 
-    jax.config.update("jax_enable_x64", True)
-
     seed = int(seed_override if seed_override is not None else config.get("seed", 0))
+    torch.manual_seed(seed)
     config = {**config, "seed": seed}
 
     problem_name = config["problem"]["name"]
@@ -219,7 +214,7 @@ def run_experiment(
         opt_kwargs = dict(cfg_opt.get("kwargs", {}))
         opt_kwargs.setdefault("seed", seed)
 
-    mode = "moo" if (is_moo(opt_name) or config.get("mode") == "moo") else str(config.get("mode", "soo"))
+    mode = "moo" if (is_moo(opt_name, mode=config.get("mode")) or config.get("mode") == "moo") else str(config.get("mode", "soo"))
     run_name = config.get("run_name") or _default_run_name(problem_name, opt_name, seed)
     group = config.get("group") or _default_group(problem_name, opt_name)
 
@@ -234,7 +229,7 @@ def run_experiment(
     log_subdir = str(log_run_dir.relative_to(logs_root).as_posix())
     wandb_defaults = {
         "enabled": True,
-        "project": "EvoPINN",
+        "project": "EvoPINNacle",
         "entity": "rasa_research",
         "group": group,
         "name": run_name,
@@ -279,19 +274,17 @@ def run_experiment(
     try:
         pcfg = problem_config_from_dict(config)
         budget = budget_from_dict(config)
-        key = jax.random.PRNGKey(seed)
-        problem = build_problem(problem_name, pcfg, key)
+        problem = build_problem(problem_name, pcfg, seed=seed)
         elog.info("Built problem; collocation n=%s", pcfg.n_domain)
 
         fitness = PINNFitness.from_problem(problem, freeze_batch=True)
-        moo = is_moo(opt_name) or mode == "moo"
+        moo = is_moo(opt_name, mode=mode) or mode == "moo"
         if moo:
             eval_fitness: Any = fitness
         else:
-            eval_fitness = fitness.with_weights(jnp.ones(fitness.n_objectives()))
+            eval_fitness = fitness.with_weights(np.ones(fitness.n_objectives()))
 
-        key, ref_key = jax.random.split(key)
-        random_ref_obj = sample_random_network_objectives(fitness, ref_key)
+        random_ref_obj = sample_random_network_objectives(fitness, seed + 7919)
 
         x0 = np.asarray(eval_fitness.initial_vector())
         n_params = int(x0.size)
@@ -299,15 +292,14 @@ def run_experiment(
         elog.info("Parameter dimension d=%s", n_params)
         opt_kwargs_logged = {k: v for k, v in opt_kwargs.items() if k != "name"}
         elog.info("Optimizer kwargs: %s", opt_kwargs_logged)
-        optimizer = create_optimizer(opt_name, **opt_kwargs_logged)
+        optimizer = create_optimizer(opt_name, mode=mode, **opt_kwargs_logged)
 
         elog.info("Budget: %s", asdict(budget))
         budget.mo_random_reference = np.asarray(random_ref_obj, dtype=float)
         budget.step_callback = lambda step, metrics: elog.log_train_step(step, metrics)
-        if opt_name in ("adam", "ngd", "ssbfgs") and hasattr(optimizer, "minimize_problem"):
-            key, subkey = jax.random.split(key)
-            result: RunResult = optimizer.minimize_problem(problem, budget, subkey)
-            params = result.extras.get("params", problem.params)
+        if not moo and opt_name in SOO_GD and hasattr(optimizer, "minimize_problem"):
+            result: RunResult = optimizer.minimize_problem(problem, budget, seed=seed + 17)
+            params = result.extras.get("params", problem.model)
         else:
             result = optimizer.minimize(eval_fitness, x0, budget)
             params = _apply_theta(problem, fitness, result.best_theta)
@@ -351,11 +343,11 @@ def run_experiment(
         elog.log_history(result.history)
 
         if problem.u_ref is not None:
-            t_grid = jnp.linspace(problem.domain["tmin"], problem.domain["tmax"], 40)
-            x_grid = jnp.linspace(problem.domain["xmin"], problem.domain["xmax"], 80)
+            t_grid = np.linspace(problem.domain["tmin"], problem.domain["tmax"], 40)
+            x_grid = np.linspace(problem.domain["xmin"], problem.domain["xmax"], 80)
 
             def predict_fn(z):
-                return problem.u(z, params)
+                return problem.u(z)
 
             rel_l2 = (
                 metrics_knee.get("relative_l2")
@@ -406,7 +398,7 @@ def run_experiment(
         )
 
         def predict_fn(z):
-            return problem.u(z, params)
+            return problem.u(z)
 
         plot_solution_field(
             predict_fn,

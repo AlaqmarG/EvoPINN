@@ -34,9 +34,16 @@ def test_legacy_gradient_mode():
     assert taxonomy_label("unknown_opt", mode="gradient") == "SOO/GD"
 
 
+def test_moo_gd_adam_taxonomy():
+    assert objective_type("adam", mode="moo") == "moo"
+    assert paradigm("adam", mode="moo") == "gd"
+    assert taxonomy_label("adam", mode="moo") == "MOO/GD"
+
+
 def test_display_names():
     assert optimizer_display_name("adam") == "Adam"
-    assert optimizer_display_name("ssbfgs") == "ssBFGS"
+    assert optimizer_display_name("sgd") == "SGD"
+    assert optimizer_display_name("sgd_nesterov") == "SGD (Nesterov)"
     assert optimizer_display_name("cmaes") == "CMA-ES"
     assert optimizer_display_name("nsga2") == "NSGA-II"
     assert optimizer_display_name("mopso") == "MOPSO-CD"

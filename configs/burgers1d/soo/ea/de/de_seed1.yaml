@@ -29,7 +29,7 @@ optimizer:
     num_diff: 1
 wandb:
   enabled: true
-  project: EvoPINN
+  project: EvoPINNacle
   entity: rasa_research
   group: burgers1d_de
   name: burgers1d_de_seed1
@@ -39,5 +39,4 @@ wandb:
   - de
   - soo
   - ea
-  - seed1
 result_subdir: burgers1d/soo/ea/de/de_seed1

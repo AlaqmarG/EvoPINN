@@ -1,29 +1,17 @@
-"""Residual diagnostics on a collocation grid."""
+"""Residual diagnostics on frozen PINA collocation batches."""
 
 from __future__ import annotations
 
 from typing import Any
 
-import jax.numpy as jnp
-import numpy as np
 
-
-def residual_on_grid(problem: Any, params: Any, n_t: int = 20, n_x: int = 50) -> dict[str, float]:
-    """Evaluate loss terms on a fresh batch (proxy for residual strength)."""
-    data, batch = problem.data.get_batch()
-    problem.data = data
-    total, terms = problem.loss.evaluate(params, batch=batch)
-
-    def _s(v):
-        if v is None:
-            return 0.0
-        if isinstance(v, tuple):
-            return float(sum(np.asarray(x).sum() for x in v))
-        return float(np.asarray(v).sum())
-
+def residual_on_grid(problem: Any, params: Any = None) -> dict[str, float]:
+    """Evaluate loss terms on the frozen training batch."""
+    _ = params
+    terms = problem.evaluate_terms()
     return {
-        "total": float(total),
-        "dyn_loss": _s(getattr(terms, "dyn_loss", None)),
-        "initial_condition": _s(getattr(terms, "initial_condition", None)),
-        "boundary_loss": _s(getattr(terms, "boundary_loss", None)),
+        "total": float(terms["total"]),
+        "dyn_loss": float(terms["dyn_loss"]),
+        "initial_condition": float(terms["initial_condition"]),
+        "boundary_loss": float(terms["boundary_loss"]),
     }

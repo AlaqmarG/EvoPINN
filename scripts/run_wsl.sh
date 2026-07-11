@@ -8,7 +8,7 @@ cd "$ROOT"
 export MPLBACKEND=Agg
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
 
-# Prefer Python 3.11 venv on native Linux FS (jinns segfaults on 3.12/WSL).
+# Prefer Python 3.11 venv on native Linux FS (stable for long PINA/PyTorch batches).
 if [[ -x /root/evopinn-venv311/bin/python ]]; then
   PY="/root/evopinn-venv311/bin/python"
 elif [[ -x "$ROOT/.venv-wsl/bin/python" ]]; then

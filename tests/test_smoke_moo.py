@@ -2,12 +2,7 @@
 
 from __future__ import annotations
 
-import jax
 import numpy as np
-
-jax.config.update("jax_enable_x64", True)
-
-import jax.numpy as jnp
 
 from evopinn.fitness import PINNFitness
 from evopinn.optimizers.base import Budget
@@ -16,11 +11,10 @@ from evopinn.problems.base import ProblemConfig, build_problem
 
 
 def test_smoke_nsga2_burgers():
-    key = jax.random.PRNGKey(4)
     problem = build_problem(
         "burgers1d",
         ProblemConfig(seed=4, width=8, depth=2, n_domain=32, n_boundary=16, n_initial=16),
-        key,
+        seed=4,
     )
     fit = PINNFitness.from_problem(problem)
     x0 = np.asarray(fit.initial_vector())

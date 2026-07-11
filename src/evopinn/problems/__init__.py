@@ -1,4 +1,4 @@
-"""PINN problem definitions backed by jinns."""
+"""PINN problem definitions backed by PINA."""
 
 from __future__ import annotations
 

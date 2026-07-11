@@ -5,7 +5,6 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Callable
 
-import jax.numpy as jnp
 import matplotlib
 
 matplotlib.use("Agg")
@@ -14,7 +13,7 @@ import numpy as np
 
 
 def plot_solution_field(
-    predict_fn: Callable[[jnp.ndarray], jnp.ndarray],
+    predict_fn: Callable[[np.ndarray], np.ndarray],
     domain: dict[str, float],
     path: str | Path,
     *,
@@ -32,7 +31,7 @@ def plot_solution_field(
 
     vals = []
     for z in pts:
-        vals.append(float(np.asarray(predict_fn(jnp.asarray(z))).reshape(())))
+        vals.append(float(np.asarray(predict_fn(z)).reshape(())))
     U = np.asarray(vals).reshape(n_t, n_x)
 
     fig, ax = plt.subplots(figsize=(6, 4))

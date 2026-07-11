@@ -26,7 +26,7 @@ optimizer:
     verbose: false
 wandb:
   enabled: true
-  project: EvoPINN
+  project: EvoPINNacle
   entity: rasa_research
   group: burgers1d_adam
   name: burgers1d_adam_seed0
@@ -36,5 +36,4 @@ wandb:
   - adam
   - soo
   - gd
-  - seed0
 result_subdir: burgers1d/soo/gd/adam/adam_seed0

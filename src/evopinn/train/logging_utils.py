@@ -13,7 +13,7 @@ from typing import Any
 @dataclass
 class WandbConfig:
     enabled: bool = True
-    project: str = "EvoPINN"
+    project: str = "EvoPINNacle"
     entity: str = "rasa_research"
     group: str | None = None
     name: str | None = None
@@ -117,7 +117,7 @@ def wandb_config_from_dict(
     raw_tags = list(w.get("tags", defaults.get("tags") or []))
     return WandbConfig(
         enabled=bool(w.get("enabled", defaults.get("enabled", True))),
-        project=str(w.get("project", defaults.get("project", "EvoPINN"))),
+        project=str(w.get("project", defaults.get("project", "EvoPINNacle"))),
         entity=str(w.get("entity", defaults.get("entity", "rasa_research"))),
         group=group,
         name=w.get("name") or defaults.get("name"),

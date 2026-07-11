@@ -10,9 +10,9 @@ from evopinn.optimizers.soo.ea._optax_factory import build_optax_optimizer
 
 
 def test_defaults_cover_all_registered_optimizers():
-    from evopinn.optimizers import MOO_REGISTRY, SOO_REGISTRY
+    from evopinn.optimizers import MOO_GD_REGISTRY, MOO_REGISTRY, SOO_REGISTRY
 
-    registered = set(SOO_REGISTRY) | set(MOO_REGISTRY)
+    registered = set(SOO_REGISTRY) | set(MOO_REGISTRY) | set(MOO_GD_REGISTRY)
     assert registered == set(DEFAULT_OPTIMIZER_KWARGS)
 
 
@@ -77,6 +77,9 @@ def test_create_optimizer_uses_yaml_kwargs():
     opt = create_optimizer("mopso", seed=0, inertia=0.7, archive_size=120)
     assert opt.inertia == 0.7
     assert opt.archive_size == 120
+
+    opt = create_optimizer("adam", mode="moo", seed=0, learning_rate=0.01)
+    assert opt.learning_rate == 0.01
 
 
 def test_optimizer_kwargs_helper_matches_defaults():

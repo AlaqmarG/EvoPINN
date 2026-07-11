@@ -18,6 +18,13 @@ from evopinn.viz.objective_space import (
 )
 
 
+def _eval_population(fitness_fn: Callable, population: jnp.ndarray) -> jnp.ndarray:
+    """Evaluate fitness for each member (numpy fitness, jax output for evosax)."""
+    pop_np = np.asarray(population)
+    vals = [float(np.asarray(fitness_fn(pop_np[i])).reshape(())) for i in range(pop_np.shape[0])]
+    return jnp.asarray(vals, dtype=jnp.float64)
+
+
 def _track_population_objectives(
     fitness_fn: Any,
     population: jnp.ndarray,
@@ -97,13 +104,10 @@ def run_distribution_based(
     n_evals = 0
     t0 = time.perf_counter()
 
-    eval_fn = jax.jit(jax.vmap(fitness_fn))
-
     for _ in range(n_gen):
         key, key_ask, key_tell = jax.random.split(key, 3)
         population, state = es.ask(key_ask, state, params)
-        fitness = eval_fn(population)
-        fitness = jnp.asarray(fitness).reshape((population.shape[0],))
+        fitness = _eval_population(fitness_fn, population)
         state, _metrics = es.tell(key_tell, population, fitness, state, params)
         n_evals += int(population.shape[0])
         record_best_in_population(history, fitness_fn, population, fitness)
@@ -155,9 +159,7 @@ def run_population_based(
     population = jnp.asarray(x0)[None, :] + sigma_init * noise
     population = population.at[0].set(jnp.asarray(x0))
 
-    eval_fn = jax.jit(jax.vmap(fitness_fn))
-    fitness = eval_fn(population)
-    fitness = jnp.asarray(fitness).reshape((pop_size,))
+    fitness = _eval_population(fitness_fn, population)
 
     params = es_params if es_params is not None else es.default_params
     key, subkey = jax.random.split(key)
@@ -175,8 +177,7 @@ def run_population_based(
     for _ in range(n_gen):
         key, key_ask, key_tell = jax.random.split(key, 3)
         population, state = es.ask(key_ask, state, params)
-        fitness = eval_fn(population)
-        fitness = jnp.asarray(fitness).reshape((population.shape[0],))
+        fitness = _eval_population(fitness_fn, population)
         state, _metrics = es.tell(key_tell, population, fitness, state, params)
         n_evals += int(population.shape[0])
         record_best_in_population(history, fitness_fn, population, fitness)

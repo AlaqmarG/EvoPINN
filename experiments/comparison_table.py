@@ -9,8 +9,9 @@ PROBLEM_ORDER: tuple[str, ...] = ("burgers1d", "allen_cahn1d")
 
 OPTIMIZER_ORDER: tuple[str, ...] = (
     "adam",
-    "ngd",
-    "ssbfgs",
+    "sgd",
+    "sgd_nesterov",
+    "lbfgs",
     "cmaes",
     "openes",
     "de",

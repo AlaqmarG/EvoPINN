@@ -1,54 +1,50 @@
-"""1-D Allen–Cahn equation (forward PINN)."""
+"""1-D Allen–Cahn equation (forward PINN via PINA)."""
 
 from __future__ import annotations
 
-import equinox as eqx
-import jax
-import jax.numpy as jnp
-import jinns
-from jaxtyping import Array, Float
+import torch
+from pina import Condition
+from pina.domain import CartesianDomain
+from pina.equation import Equation
+from pina.equation.zoo import AllenCahnEquation, FixedValue
+from pina.problem import SpatialProblem, TimeDependentProblem
 
-from evopinn.nn.mlp import create_pinn_mlp
 from evopinn.problems.base import ProblemBundle, ProblemConfig
+from evopinn.problems.pina_common import ALLEN_CAHN_CONDITION_MAP, build_pina_stack
 
 
-class AllenCahnEquation(jinns.loss.PDENonStatio):
-    r"""
-    Allen–Cahn dynamics (1-D):
+def _initial_condition(input_, output_):
+    x = input_.extract("x")
+    u_0 = x**2 * torch.cos(torch.pi * x)
+    return output_ - u_0
 
-    .. math::
 
-        u_t - \varepsilon^2 u_{xx} + 5 u^3 - 5 u = 0
-    """
+class EvoAllenCahnProblem(TimeDependentProblem, SpatialProblem):
+    """Allen–Cahn with Dirichlet BC u=±1 (jinns-compatible formulation)."""
 
-    eps: Float[Array, ""] = eqx.field(converter=jnp.asarray, default=0.01, kw_only=True)
+    output_variables = ["u"]
+    spatial_domain = CartesianDomain({"x": [-1, 1]})
+    temporal_domain = CartesianDomain({"t": [0, 1]})
 
-    def equation(
-        self,
-        t_x: Float[Array, "1+dim"],
-        u: eqx.Module,
-        params: jinns.parameters.Params,
-    ) -> Float[Array, "1"]:
-        u_ = lambda z: jnp.squeeze(u(z, params)[u.slice_solution])
-        du = jax.grad(u_)
-        d2u_dx = jax.grad(lambda z: du(z)[1])
-        du_vals = du(t_x)
-        eps2 = self.eps**2
-        uu = u_(t_x)
-        return du_vals[0:1] + self.Tmax * (
-            -eps2 * d2u_dx(t_x)[1:2] + 5.0 * uu**3 - 5.0 * uu
+    domains = {
+        "D": spatial_domain.update(temporal_domain),
+        "t0": spatial_domain.update(CartesianDomain({"t": 0})),
+        "boundary": spatial_domain.partial().update(temporal_domain),
+    }
+
+    conditions = {
+        "boundary": Condition(domain="boundary", equation=FixedValue(-1.0)),
+        "t0": Condition(domain="t0", equation=Equation(_initial_condition)),
+    }
+
+    def __init__(self, alpha: float = 1e-4, beta: float = 5.0):
+        super().__init__()
+        self.alpha = float(alpha)
+        self.beta = float(beta)
+        self.conditions["D"] = Condition(
+            domain="D",
+            equation=AllenCahnEquation(alpha=self.alpha, beta=self.beta),
         )
-
-
-class AllenCahnBoundary(jinns.loss.BoundaryConditionAbstract):
-    """Dirichlet BC u(t,-1)=u(t,1)=-1."""
-
-    def equation_u(self, inputs, u, params):
-        return (u(inputs[..., 0], params), u(inputs[..., 1], params))
-
-    def equation_f(self, inputs, params, **kwargs):
-        ones = -jnp.ones((1,))
-        return (ones, ones)
 
 
 class AllenCahn1D:
@@ -56,71 +52,33 @@ class AllenCahn1D:
 
     name = "allen_cahn1d"
 
-    def build(self, config: ProblemConfig, key: jax.Array) -> ProblemBundle:
+    def build(self, config: ProblemConfig, seed: int | None = None) -> ProblemBundle:
         eps = float(config.extra.get("eps", 0.01))
         tmax = float(config.tmax)
         xmin, xmax = -1.0, 1.0
         tmin = 0.0
 
-        key, net_key, data_key = jax.random.split(key, 3)
-        u, init_nn_params = create_pinn_mlp(
-            net_key,
-            eq_type="PDENonStatio",
-            in_size=2,
-            width=config.width,
-            depth=config.depth,
-            out_size=1,
-        )
-        params = jinns.parameters.Params(nn_params=init_nn_params, eq_params=None)
+        cfg = config
+        if seed is not None:
+            cfg = ProblemConfig(**{**config.__dict__, "seed": int(seed)})
 
-        n = config.n_domain
-        nb = config.n_boundary
-        ni = config.n_initial
-        domain_batch_size = config.domain_batch_size or n
-        border_batch_size = config.border_batch_size or max(nb // 2, 1)
-        initial_batch_size = config.initial_batch_size or ni
-
-        data = jinns.data.CubicMeshPDENonStatio(
-            key=data_key,
-            n=n,
-            nb=nb,
-            ni=ni,
-            domain_batch_size=domain_batch_size,
-            border_batch_size=border_batch_size,
-            initial_batch_size=initial_batch_size,
-            dim=1,
-            min_pts=(xmin,),
-            max_pts=(xmax,),
-            tmin=tmin,
-            tmax=tmax,
-            method="uniform",
-        )
-
-        loss_weights = jinns.loss.LossWeightsPDENonStatio(
-            dyn_loss=jnp.asarray(1.0),
-            initial_condition=jnp.asarray(1.0),
-            boundary_loss=jnp.asarray(1.0),
-        )
-
-        def u0(x):
-            return x**2 * jnp.cos(jnp.pi * x)
-
-        loss = jinns.loss.LossPDENonStatio(
-            u=u,
-            loss_weights=loss_weights,
-            dynamic_loss=AllenCahnEquation(Tmax=tmax, eps=jnp.asarray(eps)),
-            boundary_condition=AllenCahnBoundary(),
-            initial_condition_fun=u0,
-            params=params,
+        alpha = eps**2
+        pina_problem = EvoAllenCahnProblem(alpha=alpha, beta=5.0)
+        model, solver, batches = build_pina_stack(
+            pina_problem,
+            cfg,
+            has_boundary=True,
+            condition_map=ALLEN_CAHN_CONDITION_MAP,
         )
 
         return ProblemBundle(
             name=self.name,
-            u=u,
-            params=params,
-            data=data,
-            loss=loss,
-            config=config,
+            pina_problem=pina_problem,
+            model=model,
+            solver=solver,
+            batches=batches,
+            condition_map=ALLEN_CAHN_CONDITION_MAP,
+            config=cfg,
             eq_param_names=(),
             u_ref=None,
             domain={"xmin": xmin, "xmax": xmax, "tmin": tmin, "tmax": tmax},

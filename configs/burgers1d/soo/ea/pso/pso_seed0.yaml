@@ -28,7 +28,7 @@ optimizer:
     social: 2.0
 wandb:
   enabled: true
-  project: EvoPINN
+  project: EvoPINNacle
   entity: rasa_research
   group: burgers1d_pso
   name: burgers1d_pso_seed0
@@ -38,5 +38,4 @@ wandb:
   - pso
   - soo
   - ea
-  - seed0
 result_subdir: burgers1d/soo/ea/pso/pso_seed0
