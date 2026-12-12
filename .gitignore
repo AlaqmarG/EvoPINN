@@ -26,21 +26,14 @@ htmlcov/
 results/
 logs/
 wandb/
-reports/*.aux
-reports/*.log
-reports/*.out
-reports/*.fls
-reports/*.fdb_latexmk
-reports/*.pdf
-reports/*.synctex.gz
-reports/**/*.aux
-reports/**/*.log
-reports/**/*.out
-reports/**/*.fls
-reports/**/*.fdb_latexmk
+# Reports: keep only LaTeX sources and PDFs (figures + compiled report)
+reports/**
+!reports/**/
+!reports/**/*.tex
+!reports/**/*.pdf
+reports/**/build/
 *.png
 !docs/**/*.png
-!reports/**/*.png
 
 # IDE / OS
 .idea/

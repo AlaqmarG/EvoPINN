@@ -18,6 +18,9 @@ ALL_OPTIMIZERS = SOO_GD | SOO_EA | MOO_GD | MOO_EA
 
 OPTIMIZER_DISPLAY_NAMES: dict[str, str] = {
     "adam": "Adam",
+    "sgd": "SGD",
+    "sgd_nesterov": "SGD+Nesterov",
+    "lbfgs": "L-BFGS",
     "ngd": "NGD",
     "ssbfgs": "ssBFGS",
     "cmaes": "CMA-ES",

@@ -30,7 +30,7 @@ pip install -e ".[dev]"
 Generate one YAML per experiment setting:
 
 ```bash
-python experiments/generate_configs.py
+python scripts/generate_configs.py
 ```
 
 Configs are organized as `configs/<problem>/<mode>/<paradigm>/<method>/<method>_seed<N>.yaml`
@@ -48,8 +48,8 @@ Each file sets:
 ### Run one experiment
 
 ```bash
-python -m experiments.run --config configs/burgers1d/soo/gd/adam/adam_seed0.yaml
-python -m experiments.run --config configs/burgers1d/soo/ea/cmaes/cmaes_seed0.yaml --seed 0
+python -m scripts.run --config configs/burgers1d/soo/gd/adam/adam_seed0.yaml
+python -m scripts.run --config configs/burgers1d/soo/ea/cmaes/cmaes_seed0.yaml --seed 0
 ```
 
 - Logs → `logs/<problem>/<mode>/<paradigm>/<method>/<method>_seed<N>/run.log` (mirrors `results/`)
@@ -59,8 +59,8 @@ python -m experiments.run --config configs/burgers1d/soo/ea/cmaes/cmaes_seed0.ya
 ### Comparison suite + LaTeX report
 
 ```bash
-python -m experiments.run_suite --wandb-mode online
-python -m experiments.compare --results-dir results --latex
+python -m scripts.run_suite --wandb-mode online
+python -m scripts.compare --results-dir results --latex
 ```
 
 Report: `reports/YYYY-MM-DD/HH-MM-SS/report.tex` (with comparison CSVs in the same folder).
@@ -79,7 +79,7 @@ Report: `reports/YYYY-MM-DD/HH-MM-SS/report.tex` (with comparison CSVs in the sa
 | `results/` | Run artifacts mirroring the config tree |
 | `logs/` | Per-run text logs mirroring the config tree (`…/run.log`; batch logs under `logs/batch/`) |
 | `reports/` | Dated reports (`YYYY-MM-DD/HH-MM-SS/report.tex`) and comparison CSVs |
-| `experiments/` | CLI runners |
+| `scripts/` | CLI runners |
 
 ## Citation / related work
 
