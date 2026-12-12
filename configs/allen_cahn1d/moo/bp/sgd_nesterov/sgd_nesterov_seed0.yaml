@@ -14,9 +14,9 @@ problem:
   extra:
     eps: 0.01
 budget:
-  max_steps: 1000
-  population_size: 64
-  max_evals: 64000
+  max_steps: 7111
+  population_size: 9
+  max_evals: 63999
 optimizer:
   name: sgd_nesterov
   kwargs:

@@ -64,6 +64,14 @@ def main() -> None:
         "population_size": POP_SIZE,
         "max_evals": MAX_EVALS,
     }
+    # MOO/BP: N networks (one per loss weighting) for T steps each, N * T <= MAX_EVALS.
+    MOO_BP_NETWORKS = 9
+    MOO_BP_STEPS = MAX_EVALS // MOO_BP_NETWORKS
+    budget_moo_bp = {
+        "max_steps": MOO_BP_STEPS,
+        "population_size": MOO_BP_NETWORKS,
+        "max_evals": MOO_BP_NETWORKS * MOO_BP_STEPS,
+    }
     smoke_budget_soo = {
         "n_steps": 15,
         "max_steps": 3,
@@ -153,7 +161,7 @@ def main() -> None:
                             "tmax": 1.0,
                             "extra": pcfg["extra"],
                         },
-                        "budget": budget_moo,
+                        "budget": budget_moo_bp if par == "bp" else budget_moo,
                         "optimizer": {"name": opt, "kwargs": optimizer_kwargs(opt)},
                         "wandb": {
                             "enabled": True,
