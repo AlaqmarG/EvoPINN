@@ -21,11 +21,20 @@ import matplotlib
 
 matplotlib.use("Agg")
 matplotlib.rcParams.update({"font.size": 11, "pdf.fonttype": 42})
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 
-from scripts.plot_report import PROBLEM_TITLES, TAXONOMY_ORDER, latest_report  # noqa: E402
+TAXONOMY_ORDER = ["SOO/GD", "SOO/EA", "MOO/GD", "MOO/EA"]
+PROBLEM_TITLES = {"burgers1d": "Burgers 1D", "allen_cahn1d": "Allen-Cahn 1D"}
+
+
+def latest_report(root: Path) -> Path:
+    """Most recent report folder (reports/<date>/<time>) that has a comparison_table.csv."""
+    csvs = sorted(root.glob("*/*/comparison_table.csv"))
+    if not csvs:
+        raise SystemExit(f"No comparison_table.csv under {root}")
+    return csvs[-1].parent
 
 
 def _load_taxonomy():
@@ -107,7 +116,7 @@ def fetch_history(report: Path) -> pd.DataFrame:
 
     table = pd.read_csv(report / "comparison_table.csv")
     meta = table.drop_duplicates("run").set_index("run")
-    seeds = set(int(s) for s in table["seed"])
+    seeds = {int(s) for s in table["seed"]}
     api = wandb.Api(timeout=120)
     latest: dict[str, tuple] = {}
     for project in WANDB_PROJECTS:

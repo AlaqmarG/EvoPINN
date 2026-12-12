@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import json
-import shutil
 from pathlib import Path
 
 import yaml
@@ -113,90 +111,3 @@ def find_result_dir(
         if candidate is not None and (candidate / "metrics.json").exists():
             return candidate
     return None
-
-
-def migrate_flat_results(results_root: Path, configs_dir: Path, *, dry_run: bool = False) -> list[str]:
-    """Move legacy ``results/<run_name>/`` dirs into nested layout."""
-    moves: list[str] = []
-    configs_by_run = {}
-    for cfg_path in discover_configs(configs_dir, include_smoke=True):
-        configs_by_run[load_run_name(cfg_path)] = cfg_path
-
-    skip_names = set()
-    for entry in sorted(results_root.iterdir()):
-        if not entry.is_dir() or entry.name in skip_names:
-            continue
-        # Already nested if parent is not results_root... only top-level flat dirs here
-        cfg_path = configs_by_run.get(entry.name)
-        if cfg_path is None:
-            continue
-        target = result_dir_for_config(results_root, cfg_path, configs_dir)
-        if entry.resolve() == target.resolve():
-            continue
-        if target.exists():
-            continue
-        moves.append(f"{entry.name} -> {target.relative_to(results_root).as_posix()}")
-        if dry_run:
-            continue
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.move(str(entry), str(target))
-        _patch_run_dir(target, results_root)
-
-    return moves
-
-
-def migrate_nested_results(
-    results_root: Path,
-    configs_dir: Path,
-    *,
-    dry_run: bool = False,
-) -> list[str]:
-    """Move nested dirs from ``.../paradigm/<opt>_seed<N>`` to ``.../paradigm/<opt>/<opt>_seed<N>``."""
-    moves: list[str] = []
-    for cfg_path in discover_configs(configs_dir, include_smoke=True):
-        target = result_dir_for_config(results_root, cfg_path, configs_dir)
-        source = nested_result_dir_without_method(results_root, cfg_path, configs_dir)
-        if source is None or not source.exists():
-            continue
-        if source.resolve() == target.resolve():
-            continue
-        if target.exists():
-            continue
-        moves.append(
-            f"{source.relative_to(results_root).as_posix()} -> "
-            f"{target.relative_to(results_root).as_posix()}"
-        )
-        if dry_run:
-            continue
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.move(str(source), str(target))
-        _patch_run_dir(target, results_root)
-    return moves
-
-
-def migrate_all_results(
-    results_root: Path,
-    configs_dir: Path,
-    *,
-    dry_run: bool = False,
-) -> list[str]:
-    """Apply flat → nested and nested → method-folder migrations."""
-    moves = migrate_flat_results(results_root, configs_dir, dry_run=dry_run)
-    moves.extend(migrate_nested_results(results_root, configs_dir, dry_run=dry_run))
-    return moves
-
-
-def _patch_run_dir(run_dir: Path, results_root: Path) -> None:
-    """Update stored paths after moving a result directory."""
-    metrics_path = run_dir / "metrics.json"
-    if metrics_path.exists():
-        metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
-        metrics["run_dir"] = str(run_dir)
-        metrics_path.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
-
-    resolved_path = run_dir / "config_resolved.yaml"
-    if resolved_path.exists():
-        resolved = yaml.safe_load(resolved_path.read_text(encoding="utf-8"))
-        resolved["run_dir"] = str(run_dir)
-        resolved["result_subdir"] = run_dir.relative_to(results_root).as_posix()
-        resolved_path.write_text(yaml.safe_dump(resolved, sort_keys=False), encoding="utf-8")
