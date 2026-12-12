@@ -1,0 +1,340 @@
+=== seed34 retry 2026-07-12T00:38:09Z ===
+Running allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed3.yaml ...
+2026-07-11 20:38:14 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed3 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_sgd_nesterov name=allen_cahn1d_sgd_nesterov_seed3 mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_203814-ivdygvw4
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run allen_cahn1d_sgd_nesterov_seed3
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/ivdygvw4
+2026-07-11 20:38:16 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed3 | Starting run allen_cahn1d_sgd_nesterov_seed3 (group=allen_cahn1d_sgd_nesterov, seed=3)
+2026-07-11 20:38:16 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed3 | Log file: logs/allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed3/run.log
+2026-07-11 20:38:16 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed3 | Problem=allen_cahn1d optimizer=sgd_nesterov mode=soo
+2026-07-11 20:38:16 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed3 | Built problem; collocation n=256
+2026-07-11 20:38:16 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed3 | Parameter dimension d=921
+2026-07-11 20:38:16 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed3 | Optimizer kwargs: {'learning_rate': 0.01, 'momentum': 0.9, 'verbose': False, 'seed': 3}
+2026-07-11 20:38:16 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed3 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': 64000, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 20:43:08 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed3 | Optimization finished: n_evals=64000 wall_time_s=281.597 best_fitness=nan
+wandb: Adding directory to artifact (results/allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed3)... Done. 0.0s
+2026-07-11 20:43:51 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed3 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'sgd_nesterov', 'seed': 3, 'group': 'allen_cahn1d_sgd_nesterov', 'run_name': 'allen_cahn1d_sgd_nesterov_seed3', 'n_evals': 64000, 'wall_time_s': 281.5965206969995, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'gd', 'taxonomy': 'SOO/GD', 'residuals/total': nan, 'residuals/dyn_loss': nan, 'residuals/initial_condition': nan, 'residuals/boundary_loss': nan, 'best_fitness': nan, 'n_params': 921, 'nadir_objectives': 3.916828751564026, 'nadir_objectives_0': 1.8317537307739258, 'nadir_objectives_1': 0.2856299877166748, 'nadir_objectives_2': 1.7994450330734253, 'pareto_size': 1.0, 'hypervolume': nan, 'normalized_hypervolume': nan, 'spacing': 0.0, 'selected_objectives': nan, 'selected_objectives_0': nan, 'selected_objectives_1': nan, 'selected_objectives_2': nan, 'run_dir': 'results/allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed3', 'log_path': 'logs/allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed3/run.log', 'log_subdir': 'allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed3'}
+wandb: uploading artifact allen_cahn1d_sgd_nesterov_seed3-artifacts; updating run metadata
+wandb: uploading artifact allen_cahn1d_sgd_nesterov_seed3-artifacts
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:      hypervolume/train ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂▂▂▂▂▁▁█
+wandb: mo_metrics/pareto_size ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:     mo_metrics/spacing ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb: norm_hypervolume/train ▂▃▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▇▇▇▇▇▇▇▇▇██████▄▁▁
+wandb:                    +10 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval nan
+wandb:          boundary_loss/train nan
+wandb:                dyn_loss/eval nan
+wandb:               dyn_loss/train nan
+wandb:             hypervolume/eval nan
+wandb:            hypervolume/train 6.386517450937352e+17
+wandb:  initial_condition_loss/eval nan
+wandb: initial_condition_loss/train nan
+wandb:       mo_metrics/pareto_size 1
+wandb:           mo_metrics/spacing 0
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run allen_cahn1d_sgd_nesterov_seed3 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/ivdygvw4
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 7 W&B file(s), 0 media file(s), 9 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_203814-ivdygvw4/logs
+{
+  "problem": "allen_cahn1d",
+  "optimizer": "sgd_nesterov",
+  "seed": 3,
+  "group": "allen_cahn1d_sgd_nesterov",
+  "run_name": "allen_cahn1d_sgd_nesterov_seed3",
+  "n_evals": 64000,
+  "wall_time_s": 281.5965206969995,
+  "mode": "soo",
+  "objective": "soo",
+  "paradigm": "gd",
+  "taxonomy": "SOO/GD",
+  "residuals": {
+    "total": NaN,
+    "dyn_loss": NaN,
+    "initial_condition": NaN,
+    "boundary_loss": NaN
+  },
+  "best_fitness": NaN,
+  "n_params": 921,
+  "random_reference_objectives": [
+    [
+      1.8317537307739258,
+      0.2856299877166748,
+      1.7994450330734253
+    ],
+    [
+      0.0539746955037117,
+      0.11664009094238281,
+      0.9002351760864258
+    ],
+    [
+      1.2080270051956177,
+      0.09731339663267136,
+      0.5888622999191284
+    ],
+    [
+      0.06335840374231339,
+      0.11490282416343689,
+      0.8851200938224792
+    ],
+    [
+      0.30045533180236816,
+      0.1862523853778839,
+      1.2663204669952393
+    ],
+    [
+      0.11642958968877792,
+      0.16207332909107208,
+      1.1367077827453613
+    ],
+    [
+      0.1665763109922409,
+      0.11051885038614273,
+      0.8928107023239136
+    ],
+    [
+      0.32372307777404785,
+      0.18031971156597137,
+      1.2365474700927734
+    ],
+    [
+      0.30323877930641174,
+      0.11110243946313858,
+      0.789772093296051
+    ],
+    [
+      0.4724331498146057,
+      0.20047062635421753,
+      1.271388053894043
+    ],
+    [
+      0.5988941192626953,
+      0.2126513123512268,
+      1.360145092010498
+    ],
+    [
+      0.17801129817962646,
+      0.16778171062469482,
+      1.1740037202835083
+    ],
+    [
+      0.9519903063774109,
+      0.2334551066160202,
+      1.4824949502944946
+    ],
+    [
+      0.7561094164848328,
+      0.09457972645759583,
+      0.6502904891967773
+    ],
+    [
+      0.01114803645759821,
+      0.1386737823486328,
+      1.0297867059707642
+    ],
+    [
+      0.39565902948379517,
+      0.2007940262556076,
+      1.2267189025878906
+    ]
+  ],
+  "nadir_objectives": [
+    1.8317537307739258,
+    0.2856299877166748,
+    1.7994450330734253
+  ],
+  "pareto_size": 1.0,
+  "hypervolume": NaN,
+  "normalized_hypervolume": NaN,
+  "spacing": 0.0,
+  "selected_objectives": [
+    NaN,
+    NaN,
+    NaN
+  ],
+  "run_dir": "results/allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed3",
+  "log_path": "logs/allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed3/run.log",
+  "log_subdir": "allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed3"
+}
+  done: allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed3.yaml
+Running allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed4.yaml ...
+2026-07-11 20:43:58 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed4 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_sgd_nesterov name=allen_cahn1d_sgd_nesterov_seed4 mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_204359-pzmlb05m
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run allen_cahn1d_sgd_nesterov_seed4
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/pzmlb05m
+2026-07-11 20:44:00 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed4 | Starting run allen_cahn1d_sgd_nesterov_seed4 (group=allen_cahn1d_sgd_nesterov, seed=4)
+2026-07-11 20:44:00 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed4 | Log file: logs/allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed4/run.log
+2026-07-11 20:44:00 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed4 | Problem=allen_cahn1d optimizer=sgd_nesterov mode=soo
+2026-07-11 20:44:00 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed4 | Built problem; collocation n=256
+2026-07-11 20:44:00 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed4 | Parameter dimension d=921
+2026-07-11 20:44:00 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed4 | Optimizer kwargs: {'learning_rate': 0.01, 'momentum': 0.9, 'verbose': False, 'seed': 4}
+2026-07-11 20:44:01 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed4 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': 64000, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 20:48:52 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed4 | Optimization finished: n_evals=64000 wall_time_s=281.675 best_fitness=nan
+wandb: Adding directory to artifact (results/allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed4)... Done. 0.0s
+2026-07-11 20:49:36 | INFO | evopinn.allen_cahn1d_sgd_nesterov_seed4 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'sgd_nesterov', 'seed': 4, 'group': 'allen_cahn1d_sgd_nesterov', 'run_name': 'allen_cahn1d_sgd_nesterov_seed4', 'n_evals': 64000, 'wall_time_s': 281.67482543499864, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'gd', 'taxonomy': 'SOO/GD', 'residuals/total': nan, 'residuals/dyn_loss': nan, 'residuals/initial_condition': nan, 'residuals/boundary_loss': nan, 'best_fitness': nan, 'n_params': 921, 'nadir_objectives': 2.9277782887220383, 'nadir_objectives_0': 1.1958458423614502, 'nadir_objectives_1': 0.24788109958171844, 'nadir_objectives_2': 1.4840513467788696, 'pareto_size': 1.0, 'hypervolume': nan, 'normalized_hypervolume': nan, 'spacing': 0.0, 'selected_objectives': nan, 'selected_objectives_0': nan, 'selected_objectives_1': nan, 'selected_objectives_2': nan, 'run_dir': 'results/allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed4', 'log_path': 'logs/allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed4/run.log', 'log_subdir': 'allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed4'}
+wandb: uploading artifact allen_cahn1d_sgd_nesterov_seed4-artifacts; updating run metadata
+wandb: uploading artifact allen_cahn1d_sgd_nesterov_seed4-artifacts
+wandb: 
+wandb: Run history:
+wandb:      hypervolume/train ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▁▁█
+wandb: mo_metrics/pareto_size ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:     mo_metrics/spacing ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb: norm_hypervolume/train ▄▅▄▅▃▄▅▅▅▅▅▅▅▅▅▅▅▅▆▆▆▆▆▆▆▆▆▇▇▇▇▇▇▇▇█▅▁▁▁
+wandb:                    +10 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval nan
+wandb:          boundary_loss/train nan
+wandb:                dyn_loss/eval nan
+wandb:               dyn_loss/train nan
+wandb:             hypervolume/eval nan
+wandb:            hypervolume/train 164899572862959.94
+wandb:  initial_condition_loss/eval nan
+wandb: initial_condition_loss/train nan
+wandb:       mo_metrics/pareto_size 1
+wandb:           mo_metrics/spacing 0
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run allen_cahn1d_sgd_nesterov_seed4 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/pzmlb05m
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 7 W&B file(s), 0 media file(s), 9 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_204359-pzmlb05m/logs
+{
+  "problem": "allen_cahn1d",
+  "optimizer": "sgd_nesterov",
+  "seed": 4,
+  "group": "allen_cahn1d_sgd_nesterov",
+  "run_name": "allen_cahn1d_sgd_nesterov_seed4",
+  "n_evals": 64000,
+  "wall_time_s": 281.67482543499864,
+  "mode": "soo",
+  "objective": "soo",
+  "paradigm": "gd",
+  "taxonomy": "SOO/GD",
+  "residuals": {
+    "total": NaN,
+    "dyn_loss": NaN,
+    "initial_condition": NaN,
+    "boundary_loss": NaN
+  },
+  "best_fitness": NaN,
+  "n_params": 921,
+  "random_reference_objectives": [
+    [
+      0.055930979549884796,
+      0.12467901408672333,
+      0.8996021747589111
+    ],
+    [
+      1.1958458423614502,
+      0.10007446259260178,
+      0.5886675715446472
+    ],
+    [
+      0.06410162150859833,
+      0.1226247251033783,
+      0.8843123316764832
+    ],
+    [
+      0.2981990575790405,
+      0.19549660384655,
+      1.266572117805481
+    ],
+    [
+      0.11825982481241226,
+      0.16887229681015015,
+      1.1361407041549683
+    ],
+    [
+      0.16009114682674408,
+      0.11075006425380707,
+      0.8938803672790527
+    ],
+    [
+      0.3352999687194824,
+      0.18381339311599731,
+      1.237454891204834
+    ],
+    [
+      0.30705732107162476,
+      0.12136313319206238,
+      0.7870227098464966
+    ],
+    [
+      0.47327420115470886,
+      0.20950233936309814,
+      1.2710195779800415
+    ],
+    [
+      0.5906704664230347,
+      0.222553089261055,
+      1.3606672286987305
+    ],
+    [
+      0.18606510758399963,
+      0.17248696088790894,
+      1.1743404865264893
+    ],
+    [
+      0.910478949546814,
+      0.24788109958171844,
+      1.4840513467788696
+    ],
+    [
+      0.7552211880683899,
+      0.10074734687805176,
+      0.6489009857177734
+    ],
+    [
+      0.011849785223603249,
+      0.14486919343471527,
+      1.0297737121582031
+    ],
+    [
+      0.39256757497787476,
+      0.21257886290550232,
+      1.2244980335235596
+    ],
+    [
+      0.05763847008347511,
+      0.1323568969964981,
+      0.9948977828025818
+    ]
+  ],
+  "nadir_objectives": [
+    1.1958458423614502,
+    0.24788109958171844,
+    1.4840513467788696
+  ],
+  "pareto_size": 1.0,
+  "hypervolume": NaN,
+  "normalized_hypervolume": NaN,
+  "spacing": 0.0,
+  "selected_objectives": [
+    NaN,
+    NaN,
+    NaN
+  ],
+  "run_dir": "results/allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed4",
+  "log_path": "logs/allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed4/run.log",
+  "log_subdir": "allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed4"
+}
+  done: allen_cahn1d/soo/gd/sgd_nesterov/sgd_nesterov_seed4.yaml

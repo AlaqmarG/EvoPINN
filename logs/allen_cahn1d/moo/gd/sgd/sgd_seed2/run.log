@@ -1,0 +1,76 @@
+2026-07-10 21:02:17 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_sgd_moo name=allen_cahn1d_sgd_moo_seed2 mode=online
+2026-07-10 21:02:21 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Starting run allen_cahn1d_sgd_moo_seed2 (group=allen_cahn1d_sgd_moo, seed=2)
+2026-07-10 21:02:21 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/sgd/sgd_seed2/run.log
+2026-07-10 21:02:21 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Problem=allen_cahn1d optimizer=sgd mode=moo
+2026-07-10 21:02:21 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Built problem; collocation n=256
+2026-07-10 21:02:21 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Parameter dimension d=921
+2026-07-10 21:02:21 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Optimizer kwargs: {'learning_rate': 0.01, 'verbose': False, 'seed': 2}
+2026-07-10 21:02:21 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-10 21:07:44 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Optimization finished: n_evals=64000 wall_time_s=322.310 best_fitness=[0.1847844123840332, 0.1634092926979065, 0.04724477231502533]
+2026-07-10 21:07:46 | ERROR | evopinn.allen_cahn1d_sgd_moo_seed2 | Experiment failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/train/runner.py", line 403, in run_experiment
+    plot_solution_field(
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/viz/solution.py", line 34, in plot_solution_field
+    vals.append(float(np.asarray(predict_fn(z)).reshape(())))
+                                 ^^^^^^^^^^^^^
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/train/runner.py", line 401, in predict_fn
+    return problem.u(z)
+           ^^^^^^^^^^^^
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/problems/base.py", line 75, in u
+    out = predict_field(model, t_x)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/problems/pina_common.py", line 116, in predict_field
+    out = model(inputs)
+          ^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/pina/_src/model/feed_forward.py", line 113, in forward
+    return self.model(x)
+           ^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+            ^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/_tensor.py", line 1530, in __torch_function__
+    ret = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: mat1 and mat2 must have the same dtype, but got Double and Float
+2026-07-10 23:00:45 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_sgd_moo name=allen_cahn1d_sgd_moo_seed2 mode=online
+2026-07-10 23:00:48 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Starting run allen_cahn1d_sgd_moo_seed2 (group=allen_cahn1d_sgd_moo, seed=2)
+2026-07-10 23:00:48 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/sgd/sgd_seed2/run.log
+2026-07-10 23:00:48 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Problem=allen_cahn1d optimizer=sgd mode=moo
+2026-07-10 23:00:48 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Built problem; collocation n=256
+2026-07-10 23:00:49 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Parameter dimension d=921
+2026-07-10 23:00:49 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Optimizer kwargs: {'learning_rate': 0.01, 'verbose': False, 'seed': 2}
+2026-07-10 23:00:49 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-10 23:06:06 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Optimization finished: n_evals=64000 wall_time_s=317.528 best_fitness=[0.1712447702884674, 0.15835118293762207, 0.048927146941423416]
+2026-07-10 23:06:09 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'sgd', 'seed': 2, 'group': 'allen_cahn1d_sgd_moo', 'run_name': 'allen_cahn1d_sgd_moo_seed2', 'n_evals': 64000, 'wall_time_s': 317.5283045109991, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.3770469166338444, 'residuals/dyn_loss': 0.1698833405971527, 'residuals/initial_condition': 0.15830688178539276, 'residuals/boundary_loss': 0.048856694251298904, 'best_fitness': 0.3785231001675129, 'best_fitness_0': 0.1712447702884674, 'best_fitness_1': 0.15835118293762207, 'best_fitness_2': 0.048927146941423416, 'n_params': 921, 'nadir_objectives': 3.9319542348384857, 'nadir_objectives_0': 1.8161239624023438, 'nadir_objectives_1': 0.33217331767082214, 'nadir_objectives_2': 1.7836569547653198, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.3785231001675129, 'single_solution/objectives_0': 0.1712447702884674, 'single_solution/objectives_1': 0.15835118293762207, 'single_solution/objectives_2': 0.048927146941423416, 'single_solution/residuals/total': 0.3770469166338444, 'single_solution/residuals/dyn_loss': 0.1698833405971527, 'single_solution/residuals/initial_condition': 0.15830688178539276, 'single_solution/residuals/boundary_loss': 0.048856694251298904, 'pareto_size': 52.0, 'hypervolume': 2.8465487286180866, 'normalized_hypervolume': 0.6997514506380323, 'spacing': 0.13039049668192645, 'selected_objectives': 0.3785231001675129, 'selected_objectives_0': 0.1712447702884674, 'selected_objectives_1': 0.15835118293762207, 'selected_objectives_2': 0.048927146941423416, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/gd/sgd/sgd_seed2', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/sgd/sgd_seed2/run.log', 'log_subdir': 'allen_cahn1d/moo/gd/sgd/sgd_seed2'}
+2026-07-11 00:55:23 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_sgd_moo name=allen_cahn1d_sgd_moo_seed2 mode=online
+2026-07-11 00:55:28 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Starting run allen_cahn1d_sgd_moo_seed2 (group=allen_cahn1d_sgd_moo, seed=2)
+2026-07-11 00:55:28 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/sgd/sgd_seed2/run.log
+2026-07-11 00:55:28 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Problem=allen_cahn1d optimizer=sgd mode=moo
+2026-07-11 00:55:28 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Built problem; collocation n=256
+2026-07-11 00:55:28 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Parameter dimension d=921
+2026-07-11 00:55:28 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Optimizer kwargs: {'learning_rate': 0.01, 'verbose': False, 'seed': 2}
+2026-07-11 00:55:28 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 01:00:53 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Optimization finished: n_evals=64000 wall_time_s=325.247 best_fitness=[0.1712447702884674, 0.15835118293762207, 0.048927146941423416]
+2026-07-11 01:00:57 | INFO | evopinn.allen_cahn1d_sgd_moo_seed2 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'sgd', 'seed': 2, 'group': 'allen_cahn1d_sgd_moo', 'run_name': 'allen_cahn1d_sgd_moo_seed2', 'n_evals': 64000, 'wall_time_s': 325.24719536299745, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.3770469166338444, 'residuals/dyn_loss': 0.1698833405971527, 'residuals/initial_condition': 0.15830688178539276, 'residuals/boundary_loss': 0.048856694251298904, 'best_fitness': 0.3785231001675129, 'best_fitness_0': 0.1712447702884674, 'best_fitness_1': 0.15835118293762207, 'best_fitness_2': 0.048927146941423416, 'n_params': 921, 'nadir_objectives': 3.9319542348384857, 'nadir_objectives_0': 1.8161239624023438, 'nadir_objectives_1': 0.33217331767082214, 'nadir_objectives_2': 1.7836569547653198, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.3785231001675129, 'single_solution/objectives_0': 0.1712447702884674, 'single_solution/objectives_1': 0.15835118293762207, 'single_solution/objectives_2': 0.048927146941423416, 'single_solution/residuals/total': 0.3770469166338444, 'single_solution/residuals/dyn_loss': 0.1698833405971527, 'single_solution/residuals/initial_condition': 0.15830688178539276, 'single_solution/residuals/boundary_loss': 0.048856694251298904, 'pareto_size': 52.0, 'hypervolume': 2.8465487286180866, 'normalized_hypervolume': 0.6997514506380323, 'spacing': 0.13039049668192645, 'selected_objectives': 0.3785231001675129, 'selected_objectives_0': 0.1712447702884674, 'selected_objectives_1': 0.15835118293762207, 'selected_objectives_2': 0.048927146941423416, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/gd/sgd/sgd_seed2', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/sgd/sgd_seed2/run.log', 'log_subdir': 'allen_cahn1d/moo/gd/sgd/sgd_seed2'}

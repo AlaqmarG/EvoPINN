@@ -1,0 +1,39 @@
+2026-07-10 21:13:08 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_sgd_nesterov_moo name=allen_cahn1d_sgd_nesterov_moo_seed1 mode=online
+2026-07-10 21:13:13 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Starting run allen_cahn1d_sgd_nesterov_moo_seed1 (group=allen_cahn1d_sgd_nesterov_moo, seed=1)
+2026-07-10 21:13:13 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1/run.log
+2026-07-10 21:13:13 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Problem=allen_cahn1d optimizer=sgd_nesterov mode=moo
+2026-07-10 21:13:13 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Built problem; collocation n=256
+2026-07-10 21:13:13 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Parameter dimension d=921
+2026-07-10 21:13:13 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Optimizer kwargs: {'learning_rate': 0.01, 'momentum': 0.9, 'verbose': False, 'seed': 1}
+2026-07-10 21:13:13 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-10 23:11:28 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_sgd_nesterov_moo name=allen_cahn1d_sgd_nesterov_moo_seed1 mode=online
+2026-07-10 23:11:31 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Starting run allen_cahn1d_sgd_nesterov_moo_seed1 (group=allen_cahn1d_sgd_nesterov_moo, seed=1)
+2026-07-10 23:11:31 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1/run.log
+2026-07-10 23:11:31 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Problem=allen_cahn1d optimizer=sgd_nesterov mode=moo
+2026-07-10 23:11:31 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Built problem; collocation n=256
+2026-07-10 23:11:32 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Parameter dimension d=921
+2026-07-10 23:11:32 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Optimizer kwargs: {'learning_rate': 0.01, 'momentum': 0.9, 'verbose': False, 'seed': 1}
+2026-07-10 23:11:32 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 01:06:25 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_sgd_nesterov_moo name=allen_cahn1d_sgd_nesterov_moo_seed1 mode=online
+2026-07-11 01:06:29 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Starting run allen_cahn1d_sgd_nesterov_moo_seed1 (group=allen_cahn1d_sgd_nesterov_moo, seed=1)
+2026-07-11 01:06:29 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1/run.log
+2026-07-11 01:06:29 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Problem=allen_cahn1d optimizer=sgd_nesterov mode=moo
+2026-07-11 01:06:29 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Built problem; collocation n=256
+2026-07-11 01:06:29 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Parameter dimension d=921
+2026-07-11 01:06:29 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Optimizer kwargs: {'learning_rate': 0.01, 'momentum': 0.9, 'verbose': False, 'seed': 1}
+2026-07-11 01:06:29 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 01:10:36 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_sgd_nesterov_moo name=allen_cahn1d_sgd_nesterov_moo_seed1 mode=online
+2026-07-11 01:10:40 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Starting run allen_cahn1d_sgd_nesterov_moo_seed1 (group=allen_cahn1d_sgd_nesterov_moo, seed=1)
+2026-07-11 01:10:40 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Log file: logs/allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1/run.log
+2026-07-11 01:10:40 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Problem=allen_cahn1d optimizer=sgd_nesterov mode=moo
+2026-07-11 01:10:40 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Built problem; collocation n=256
+2026-07-11 01:10:40 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Parameter dimension d=921
+2026-07-11 01:10:40 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Optimizer kwargs: {'learning_rate': 0.01, 'momentum': 0.9, 'verbose': False, 'seed': 1}
+2026-07-11 01:10:40 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 02:55:53 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Starting run allen_cahn1d_sgd_nesterov_moo_seed1 (group=allen_cahn1d_sgd_nesterov_moo, seed=1)
+2026-07-11 02:55:53 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Log file: logs/allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1/run.log
+2026-07-11 02:55:53 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Problem=allen_cahn1d optimizer=sgd_nesterov mode=moo
+2026-07-11 02:55:53 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Built problem; collocation n=256
+2026-07-11 02:55:54 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Parameter dimension d=921
+2026-07-11 02:55:54 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Optimizer kwargs: {'learning_rate': 0.01, 'momentum': 0.9, 'verbose': False, 'seed': 1}
+2026-07-11 02:55:54 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}

@@ -1,0 +1,159 @@
+Batch start 2026-07-08T22:26:29.980343+00:00
+
+=== allen_cahn1d_adam_seed0.yaml ===
+{
+  "problem": "allen_cahn1d",
+  "optimizer": "adam",
+  "seed": 0,
+  "group": "allen_cahn1d_soo",
+  "run_name": "allen_cahn1d_adam_seed0",
+  "n_evals": 150,
+  "wall_time_s": 1.0260315000195988,
+  "mode": "gradient",
+  "residuals": {
+    "total": 1.3964025878324116,
+    "dyn_loss": 0.396096595600929,
+    "initial_condition": 0.07792320172823644,
+    "boundary_loss": 0.922382790503246
+  },
+  "best_fitness": 1.4023289721855094,
+  "n_params": 921,
+  "run_dir": "C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\results\\allen_cahn1d_adam_seed0",
+  "log_path": "C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\logs\\allen_cahn1d_adam_seed0.log"
+}
+
+=== allen_cahn1d_ngd_seed0.yaml ===
+{
+  "problem": "allen_cahn1d",
+  "optimizer": "ngd",
+  "seed": 0,
+  "group": "allen_cahn1d_soo",
+  "run_name": "allen_cahn1d_ngd_seed0",
+  "n_evals": 150,
+  "wall_time_s": 6.5588981000182685,
+  "mode": "gradient",
+  "residuals": {
+    "total": 1.6135235020143132e-07,
+    "dyn_loss": 1.2521693619891701e-07,
+    "initial_condition": 3.263458506432903e-08,
+    "boundary_loss": 3.5008289381852737e-09
+  },
+  "best_fitness": 1.637991589419286e-07,
+  "n_params": 921,
+  "run_dir": "C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\results\\allen_cahn1d_ngd_seed0",
+  "log_path": "C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\logs\\allen_cahn1d_ngd_seed0.log"
+}
+
+=== allen_cahn1d_cmaes_seed0.yaml ===
+{
+  "problem": "allen_cahn1d",
+  "optimizer": "cmaes",
+  "seed": 0,
+  "group": "allen_cahn1d_soo",
+  "run_name": "allen_cahn1d_cmaes_seed0",
+  "n_evals": 600,
+  "wall_time_s": 4.6796443999919575,
+  "mode": "soo",
+  "residuals": {
+    "total": 56.53002413068182,
+    "dyn_loss": 48.60320304303569,
+    "initial_condition": 1.1181170088129013,
+    "boundary_loss": 6.808704078833223
+  },
+  "best_fitness": 56.5300241306818,
+  "n_params": 921,
+  "run_dir": "C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\results\\allen_cahn1d_cmaes_seed0",
+  "log_path": "C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\logs\\allen_cahn1d_cmaes_seed0.log"
+}
+
+=== allen_cahn1d_openes_seed0.yaml ===
+{
+  "problem": "allen_cahn1d",
+  "optimizer": "openes",
+  "seed": 0,
+  "group": "allen_cahn1d_soo",
+  "run_name": "allen_cahn1d_openes_seed0",
+  "n_evals": 600,
+  "wall_time_s": 0.6123659999866504,
+  "mode": "soo",
+  "residuals": {
+    "total": 31.627154661310534,
+    "dyn_loss": 28.321487721761045,
+    "initial_condition": 0.8996775900799348,
+    "boundary_loss": 2.405989349469554
+  },
+  "best_fitness": 31.62715466131055,
+  "n_params": 921,
+  "run_dir": "C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\results\\allen_cahn1d_openes_seed0",
+  "log_path": "C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\logs\\allen_cahn1d_openes_seed0.log"
+}
+
+=== allen_cahn1d_nsga2_seed0.yaml ===
+{
+  "problem": "allen_cahn1d",
+  "optimizer": "nsga2",
+  "seed": 0,
+  "group": "allen_cahn1d_moo",
+  "run_name": "allen_cahn1d_nsga2_seed0",
+  "n_evals": 560,
+  "wall_time_s": 0.3528682999894954,
+  "mode": "moo",
+  "residuals": {
+    "total": 1620.9690758489573,
+    "dyn_loss": 1617.5122560343566,
+    "initial_condition": 1.1812217243383967,
+    "boundary_loss": 2.275598090262342
+  },
+  "best_fitness": [
+    1617.5122560343566,
+    1.181221724338397,
+    2.275598090262342
+  ],
+  "n_params": 921,
+  "pareto_size": 15,
+  "hypervolume_2d": 439203.74508456374,
+  "relative_hypervolume": 0.9991527004224096,
+  "selected_objectives": [
+    1617.5122560343566,
+    1.181221724338397,
+    2.275598090262342
+  ],
+  "run_dir": "C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\results\\allen_cahn1d_nsga2_seed0",
+  "log_path": "C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\logs\\allen_cahn1d_nsga2_seed0.log"
+}
+
+=== allen_cahn1d_mopso_seed0.yaml ===
+{
+  "problem": "allen_cahn1d",
+  "optimizer": "mopso",
+  "seed": 0,
+  "group": "allen_cahn1d_moo",
+  "run_name": "allen_cahn1d_mopso_seed0",
+  "n_evals": 560,
+  "wall_time_s": 0.36528460000408813,
+  "mode": "moo",
+  "residuals": {
+    "total": 2.8924123536173676,
+    "dyn_loss": 1.7862430752924463,
+    "initial_condition": 0.10220395017617581,
+    "boundary_loss": 1.0039653281487455
+  },
+  "best_fitness": [
+    1.7862430752924463,
+    0.10220395017617581,
+    1.0039653281487455
+  ],
+  "n_params": 921,
+  "pareto_size": 12,
+  "hypervolume_2d": 178.07685446416917,
+  "relative_hypervolume": 0.9997447684300291,
+  "selected_objectives": [
+    1.7862430752924463,
+    0.10220395017617581,
+    1.0039653281487455
+  ],
+  "run_dir": "C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\results\\allen_cahn1d_mopso_seed0",
+  "log_path": "C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\logs\\allen_cahn1d_mopso_seed0.log"
+}
+
+Batch end failures=0

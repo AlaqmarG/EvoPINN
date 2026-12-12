@@ -1,0 +1,7 @@
+2026-07-09 09:52:27 | INFO | evopinn.smoke_burgers1d_adam_seed2 | Starting run smoke_burgers1d_adam_seed2 (group=smoke_burgers1d_soo, seed=2)
+2026-07-09 09:52:27 | INFO | evopinn.smoke_burgers1d_adam_seed2 | Problem=burgers1d optimizer=adam mode=soo
+2026-07-09 09:52:29 | INFO | evopinn.smoke_burgers1d_adam_seed2 | Built problem with n_params pending; collocation n=64
+2026-07-09 09:52:29 | INFO | evopinn.smoke_burgers1d_adam_seed2 | Parameter dimension d=105
+2026-07-09 09:52:29 | INFO | evopinn.smoke_burgers1d_adam_seed2 | Budget: {'max_evals': 24, 'max_generations': 3, 'max_seconds': None, 'population_size': 8, 'n_iter': 15}
+2026-07-09 09:52:35 | INFO | evopinn.smoke_burgers1d_adam_seed2 | Optimization finished: n_evals=15 wall_time_s=2.594 best_fitness=0.38786237498150383
+2026-07-09 09:52:50 | INFO | evopinn.smoke_burgers1d_adam_seed2 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'adam', 'seed': 2, 'group': 'smoke_burgers1d_soo', 'run_name': 'smoke_burgers1d_adam_seed2', 'n_evals': 15, 'wall_time_s': 2.5935028339999917, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'gd', 'taxonomy': 'SOO/GD', 'residuals/total': 0.3866342355660338, 'residuals/dyn_loss': 0.003324278537508124, 'residuals/initial_condition': 0.33810236346636274, 'residuals/boundary_loss': 0.045207593562162966, 'best_fitness': 0.38786237498150383, 'n_params': 105, 'relative_l2': 0.9071368223653759, 'run_dir': 'results/smoke_burgers1d_adam_seed2', 'log_path': 'logs/smoke_burgers1d_adam_seed2.log'}

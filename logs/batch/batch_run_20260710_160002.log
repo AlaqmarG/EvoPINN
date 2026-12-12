@@ -1,0 +1,219 @@
+Batch start 2026-07-10T16:00:02.984175+00:00
+
+=== allen_cahn1d/moo/ea/mopso/mopso_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/ea/mopso/mopso_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/ea/mopso/mopso_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/ea/nsga2/nsga2_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/ea/nsga2/nsga2_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/ea/nsga2/nsga2_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/ea/nsga3/nsga3_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/ea/nsga3/nsga3_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/ea/nsga3/nsga3_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/ea/cmaes/cmaes_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/ea/cmaes/cmaes_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/ea/cmaes/cmaes_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/ea/de/de_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/ea/de/de_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/ea/de/de_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/ea/ga/ga_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/ea/ga/ga_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/ea/ga/ga_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/ea/ga_sbxpm/ga_sbxpm_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/ea/ga_sbxpm/ga_sbxpm_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/ea/ga_sbxpm/ga_sbxpm_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/ea/openes/openes_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/ea/openes/openes_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/ea/openes/openes_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/ea/pso/pso_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/ea/pso/pso_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/ea/pso/pso_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/gd/adam/adam_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/gd/adam/adam_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/gd/adam/adam_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/gd/ngd/ngd_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/gd/ngd/ngd_seed1.yaml ===
+FAILED: Data cannot be log-scaled because all values are <= 0.
+
+=== allen_cahn1d/soo/gd/ngd/ngd_seed2.yaml ===
+FAILED: Data cannot be log-scaled because all values are <= 0.
+
+=== allen_cahn1d/soo/gd/ssbfgs/ssbfgs_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/gd/ssbfgs/ssbfgs_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/soo/gd/ssbfgs/ssbfgs_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/moo/ea/mopso/mopso_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/moo/ea/mopso/mopso_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/moo/ea/mopso/mopso_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/moo/ea/nsga2/nsga2_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/moo/ea/nsga2/nsga2_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/moo/ea/nsga2/nsga2_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/moo/ea/nsga3/nsga3_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/moo/ea/nsga3/nsga3_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/moo/ea/nsga3/nsga3_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/ea/cmaes/cmaes_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/ea/cmaes/cmaes_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/ea/cmaes/cmaes_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/ea/de/de_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/ea/de/de_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/ea/de/de_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/ea/ga/ga_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/ea/ga/ga_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/ea/ga/ga_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/ea/ga_sbxpm/ga_sbxpm_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/ea/ga_sbxpm/ga_sbxpm_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/ea/ga_sbxpm/ga_sbxpm_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/ea/openes/openes_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/ea/openes/openes_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/ea/openes/openes_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/ea/pso/pso_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/ea/pso/pso_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/ea/pso/pso_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/gd/adam/adam_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/gd/adam/adam_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== burgers1d/soo/gd/adam/adam_seed2.yaml ===
+FAILED: [Errno 32] Broken pipe
+
+=== burgers1d/soo/gd/ngd/ngd_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/gd/ngd/ngd_seed0.yaml'
+
+=== burgers1d/soo/gd/ngd/ngd_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/gd/ngd/ngd_seed1.yaml'
+
+=== burgers1d/soo/gd/ngd/ngd_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/gd/ngd/ngd_seed2.yaml'
+
+=== burgers1d/soo/gd/ssbfgs/ssbfgs_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/gd/ssbfgs/ssbfgs_seed0.yaml'
+
+=== burgers1d/soo/gd/ssbfgs/ssbfgs_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/gd/ssbfgs/ssbfgs_seed1.yaml'
+
+=== burgers1d/soo/gd/ssbfgs/ssbfgs_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/gd/ssbfgs/ssbfgs_seed2.yaml'
+
+Batch end failures=72

@@ -1,0 +1,58 @@
+2026-07-08 18:18:15 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Initializing wandb: project=EvoPINN entity=rasa_research group=burgers1d_soo name=burgers1d_ssbfgs_seed0 mode=online
+2026-07-08 18:18:16 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Starting run burgers1d_ssbfgs_seed0 (group=burgers1d_soo, seed=0)
+2026-07-08 18:18:16 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Problem=burgers1d optimizer=ssbfgs mode=soo
+2026-07-08 18:18:16 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Built problem with n_params pending; collocation n=256
+2026-07-08 18:18:16 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Parameter dimension d=921
+2026-07-08 18:18:16 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Budget: {'max_evals': 600, 'max_generations': 25, 'max_seconds': None, 'population_size': 24, 'n_iter': 150}
+2026-07-08 18:18:17 | ERROR | evopinn.burgers1d_ssbfgs_seed0 | Experiment failed
+Traceback (most recent call last):
+  File "C:\Users\rasar\Desktop\Rasa\EvoPINN\src\evopinn\train\runner.py", line 203, in run_experiment
+    result: RunResult = optimizer.minimize_problem(problem, budget, subkey)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rasar\Desktop\Rasa\EvoPINN\src\evopinn\optimizers\gradient\second_order.py", line 49, in minimize_problem
+    ) = jinns.solve(
+        ^^^^^^^^^^^^
+  File "C:\Users\rasar\Desktop\Rasa\EvoPINN\.venv\Lib\site-packages\jinns\solver\_solve.py", line 502, in solve
+    compiled_train_fun = jax.jit(train_fun).lower(carry).compile()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rasar\Desktop\Rasa\EvoPINN\.venv\Lib\site-packages\jinns\solver\_solve.py", line 498, in train_fun
+    return jax.lax.while_loop(break_fun, _one_iteration, carry)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rasar\Desktop\Rasa\EvoPINN\.venv\Lib\site-packages\jinns\solver\_solve.py", line 373, in _one_iteration
+    _loss_evaluate_and_gradient_step(
+  File "C:\Users\rasar\Desktop\Rasa\EvoPINN\.venv\Lib\site-packages\jinns\solver\_utils.py", line 98, in _loss_evaluate_and_gradient_step
+    return _loss_evaluate_and_euclidean_gradient_step(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rasar\Desktop\Rasa\EvoPINN\.venv\Lib\site-packages\jinns\solver\_utils.py", line 223, in _loss_evaluate_and_euclidean_gradient_step
+    params, state = _gradient_step(
+                    ^^^^^^^^^^^^^^^
+  File "C:\Users\rasar\Desktop\Rasa\EvoPINN\.venv\Lib\site-packages\jinns\solver\_utils.py", line 525, in _gradient_step
+    updates, state = optimizer.update(
+                     ^^^^^^^^^^^^^^^^^
+TypeError: self_scaled_bfgs_or_broyden.<locals>.update_fn() missing 4 required positional arguments: 'value', 'grad_pt', 'value_fn', and 'grad_fn'
+--------------------
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
+2026-07-08 18:25:19 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Initializing wandb: project=EvoPINN entity=rasa_research group=burgers1d_soo name=burgers1d_ssbfgs_seed0 mode=online
+2026-07-08 18:25:23 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Starting run burgers1d_ssbfgs_seed0 (group=burgers1d_soo, seed=0)
+2026-07-08 18:25:23 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Problem=burgers1d optimizer=ssbfgs mode=soo
+2026-07-08 18:25:24 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Built problem with n_params pending; collocation n=256
+2026-07-08 18:25:24 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Parameter dimension d=921
+2026-07-08 18:25:24 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Budget: {'max_evals': 600, 'max_generations': 25, 'max_seconds': None, 'population_size': 24, 'n_iter': 150}
+2026-07-08 18:25:25 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Optimization finished: n_evals=150 wall_time_s=1.499 best_fitness=0.0
+2026-07-08 18:25:29 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'ssbfgs', 'seed': 0, 'group': 'burgers1d_soo', 'run_name': 'burgers1d_ssbfgs_seed0', 'n_evals': 150, 'wall_time_s': 1.4994707999867387, 'mode': 'gradient', 'residuals/total': 2.480284309257034, 'residuals/dyn_loss': 0.10292454561808446, 'residuals/initial_condition': 1.2486320746769901, 'residuals/boundary_loss': 1.1287276889619593, 'best_fitness': 0.0, 'n_params': 921, 'relative_l2': 1.6372606847063012, 'run_dir': 'results\\burgers1d_ssbfgs_seed0', 'log_path': 'logs\\burgers1d_ssbfgs_seed0.log'}
+2026-07-08 23:22:02 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Initializing wandb: project=EvoPINN entity=rasa_research group=burgers1d_soo name=burgers1d_ssbfgs_seed0 mode=online
+2026-07-08 23:22:03 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Starting run burgers1d_ssbfgs_seed0 (group=burgers1d_soo, seed=0)
+2026-07-08 23:22:03 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Problem=burgers1d optimizer=ssbfgs mode=soo
+2026-07-08 23:22:03 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Built problem with n_params pending; collocation n=256
+2026-07-08 23:22:03 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Parameter dimension d=921
+2026-07-08 23:22:03 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Budget: {'max_evals': 3200, 'max_generations': 80, 'max_seconds': None, 'population_size': 40, 'n_iter': 1000}
+2026-07-08 23:22:04 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Optimization finished: n_evals=1000 wall_time_s=1.336 best_fitness=0.0
+2026-07-08 23:22:06 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'ssbfgs', 'seed': 0, 'group': 'burgers1d_soo', 'run_name': 'burgers1d_ssbfgs_seed0', 'n_evals': 1000, 'wall_time_s': 1.3357910999911837, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'gd', 'taxonomy': 'SOO/GD', 'residuals/total': 2.480284309257034, 'residuals/dyn_loss': 0.10292454561808446, 'residuals/initial_condition': 1.2486320746769901, 'residuals/boundary_loss': 1.1287276889619593, 'best_fitness': 0.0, 'n_params': 921, 'relative_l2': 1.6372606847063012, 'run_dir': 'C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\results\\burgers1d_ssbfgs_seed0', 'log_path': 'C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\logs\\burgers1d_ssbfgs_seed0.log'}
+2026-07-09 11:07:30 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Initializing wandb: project=EvoPINN entity=rasa_research group=burgers1d_ssbfgs name=burgers1d_ssbfgs_seed0 mode=online
+2026-07-09 11:07:32 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Starting run burgers1d_ssbfgs_seed0 (group=burgers1d_ssbfgs, seed=0)
+2026-07-09 11:07:32 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Problem=burgers1d optimizer=ssbfgs mode=soo
+2026-07-09 11:07:32 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Built problem with n_params pending; collocation n=256
+2026-07-09 11:07:32 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Parameter dimension d=921
+2026-07-09 11:07:32 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Budget: {'max_evals': 6400, 'max_steps': 100, 'max_seconds': None, 'population_size': 64, 'n_steps': 6400}
+2026-07-09 11:07:34 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Optimization finished: n_evals=6400 wall_time_s=2.254 best_fitness=0.0
+2026-07-09 11:07:50 | INFO | evopinn.burgers1d_ssbfgs_seed0 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'ssbfgs', 'seed': 0, 'group': 'burgers1d_ssbfgs', 'run_name': 'burgers1d_ssbfgs_seed0', 'n_evals': 6400, 'wall_time_s': 2.253830746999938, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'gd', 'taxonomy': 'SOO/GD', 'residuals/total': 2.4802843092216684, 'residuals/dyn_loss': 0.10292454561478731, 'residuals/initial_condition': 1.24863207466319, 'residuals/boundary_loss': 1.128727688943691, 'best_fitness': 0.0, 'n_params': 921, 'relative_l2': 1.6372606846973274, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/burgers1d/soo/gd/ssbfgs/ssbfgs_seed0', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d_ssbfgs_seed0.log'}

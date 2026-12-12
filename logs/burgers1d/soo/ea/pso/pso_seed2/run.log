@@ -1,0 +1,60 @@
+2026-07-10 18:40:18 | INFO | evopinn.burgers1d_pso_seed2 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_pso name=burgers1d_pso_seed2 mode=online
+2026-07-10 18:40:22 | INFO | evopinn.burgers1d_pso_seed2 | Starting run burgers1d_pso_seed2 (group=burgers1d_pso, seed=2)
+2026-07-10 18:40:22 | INFO | evopinn.burgers1d_pso_seed2 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d/soo/ea/pso/pso_seed2/run.log
+2026-07-10 18:40:22 | INFO | evopinn.burgers1d_pso_seed2 | Problem=burgers1d optimizer=pso mode=soo
+2026-07-10 18:40:22 | INFO | evopinn.burgers1d_pso_seed2 | Built problem; collocation n=256
+2026-07-10 18:40:23 | INFO | evopinn.burgers1d_pso_seed2 | Parameter dimension d=921
+2026-07-10 18:40:23 | INFO | evopinn.burgers1d_pso_seed2 | Optimizer kwargs: {'sigma_init': 0.1, 'inertia': 0.75, 'cognitive': 1.5, 'social': 2.0, 'seed': 2}
+2026-07-10 18:40:23 | INFO | evopinn.burgers1d_pso_seed2 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': 64000, 'step_callback': None, 'mo_random_reference': None}
+2026-07-10 18:47:19 | INFO | evopinn.burgers1d_pso_seed2 | Optimization finished: n_evals=64000 wall_time_s=416.298 best_fitness=0.20192516781389713
+2026-07-10 18:47:19 | ERROR | evopinn.burgers1d_pso_seed2 | Experiment failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/train/runner.py", line 355, in run_experiment
+    else relative_l2_error(predict_fn, problem.u_ref, t_grid, x_grid)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/metrics/solution_error.py", line 20, in relative_l2_error
+    u_hat = np.asarray([float(np.asarray(predict_fn(z)).reshape(())) for z in t_x])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/metrics/solution_error.py", line 20, in <listcomp>
+    u_hat = np.asarray([float(np.asarray(predict_fn(z)).reshape(())) for z in t_x])
+                                         ^^^^^^^^^^^^^
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/train/runner.py", line 350, in predict_fn
+    return problem.u(z)
+           ^^^^^^^^^^^^
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/problems/base.py", line 75, in u
+    out = predict_field(model, t_x)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/problems/pina_common.py", line 116, in predict_field
+    out = model(inputs)
+          ^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/pina/_src/model/feed_forward.py", line 113, in forward
+    return self.model(x)
+           ^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+            ^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/_tensor.py", line 1530, in __torch_function__
+    ret = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: mat1 and mat2 must have the same dtype, but got Double and Float

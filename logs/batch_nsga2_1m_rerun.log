@@ -1,0 +1,18 @@
+Running burgers1d/moo/ea/nsga2/nsga2_seed0_1m.yaml ...
+2026-07-10 01:00:34 | INFO | evopinn.burgers1d_nsga2_seed0_1m | Initializing wandb: project=EvoPINN entity=rasa_research group=burgers1d_nsga2 name=burgers1d_nsga2_seed0_1m mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: setting up run a02u3l4n
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260710_010034-a02u3l4n
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_nsga2_seed0_1m
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINN
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINN/runs/a02u3l4n
+2026-07-10 01:00:36 | INFO | evopinn.burgers1d_nsga2_seed0_1m | Starting run burgers1d_nsga2_seed0_1m (group=burgers1d_nsga2, seed=0)
+2026-07-10 01:00:36 | INFO | evopinn.burgers1d_nsga2_seed0_1m | Problem=burgers1d optimizer=nsga2 mode=moo
+2026-07-10 01:00:38 | INFO | evopinn.burgers1d_nsga2_seed0_1m | Built problem with n_params pending; collocation n=256
+2026-07-10 01:00:38 | INFO | evopinn.burgers1d_nsga2_seed0_1m | Parameter dimension d=921
+2026-07-10 01:00:38 | INFO | evopinn.burgers1d_nsga2_seed0_1m | Optimizer kwargs: {'xl': -2.0, 'xu': 2.0, 'sigma_init': 0.1, 'seed': 0}
+2026-07-10 01:00:38 | INFO | evopinn.burgers1d_nsga2_seed0_1m | Budget: {'max_evals': 1000000, 'max_steps': None, 'max_seconds': None, 'population_size': 64, 'n_steps': None}

@@ -1,0 +1,303 @@
+Batch start 2026-07-09T14:30:38.009296+00:00
+
+=== allen_cahn1d/moo/ea/mopso_seed0.yaml ===
+{
+  "problem": "allen_cahn1d",
+  "optimizer": "mopso",
+  "seed": 0,
+  "group": "allen_cahn1d_mopso",
+  "run_name": "allen_cahn1d_mopso_seed0",
+  "n_evals": 6400,
+  "wall_time_s": 19.03294538,
+  "mode": "moo",
+  "objective": "moo",
+  "paradigm": "ea",
+  "taxonomy": "MOO/EA",
+  "residuals": {
+    "total": 1254.4792994667862,
+    "dyn_loss": 1253.8069878172942,
+    "initial_condition": 0.4441943183157515,
+    "boundary_loss": 0.2281173311762607
+  },
+  "best_fitness": [
+    1.3335674687557353,
+    0.04424499928405419,
+    0.3166770202466007
+  ],
+  "n_params": 921,
+  "single_solution": {
+    "selection": "knee",
+    "knee_index": 16,
+    "objectives": [
+      1253.806987817294,
+      0.4441943183157515,
+      0.22811733117626073
+    ],
+    "residuals": {
+      "total": 1254.4792994667862,
+      "dyn_loss": 1253.8069878172942,
+      "initial_condition": 0.4441943183157515,
+      "boundary_loss": 0.2281173311762607
+    }
+  },
+  "pareto_size": 22,
+  "hypervolume_2d": 2731.2350512825096,
+  "relative_hypervolume": 0.9984248156841189,
+  "hypervolume_3d": 5394.022414520763,
+  "spacing": 101.87346887031484,
+  "selected_objectives": [
+    1253.806987817294,
+    0.4441943183157515,
+    0.22811733117626073
+  ],
+  "run_dir": "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/ea/mopso_seed0",
+  "log_path": "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d_mopso_seed0.log"
+}
+
+=== allen_cahn1d/moo/ea/mopso_seed1.yaml ===
+{
+  "problem": "allen_cahn1d",
+  "optimizer": "mopso",
+  "seed": 1,
+  "group": "allen_cahn1d_mopso",
+  "run_name": "allen_cahn1d_mopso_seed1",
+  "n_evals": 6400,
+  "wall_time_s": 17.66057557499994,
+  "mode": "moo",
+  "objective": "moo",
+  "paradigm": "ea",
+  "taxonomy": "MOO/EA",
+  "residuals": {
+    "total": 4.567427739125724,
+    "dyn_loss": 4.225798146665178,
+    "initial_condition": 0.21191366856861305,
+    "boundary_loss": 0.12971592389193295
+  },
+  "best_fitness": [
+    4.225798146665179,
+    0.21191366856861305,
+    0.12971592389193295
+  ],
+  "n_params": 921,
+  "single_solution": {
+    "selection": "knee",
+    "knee_index": 7,
+    "objectives": [
+      4.225798146665179,
+      0.21191366856861305,
+      0.12971592389193295
+    ],
+    "residuals": {
+      "total": 4.567427739125724,
+      "dyn_loss": 4.225798146665178,
+      "initial_condition": 0.21191366856861305,
+      "boundary_loss": 0.12971592389193295
+    }
+  },
+  "pareto_size": 16,
+  "hypervolume_2d": 14967.955477332293,
+  "relative_hypervolume": 0.9999810037249364,
+  "hypervolume_3d": 32981.27322536472,
+  "spacing": 639.9928028714951,
+  "selected_objectives": [
+    4.225798146665179,
+    0.21191366856861305,
+    0.12971592389193295
+  ],
+  "run_dir": "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/ea/mopso_seed1",
+  "log_path": "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d_mopso_seed1.log"
+}
+
+=== allen_cahn1d/moo/ea/mopso_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/ea/mopso_seed2/solution.png'
+
+=== allen_cahn1d/moo/ea/nsga2_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/moo/ea/nsga2_seed0.yaml'
+
+=== allen_cahn1d/moo/ea/nsga2_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/moo/ea/nsga2_seed1.yaml'
+
+=== allen_cahn1d/moo/ea/nsga2_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/moo/ea/nsga2_seed2.yaml'
+
+=== allen_cahn1d/moo/ea/nsga3_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/moo/ea/nsga3_seed0.yaml'
+
+=== allen_cahn1d/moo/ea/nsga3_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/moo/ea/nsga3_seed1.yaml'
+
+=== allen_cahn1d/moo/ea/nsga3_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/moo/ea/nsga3_seed2.yaml'
+
+=== allen_cahn1d/soo/ea/cmaes_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/ea/cmaes_seed0.yaml'
+
+=== allen_cahn1d/soo/ea/cmaes_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/ea/cmaes_seed1.yaml'
+
+=== allen_cahn1d/soo/ea/cmaes_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/ea/cmaes_seed2.yaml'
+
+=== allen_cahn1d/soo/ea/de_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/ea/de_seed0.yaml'
+
+=== allen_cahn1d/soo/ea/de_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/ea/de_seed1.yaml'
+
+=== allen_cahn1d/soo/ea/de_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/ea/de_seed2.yaml'
+
+=== allen_cahn1d/soo/ea/ga_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/ea/ga_seed0.yaml'
+
+=== allen_cahn1d/soo/ea/ga_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/ea/ga_seed1.yaml'
+
+=== allen_cahn1d/soo/ea/ga_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/ea/ga_seed2.yaml'
+
+=== allen_cahn1d/soo/ea/openes_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/ea/openes_seed0.yaml'
+
+=== allen_cahn1d/soo/ea/openes_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/ea/openes_seed1.yaml'
+
+=== allen_cahn1d/soo/ea/openes_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/ea/openes_seed2.yaml'
+
+=== allen_cahn1d/soo/ea/pso_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/ea/pso_seed0.yaml'
+
+=== allen_cahn1d/soo/ea/pso_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/ea/pso_seed1.yaml'
+
+=== allen_cahn1d/soo/ea/pso_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/ea/pso_seed2.yaml'
+
+=== allen_cahn1d/soo/gd/adam_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/gd/adam_seed0.yaml'
+
+=== allen_cahn1d/soo/gd/adam_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/gd/adam_seed1.yaml'
+
+=== allen_cahn1d/soo/gd/adam_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/gd/adam_seed2.yaml'
+
+=== allen_cahn1d/soo/gd/ngd_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/gd/ngd_seed0.yaml'
+
+=== allen_cahn1d/soo/gd/ngd_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/gd/ngd_seed1.yaml'
+
+=== allen_cahn1d/soo/gd/ngd_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/gd/ngd_seed2.yaml'
+
+=== allen_cahn1d/soo/gd/ssbfgs_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/gd/ssbfgs_seed0.yaml'
+
+=== allen_cahn1d/soo/gd/ssbfgs_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/gd/ssbfgs_seed1.yaml'
+
+=== allen_cahn1d/soo/gd/ssbfgs_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/allen_cahn1d/soo/gd/ssbfgs_seed2.yaml'
+
+=== burgers1d/moo/ea/mopso_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/moo/ea/mopso_seed0.yaml'
+
+=== burgers1d/moo/ea/mopso_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/moo/ea/mopso_seed1.yaml'
+
+=== burgers1d/moo/ea/mopso_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/moo/ea/mopso_seed2.yaml'
+
+=== burgers1d/moo/ea/nsga2_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/moo/ea/nsga2_seed0.yaml'
+
+=== burgers1d/moo/ea/nsga2_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/moo/ea/nsga2_seed1.yaml'
+
+=== burgers1d/moo/ea/nsga2_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/moo/ea/nsga2_seed2.yaml'
+
+=== burgers1d/moo/ea/nsga3_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/moo/ea/nsga3_seed0.yaml'
+
+=== burgers1d/moo/ea/nsga3_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/moo/ea/nsga3_seed1.yaml'
+
+=== burgers1d/moo/ea/nsga3_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/moo/ea/nsga3_seed2.yaml'
+
+=== burgers1d/soo/ea/cmaes_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/ea/cmaes_seed0.yaml'
+
+=== burgers1d/soo/ea/cmaes_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/ea/cmaes_seed1.yaml'
+
+=== burgers1d/soo/ea/cmaes_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/ea/cmaes_seed2.yaml'
+
+=== burgers1d/soo/ea/de_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/ea/de_seed0.yaml'
+
+=== burgers1d/soo/ea/de_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/ea/de_seed1.yaml'
+
+=== burgers1d/soo/ea/de_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/ea/de_seed2.yaml'
+
+=== burgers1d/soo/ea/ga_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/ea/ga_seed0.yaml'
+
+=== burgers1d/soo/ea/ga_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/ea/ga_seed1.yaml'
+
+=== burgers1d/soo/ea/ga_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/ea/ga_seed2.yaml'
+
+=== burgers1d/soo/ea/openes_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/ea/openes_seed0.yaml'
+
+=== burgers1d/soo/ea/openes_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/ea/openes_seed1.yaml'
+
+=== burgers1d/soo/ea/openes_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/ea/openes_seed2.yaml'
+
+=== burgers1d/soo/ea/pso_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/ea/pso_seed0.yaml'
+
+=== burgers1d/soo/ea/pso_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/ea/pso_seed1.yaml'
+
+=== burgers1d/soo/ea/pso_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/ea/pso_seed2.yaml'
+
+=== burgers1d/soo/gd/adam_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/gd/adam_seed0.yaml'
+
+=== burgers1d/soo/gd/adam_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/gd/adam_seed1.yaml'
+
+=== burgers1d/soo/gd/adam_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/gd/adam_seed2.yaml'
+
+=== burgers1d/soo/gd/ngd_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/gd/ngd_seed0.yaml'
+
+=== burgers1d/soo/gd/ngd_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/gd/ngd_seed1.yaml'
+
+=== burgers1d/soo/gd/ngd_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/gd/ngd_seed2.yaml'
+
+=== burgers1d/soo/gd/ssbfgs_seed0.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/gd/ssbfgs_seed0.yaml'
+
+=== burgers1d/soo/gd/ssbfgs_seed1.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/gd/ssbfgs_seed1.yaml'
+
+=== burgers1d/soo/gd/ssbfgs_seed2.yaml ===
+FAILED: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/configs/burgers1d/soo/gd/ssbfgs_seed2.yaml'
+
+Batch end failures=64

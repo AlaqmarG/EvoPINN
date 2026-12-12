@@ -1,0 +1,86 @@
+2026-07-10 06:48:37 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Initializing wandb: project=EvoPINN entity=rasa_research group=allen_cahn1d_ngd name=allen_cahn1d_ngd_seed2 mode=online
+2026-07-10 06:48:39 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Starting run allen_cahn1d_ngd_seed2 (group=allen_cahn1d_ngd, seed=2)
+2026-07-10 06:48:39 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/soo/gd/ngd/ngd_seed2/run.log
+2026-07-10 06:48:39 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Problem=allen_cahn1d optimizer=ngd mode=soo
+2026-07-10 06:48:39 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Built problem; collocation n=256
+2026-07-10 06:48:42 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Parameter dimension d=921
+2026-07-10 06:48:42 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Optimizer kwargs: {'verbose': False, 'seed': 2}
+2026-07-10 06:48:42 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': 64000, 'step_callback': None, 'mo_random_reference': None}
+2026-07-10 06:57:32 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Optimization finished: n_evals=64000 wall_time_s=519.733 best_fitness=1.3651511610737682e-10
+2026-07-10 06:58:38 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'ngd', 'seed': 2, 'group': 'allen_cahn1d_ngd', 'run_name': 'allen_cahn1d_ngd_seed2', 'n_evals': 64000, 'wall_time_s': 519.733117202999, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'gd', 'taxonomy': 'SOO/GD', 'residuals/total': 1.3651252065378002e-10, 'residuals/dyn_loss': 6.658140098656947e-11, 'residuals/initial_condition': 4.435088546383505e-11, 'residuals/boundary_loss': 2.5580234203375504e-11, 'best_fitness': 1.3651511610737682e-10, 'n_params': 921, 'nadir_objectives': 5.002636334138913, 'nadir_objectives_0': 1.6391992837842282, 'nadir_objectives_1': 0.2720901558948676, 'nadir_objectives_2': 3.0913468944598166, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/soo/gd/ngd/ngd_seed2', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/soo/gd/ngd/ngd_seed2/run.log', 'log_subdir': 'allen_cahn1d/soo/gd/ngd/ngd_seed2'}
+2026-07-10 09:22:48 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Initializing wandb: project=EvoPINN entity=rasa_research group=allen_cahn1d_ngd name=allen_cahn1d_ngd_seed2 mode=online
+2026-07-10 09:22:51 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Starting run allen_cahn1d_ngd_seed2 (group=allen_cahn1d_ngd, seed=2)
+2026-07-10 09:22:51 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/soo/gd/ngd/ngd_seed2/run.log
+2026-07-10 09:22:51 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Problem=allen_cahn1d optimizer=ngd mode=soo
+2026-07-10 09:22:51 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Built problem; collocation n=256
+2026-07-10 09:22:52 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Parameter dimension d=921
+2026-07-10 09:22:52 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Optimizer kwargs: {'verbose': False, 'seed': 2}
+2026-07-10 09:22:52 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': 64000, 'step_callback': None, 'mo_random_reference': None}
+2026-07-10 09:31:53 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Optimization finished: n_evals=64000 wall_time_s=524.484 best_fitness=1.3654499393464723e-10
+2026-07-10 09:32:54 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'ngd', 'seed': 2, 'group': 'allen_cahn1d_ngd', 'run_name': 'allen_cahn1d_ngd_seed2', 'n_evals': 64000, 'wall_time_s': 524.483944096999, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'gd', 'taxonomy': 'SOO/GD', 'residuals/total': 1.365423974829521e-10, 'residuals/dyn_loss': 6.65970996703756e-11, 'residuals/initial_condition': 4.435910696722263e-11, 'residuals/boundary_loss': 2.5586190845353864e-11, 'best_fitness': 1.3654499393464723e-10, 'n_params': 921, 'nadir_objectives': 5.002636334138913, 'nadir_objectives_0': 1.6391992837842282, 'nadir_objectives_1': 0.2720901558948676, 'nadir_objectives_2': 3.0913468944598166, 'pareto_size': 1.0, 'hypervolume': 1.8351526793287052, 'normalized_hypervolume': 0.9999999997880645, 'spacing': 0.0, 'selected_objectives': 1.365423974829521e-10, 'selected_objectives_0': 6.65970996703756e-11, 'selected_objectives_1': 4.435910696722263e-11, 'selected_objectives_2': 2.5586190845353864e-11, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/soo/gd/ngd/ngd_seed2', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/soo/gd/ngd/ngd_seed2/run.log', 'log_subdir': 'allen_cahn1d/soo/gd/ngd/ngd_seed2'}
+2026-07-10 15:23:53 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_ngd name=allen_cahn1d_ngd_seed2 mode=online
+2026-07-10 15:23:58 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Starting run allen_cahn1d_ngd_seed2 (group=allen_cahn1d_ngd, seed=2)
+2026-07-10 15:23:58 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/soo/gd/ngd/ngd_seed2/run.log
+2026-07-10 15:23:58 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Problem=allen_cahn1d optimizer=ngd mode=soo
+2026-07-10 15:23:58 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Built problem; collocation n=256
+2026-07-10 15:23:58 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Parameter dimension d=921
+2026-07-10 15:23:58 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Optimizer kwargs: {'verbose': False, 'seed': 2}
+2026-07-10 15:23:58 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': 64000, 'step_callback': None, 'mo_random_reference': None}
+2026-07-10 15:29:17 | INFO | evopinn.allen_cahn1d_ngd_seed2 | Optimization finished: n_evals=64000 wall_time_s=308.306 best_fitness=nan
+2026-07-10 15:29:17 | ERROR | evopinn.allen_cahn1d_ngd_seed2 | Experiment failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/train/runner.py", line 386, in run_experiment
+    _plot_objective_space_artifacts(
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/train/runner.py", line 173, in _plot_objective_space_artifacts
+    plot_pareto_front(
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/viz/pareto_front.py", line 172, in plot_pareto_front
+    fig.savefig(path, dpi=140)
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/figure.py", line 3515, in savefig
+    self.canvas.print_figure(fname, **kwargs)
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/backend_bases.py", line 2281, in print_figure
+    result = print_method(
+             ^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/backend_bases.py", line 2138, in <lambda>
+    print_method = functools.wraps(meth)(lambda *args, **kwargs: meth(
+                                                                 ^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/backends/backend_agg.py", line 537, in print_png
+    self._print_pil(filename_or_obj, "png", pil_kwargs, metadata)
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/backends/backend_agg.py", line 485, in _print_pil
+    FigureCanvasAgg.draw(self)
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/backends/backend_agg.py", line 438, in draw
+    self.figure.draw(self.renderer)
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/artist.py", line 94, in draw_wrapper
+    result = draw(artist, renderer, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/artist.py", line 71, in draw_wrapper
+    return draw(artist, renderer)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/figure.py", line 3282, in draw
+    mimage._draw_list_compositing_images(
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/image.py", line 133, in _draw_list_compositing_images
+    a.draw(renderer)
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/artist.py", line 71, in draw_wrapper
+    return draw(artist, renderer)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/axes/_base.py", line 3350, in draw
+    mimage._draw_list_compositing_images(
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/image.py", line 133, in _draw_list_compositing_images
+    a.draw(renderer)
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/artist.py", line 71, in draw_wrapper
+    return draw(artist, renderer)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/axis.py", line 1477, in draw
+    ticks_to_draw = self._update_ticks()
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/axis.py", line 1344, in _update_ticks
+    major_locs = self.get_majorticklocs()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/axis.py", line 1673, in get_majorticklocs
+    return self.major.locator()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/ticker.py", line 2470, in __call__
+    return self.tick_values(vmin, vmax)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/ticker.py", line 2492, in tick_values
+    raise ValueError(
+ValueError: Data cannot be log-scaled because all values are <= 0.

@@ -1,0 +1,70 @@
+2026-07-10 08:29:12 | INFO | evopinn.burgers1d_de_seed2 | Initializing wandb: project=EvoPINN entity=rasa_research group=burgers1d_de name=burgers1d_de_seed2 mode=online
+2026-07-10 08:29:13 | INFO | evopinn.burgers1d_de_seed2 | Starting run burgers1d_de_seed2 (group=burgers1d_de, seed=2)
+2026-07-10 08:29:13 | INFO | evopinn.burgers1d_de_seed2 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d/soo/ea/de/de_seed2/run.log
+2026-07-10 08:29:13 | INFO | evopinn.burgers1d_de_seed2 | Problem=burgers1d optimizer=de mode=soo
+2026-07-10 08:29:13 | INFO | evopinn.burgers1d_de_seed2 | Built problem; collocation n=256
+2026-07-10 08:29:16 | INFO | evopinn.burgers1d_de_seed2 | Parameter dimension d=921
+2026-07-10 08:29:16 | INFO | evopinn.burgers1d_de_seed2 | Optimizer kwargs: {'sigma_init': 0.1, 'cr_prob': 0.9, 'diff_weight': 0.8, 'elitism': True, 'num_diff': 1, 'seed': 2}
+2026-07-10 08:29:16 | INFO | evopinn.burgers1d_de_seed2 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': 64000, 'step_callback': None, 'mo_random_reference': None}
+2026-07-10 08:39:12 | INFO | evopinn.burgers1d_de_seed2 | Optimization finished: n_evals=64000 wall_time_s=595.263 best_fitness=0.267486408137582
+2026-07-10 08:39:29 | INFO | evopinn.burgers1d_de_seed2 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'de', 'seed': 2, 'group': 'burgers1d_de', 'run_name': 'burgers1d_de_seed2', 'n_evals': 64000, 'wall_time_s': 595.2632645400008, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'ea', 'taxonomy': 'SOO/EA', 'residuals/total': 0.267486408137582, 'residuals/dyn_loss': 0.06703653614589256, 'residuals/initial_condition': 0.14009809696659253, 'residuals/boundary_loss': 0.06035177502509691, 'best_fitness': 0.267486408137582, 'n_params': 921, 'nadir_objectives': 0.7833349222435739, 'nadir_objectives_0': 0.0058168327777382315, 'nadir_objectives_1': 0.6454032443998182, 'nadir_objectives_2': 0.1321148450660175, 'relative_l2': 0.5934889146194962, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/burgers1d/soo/ea/de/de_seed2', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d/soo/ea/de/de_seed2/run.log', 'log_subdir': 'burgers1d/soo/ea/de/de_seed2'}
+2026-07-10 17:15:52 | INFO | evopinn.burgers1d_de_seed2 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_de name=burgers1d_de_seed2 mode=online
+2026-07-10 17:15:56 | INFO | evopinn.burgers1d_de_seed2 | Starting run burgers1d_de_seed2 (group=burgers1d_de, seed=2)
+2026-07-10 17:15:56 | INFO | evopinn.burgers1d_de_seed2 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d/soo/ea/de/de_seed2/run.log
+2026-07-10 17:15:56 | INFO | evopinn.burgers1d_de_seed2 | Problem=burgers1d optimizer=de mode=soo
+2026-07-10 17:15:56 | INFO | evopinn.burgers1d_de_seed2 | Built problem; collocation n=256
+2026-07-10 17:15:56 | INFO | evopinn.burgers1d_de_seed2 | Parameter dimension d=921
+2026-07-10 17:15:56 | INFO | evopinn.burgers1d_de_seed2 | Optimizer kwargs: {'sigma_init': 0.1, 'cr_prob': 0.9, 'diff_weight': 0.8, 'elitism': True, 'num_diff': 1, 'seed': 2}
+2026-07-10 17:15:56 | INFO | evopinn.burgers1d_de_seed2 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': 64000, 'step_callback': None, 'mo_random_reference': None}
+2026-07-10 17:22:57 | INFO | evopinn.burgers1d_de_seed2 | Optimization finished: n_evals=64000 wall_time_s=420.042 best_fitness=0.2706232890486717
+2026-07-10 17:22:57 | ERROR | evopinn.burgers1d_de_seed2 | Experiment failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/train/runner.py", line 355, in run_experiment
+    else relative_l2_error(predict_fn, problem.u_ref, t_grid, x_grid)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/metrics/solution_error.py", line 20, in relative_l2_error
+    u_hat = np.asarray([float(np.asarray(predict_fn(z)).reshape(())) for z in t_x])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/metrics/solution_error.py", line 20, in <listcomp>
+    u_hat = np.asarray([float(np.asarray(predict_fn(z)).reshape(())) for z in t_x])
+                                         ^^^^^^^^^^^^^
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/train/runner.py", line 350, in predict_fn
+    return problem.u(z)
+           ^^^^^^^^^^^^
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/problems/base.py", line 75, in u
+    out = predict_field(model, t_x)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/problems/pina_common.py", line 116, in predict_field
+    out = model(inputs)
+          ^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/pina/_src/model/feed_forward.py", line 113, in forward
+    return self.model(x)
+           ^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+            ^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/torch/_tensor.py", line 1530, in __torch_function__
+    ret = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: mat1 and mat2 must have the same dtype, but got Double and Float

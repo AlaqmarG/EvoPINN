@@ -1,0 +1,59 @@
+Batch start 2026-07-10T03:31:25.421145+00:00
+
+=== burgers1d/moo/ea/nsga2/nsga2_seed0_1m.yaml ===
+{
+  "problem": "burgers1d",
+  "optimizer": "nsga2",
+  "seed": 0,
+  "group": "burgers1d_nsga2",
+  "run_name": "burgers1d_nsga2_seed0_1m",
+  "n_evals": 1000000,
+  "wall_time_s": 4400.127331125,
+  "mode": "moo",
+  "objective": "moo",
+  "paradigm": "ea",
+  "taxonomy": "MOO/EA",
+  "residuals": {
+    "total": 1.2062210777829665,
+    "dyn_loss": 1.2040803224829162,
+    "initial_condition": 0.0016780344825272926,
+    "boundary_loss": 0.00046272081752288664
+  },
+  "best_fitness": [
+    0.1395061619174256,
+    0.11094272600086147,
+    0.07790147972003676
+  ],
+  "n_params": 921,
+  "relative_l2": 0.5513989947497565,
+  "single_solution": {
+    "selection": "knee",
+    "knee_index": 4,
+    "objectives": [
+      1.2040803224829162,
+      0.001678034482527291,
+      0.0004627208175228869
+    ],
+    "residuals": {
+      "total": 1.2062210777829665,
+      "dyn_loss": 1.2040803224829162,
+      "initial_condition": 0.0016780344825272926,
+      "boundary_loss": 0.00046272081752288664
+    },
+    "relative_l2": 0.5513989947497565
+  },
+  "pareto_size": 64,
+  "hypervolume_2d": 0.6767321984273754,
+  "relative_hypervolume": 0.9682845190865567,
+  "hypervolume_3d": 1.2261606527040647,
+  "spacing": 0.04734198815208353,
+  "selected_objectives": [
+    1.2040803224829162,
+    0.001678034482527291,
+    0.0004627208175228869
+  ],
+  "run_dir": "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/burgers1d/moo/ea/nsga2/nsga2_seed0_1m",
+  "log_path": "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d_nsga2_seed0_1m.log"
+}
+
+Batch end failures=0

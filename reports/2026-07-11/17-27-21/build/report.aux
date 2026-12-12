@@ -1,0 +1,35 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Overview}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Problem setup and PINN task}{1}{section.2}\protected@file@percent }
+\newlabel{sec:problem-setup}{{2}{1}{Problem setup and PINN task}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Network architecture}{1}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Collocation and data}{1}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}PDE problems}{1}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.3.1}Allen--Cahn 1D}{1}{subsubsection.2.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.3.2}Burgers 1D}{2}{subsubsection.2.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Optimization budget and methods}{2}{subsection.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Training losses and objectives}{2}{section.3}\protected@file@percent }
+\newlabel{sec:training-losses}{{3}{2}{Training losses and objectives}{section.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces PINN loss terms (unit weights in all configs).}}{2}{table.1}\protected@file@percent }
+\newlabel{tab:loss-terms}{{1}{2}{PINN loss terms (unit weights in all configs)}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}What optimizers minimize during training}{2}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}What the comparison tables report}{2}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Single-solution comparison}{3}{section.4}\protected@file@percent }
+\newlabel{sec:single-solution}{{4}{3}{Single-solution comparison}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Allen--Cahn 1D}{3}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Burgers 1D}{3}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Multi-solution comparison}{3}{section.5}\protected@file@percent }
+\newlabel{sec:multi-solution}{{5}{3}{Multi-solution comparison}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Allen--Cahn 1D}{4}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Burgers 1D}{4}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Convergence}{4}{section.6}\protected@file@percent }
+\newlabel{sec:convergence}{{6}{4}{Convergence}{section.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Convergence of the training loss $\mathcal  {L}_{\mathrm  {total}}$ (log scale, lower is better). Lines: median over seeds of the best value reached so far; shaded: min--max over seeds. The $x$-axis counts loss evaluations (GD: one per step; EA: population size 64 per generation). Runs that stop early hold their last value. MOO/GD runs are not shown (no logged training history).}}{5}{figure.1}\protected@file@percent }
+\newlabel{fig:conv-loss}{{1}{5}{Convergence of the training loss $\mathcal {L}_{\mathrm {total}}$ (log scale, lower is better). Lines: median over seeds of the best value reached so far; shaded: min--max over seeds. The $x$-axis counts loss evaluations (GD: one per step; EA: population size 64 per generation). Runs that stop early hold their last value. MOO/GD runs are not shown (no logged training history)}{figure.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Convergence of the nadir-normalized hypervolume (higher is better). SOO/EA runs do not log NHV during training. Lines: median over seeds of the best value reached so far; shaded: min--max over seeds. The $x$-axis counts loss evaluations (GD: one per step; EA: population size 64 per generation). Runs that stop early hold their last value. MOO/GD runs are not shown (no logged training history).}}{6}{figure.2}\protected@file@percent }
+\newlabel{fig:conv-nhv}{{2}{6}{Convergence of the nadir-normalized hypervolume (higher is better). SOO/EA runs do not log NHV during training. Lines: median over seeds of the best value reached so far; shaded: min--max over seeds. The $x$-axis counts loss evaluations (GD: one per step; EA: population size 64 per generation). Runs that stop early hold their last value. MOO/GD runs are not shown (no logged training history)}{figure.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Reproducibility}{7}{section.7}\protected@file@percent }
+\gdef \@abspage@last{7}

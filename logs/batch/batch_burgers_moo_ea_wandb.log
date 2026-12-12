@@ -1,0 +1,331 @@
+=== burgers1d MOO/EA W&B re-sync 2026-07-11T17:03:13Z n=6 ===
+Running burgers1d/moo/ea/nsga2/nsga2_seed0.yaml ...
+2026-07-11 13:03:18 | INFO | evopinn.burgers1d_nsga2_seed0 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_nsga2 name=burgers1d_nsga2_seed0 mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_130319-jf11wcud
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_nsga2_seed0
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/jf11wcud
+2026-07-11 13:03:23 | INFO | evopinn.burgers1d_nsga2_seed0 | Starting run burgers1d_nsga2_seed0 (group=burgers1d_nsga2, seed=0)
+2026-07-11 13:03:23 | INFO | evopinn.burgers1d_nsga2_seed0 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d/moo/ea/nsga2/nsga2_seed0/run.log
+2026-07-11 13:03:23 | INFO | evopinn.burgers1d_nsga2_seed0 | Problem=burgers1d optimizer=nsga2 mode=moo
+2026-07-11 13:03:23 | INFO | evopinn.burgers1d_nsga2_seed0 | Built problem; collocation n=256
+2026-07-11 13:03:24 | INFO | evopinn.burgers1d_nsga2_seed0 | Parameter dimension d=921
+2026-07-11 13:03:24 | INFO | evopinn.burgers1d_nsga2_seed0 | Optimizer kwargs: {'xl': -2.0, 'xu': 2.0, 'sigma_init': 0.1, 'crossover_prob': 1.0, 'crossover_eta': 30.0, 'mutation_prob': 0.9, 'mutation_eta': 20.0, 'seed': 0}
+2026-07-11 13:03:24 | INFO | evopinn.burgers1d_nsga2_seed0 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 13:07:18 | INFO | evopinn.burgers1d_nsga2_seed0 | Optimization finished: n_evals=64000 wall_time_s=234.478 best_fitness=[0.11764058470726013, 0.16772378981113434, 0.041700687259435654]
+wandb: Adding directory to artifact (/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/burgers1d/moo/ea/nsga2/nsga2_seed0)... Done. 0.0s
+2026-07-11 13:07:22 | INFO | evopinn.burgers1d_nsga2_seed0 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'nsga2', 'seed': 0, 'group': 'burgers1d_nsga2', 'run_name': 'burgers1d_nsga2_seed0', 'n_evals': 64000, 'wall_time_s': 234.4776752, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'ea', 'taxonomy': 'MOO/EA', 'residuals/total': 0.2908836789429188, 'residuals/dyn_loss': 0.03871501237154007, 'residuals/initial_condition': 0.19721484184265137, 'residuals/boundary_loss': 0.05495382472872734, 'best_fitness': 0.3270650617778301, 'best_fitness_0': 0.11764058470726013, 'best_fitness_1': 0.16772378981113434, 'best_fitness_2': 0.041700687259435654, 'n_params': 921, 'nadir_objectives': 0.8123538196086884, 'nadir_objectives_0': 0.03728916496038437, 'nadir_objectives_1': 0.6586614847183228, 'nadir_objectives_2': 0.11640316992998123, 'relative_l2': 1.4631711587244147, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.2908836789429188, 'single_solution/objectives_0': 0.03871501237154007, 'single_solution/objectives_1': 0.19721484184265137, 'single_solution/objectives_2': 0.05495382472872734, 'single_solution/residuals/total': 0.2908836789429188, 'single_solution/residuals/dyn_loss': 0.03871501237154007, 'single_solution/residuals/initial_condition': 0.19721484184265137, 'single_solution/residuals/boundary_loss': 0.05495382472872734, 'single_solution/relative_l2': 1.4631711587244147, 'pareto_size': 64.0, 'hypervolume': 0.3090449867029541, 'normalized_hypervolume': 0.4489111724140156, 'spacing': 0.03791902718432392, 'selected_objectives': 0.2908836789429188, 'selected_objectives_0': 0.03871501237154007, 'selected_objectives_1': 0.19721484184265137, 'selected_objectives_2': 0.05495382472872734, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/burgers1d/moo/ea/nsga2/nsga2_seed0', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d/moo/ea/nsga2/nsga2_seed0/run.log', 'log_subdir': 'burgers1d/moo/ea/nsga2/nsga2_seed0'}
+wandb: uploading artifact burgers1d_nsga2_seed0-artifacts
+wandb: uploading config.yaml; uploading output.log
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train █▃▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train █▄▂▂▃▃▃▂▂▂▃▂▂▂▂▂▂▁▁▁▂▂▁▂▁▂▂▂▁▁▁▂▁▂▂▁▂▂▂▁
+wandb:       mo_metrics/pareto_size ▁▁▂▃████████████████████████████████████
+wandb:           mo_metrics/spacing █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.05495
+wandb:          boundary_loss/train 0.05495
+wandb:                dyn_loss/eval 0.03872
+wandb:               dyn_loss/train 0.03872
+wandb:             hypervolume/eval 0.30904
+wandb:            hypervolume/train 0.30904
+wandb:  initial_condition_loss/eval 0.19721
+wandb: initial_condition_loss/train 0.19721
+wandb:       mo_metrics/pareto_size 64
+wandb:           mo_metrics/spacing 0.03792
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run burgers1d_nsga2_seed0 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/jf11wcud
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 6 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_130319-jf11wcud/logs
+  done: residual=0.2908836789429188 time=234.48s
+Running burgers1d/moo/ea/nsga2/nsga2_seed1.yaml ...
+2026-07-11 13:07:24 | INFO | evopinn.burgers1d_nsga2_seed1 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_nsga2 name=burgers1d_nsga2_seed1 mode=online
+wandb: setting up run s7pwccm6
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_130724-s7pwccm6
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_nsga2_seed1
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/s7pwccm6
+2026-07-11 13:07:28 | INFO | evopinn.burgers1d_nsga2_seed1 | Starting run burgers1d_nsga2_seed1 (group=burgers1d_nsga2, seed=1)
+2026-07-11 13:07:28 | INFO | evopinn.burgers1d_nsga2_seed1 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d/moo/ea/nsga2/nsga2_seed1/run.log
+2026-07-11 13:07:28 | INFO | evopinn.burgers1d_nsga2_seed1 | Problem=burgers1d optimizer=nsga2 mode=moo
+2026-07-11 13:07:28 | INFO | evopinn.burgers1d_nsga2_seed1 | Built problem; collocation n=256
+2026-07-11 13:07:28 | INFO | evopinn.burgers1d_nsga2_seed1 | Parameter dimension d=921
+2026-07-11 13:07:28 | INFO | evopinn.burgers1d_nsga2_seed1 | Optimizer kwargs: {'xl': -2.0, 'xu': 2.0, 'sigma_init': 0.1, 'crossover_prob': 1.0, 'crossover_eta': 30.0, 'mutation_prob': 0.9, 'mutation_eta': 20.0, 'seed': 1}
+2026-07-11 13:07:28 | INFO | evopinn.burgers1d_nsga2_seed1 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 13:11:21 | INFO | evopinn.burgers1d_nsga2_seed1 | Optimization finished: n_evals=64000 wall_time_s=232.274 best_fitness=[0.1364765614271164, 0.14667144417762756, 0.008918173611164093]
+wandb: Adding directory to artifact (/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/burgers1d/moo/ea/nsga2/nsga2_seed1)... Done. 0.0s
+2026-07-11 13:11:24 | INFO | evopinn.burgers1d_nsga2_seed1 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'nsga2', 'seed': 1, 'group': 'burgers1d_nsga2', 'run_name': 'burgers1d_nsga2_seed1', 'n_evals': 64000, 'wall_time_s': 232.27373225600002, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'ea', 'taxonomy': 'MOO/EA', 'residuals/total': 0.29206617921590805, 'residuals/dyn_loss': 0.1364765614271164, 'residuals/initial_condition': 0.14667144417762756, 'residuals/boundary_loss': 0.008918173611164093, 'best_fitness': 0.29206617921590805, 'best_fitness_0': 0.1364765614271164, 'best_fitness_1': 0.14667144417762756, 'best_fitness_2': 0.008918173611164093, 'n_params': 921, 'nadir_objectives': 0.7038426846265793, 'nadir_objectives_0': 0.03659912198781967, 'nadir_objectives_1': 0.5513782501220703, 'nadir_objectives_2': 0.1158653125166893, 'relative_l2': 1.836155091142796, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.29206617921590805, 'single_solution/objectives_0': 0.1364765614271164, 'single_solution/objectives_1': 0.14667144417762756, 'single_solution/objectives_2': 0.008918173611164093, 'single_solution/residuals/total': 0.29206617921590805, 'single_solution/residuals/dyn_loss': 0.1364765614271164, 'single_solution/residuals/initial_condition': 0.14667144417762756, 'single_solution/residuals/boundary_loss': 0.008918173611164093, 'single_solution/relative_l2': 1.836155091142796, 'pareto_size': 64.0, 'hypervolume': 1.5082859235881414, 'normalized_hypervolume': 0.3978075906846514, 'spacing': 0.08050803251310942, 'selected_objectives': 0.29206617921590805, 'selected_objectives_0': 0.1364765614271164, 'selected_objectives_1': 0.14667144417762756, 'selected_objectives_2': 0.008918173611164093, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/burgers1d/moo/ea/nsga2/nsga2_seed1', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d/moo/ea/nsga2/nsga2_seed1/run.log', 'log_subdir': 'burgers1d/moo/ea/nsga2/nsga2_seed1'}
+wandb: uploading artifact burgers1d_nsga2_seed1-artifacts
+wandb: uploading config.yaml; uploading output.log; uploading wandb-summary.json
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train █▃▂▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train █▆▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train █▆▆▂▃▂▂▂▂▂▃▂▂▂▂▁▂▂▂▁▂▂▂▁▁▂▂▁▃▃▂▃▃▃▂▃▃▂▃▁
+wandb:       mo_metrics/pareto_size ▁▁▃█████████████████████████████████████
+wandb:           mo_metrics/spacing █▃▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.00892
+wandb:          boundary_loss/train 0.00892
+wandb:                dyn_loss/eval 0.13648
+wandb:               dyn_loss/train 0.13648
+wandb:             hypervolume/eval 1.50829
+wandb:            hypervolume/train 1.50829
+wandb:  initial_condition_loss/eval 0.14667
+wandb: initial_condition_loss/train 0.14667
+wandb:       mo_metrics/pareto_size 64
+wandb:           mo_metrics/spacing 0.08051
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run burgers1d_nsga2_seed1 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/s7pwccm6
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 6 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_130724-s7pwccm6/logs
+  done: residual=0.29206617921590805 time=232.27s
+Running burgers1d/moo/ea/nsga2/nsga2_seed2.yaml ...
+2026-07-11 13:11:25 | INFO | evopinn.burgers1d_nsga2_seed2 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_nsga2 name=burgers1d_nsga2_seed2 mode=online
+wandb: setting up run cfnfd2pm
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_131126-cfnfd2pm
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_nsga2_seed2
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/cfnfd2pm
+2026-07-11 13:11:29 | INFO | evopinn.burgers1d_nsga2_seed2 | Starting run burgers1d_nsga2_seed2 (group=burgers1d_nsga2, seed=2)
+2026-07-11 13:11:29 | INFO | evopinn.burgers1d_nsga2_seed2 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d/moo/ea/nsga2/nsga2_seed2/run.log
+2026-07-11 13:11:29 | INFO | evopinn.burgers1d_nsga2_seed2 | Problem=burgers1d optimizer=nsga2 mode=moo
+2026-07-11 13:11:29 | INFO | evopinn.burgers1d_nsga2_seed2 | Built problem; collocation n=256
+2026-07-11 13:11:29 | INFO | evopinn.burgers1d_nsga2_seed2 | Parameter dimension d=921
+2026-07-11 13:11:29 | INFO | evopinn.burgers1d_nsga2_seed2 | Optimizer kwargs: {'xl': -2.0, 'xu': 2.0, 'sigma_init': 0.1, 'crossover_prob': 1.0, 'crossover_eta': 30.0, 'mutation_prob': 0.9, 'mutation_eta': 20.0, 'seed': 2}
+2026-07-11 13:11:29 | INFO | evopinn.burgers1d_nsga2_seed2 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 13:15:30 | INFO | evopinn.burgers1d_nsga2_seed2 | Optimization finished: n_evals=64000 wall_time_s=239.969 best_fitness=[0.5660919547080994, 0.03200320526957512, 0.04365547001361847]
+wandb: Adding directory to artifact (/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/burgers1d/moo/ea/nsga2/nsga2_seed2)... Done. 0.0s
+2026-07-11 13:15:33 | INFO | evopinn.burgers1d_nsga2_seed2 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'nsga2', 'seed': 2, 'group': 'burgers1d_nsga2', 'run_name': 'burgers1d_nsga2_seed2', 'n_evals': 64000, 'wall_time_s': 239.96904022600006, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'ea', 'taxonomy': 'MOO/EA', 'residuals/total': 0.3841950260102749, 'residuals/dyn_loss': 0.025040026754140854, 'residuals/initial_condition': 0.2968480885028839, 'residuals/boundary_loss': 0.06230691075325012, 'best_fitness': 0.641750629991293, 'best_fitness_0': 0.5660919547080994, 'best_fitness_1': 0.03200320526957512, 'best_fitness_2': 0.04365547001361847, 'n_params': 921, 'nadir_objectives': 0.7571927644312382, 'nadir_objectives_0': 0.03723474219441414, 'nadir_objectives_1': 0.6057634353637695, 'nadir_objectives_2': 0.1141945868730545, 'relative_l2': 0.9740963034651161, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.3841950260102749, 'single_solution/objectives_0': 0.025040026754140854, 'single_solution/objectives_1': 0.2968480885028839, 'single_solution/objectives_2': 0.06230691075325012, 'single_solution/residuals/total': 0.3841950260102749, 'single_solution/residuals/dyn_loss': 0.025040026754140854, 'single_solution/residuals/initial_condition': 0.2968480885028839, 'single_solution/residuals/boundary_loss': 0.06230691075325012, 'single_solution/relative_l2': 0.9740963034651161, 'pareto_size': 64.0, 'hypervolume': 1.2272076156849303, 'normalized_hypervolume': 0.39356305705138284, 'spacing': 0.041778475779634325, 'selected_objectives': 0.3841950260102749, 'selected_objectives_0': 0.025040026754140854, 'selected_objectives_1': 0.2968480885028839, 'selected_objectives_2': 0.06230691075325012, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/burgers1d/moo/ea/nsga2/nsga2_seed2', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d/moo/ea/nsga2/nsga2_seed2/run.log', 'log_subdir': 'burgers1d/moo/ea/nsga2/nsga2_seed2'}
+wandb: uploading artifact burgers1d_nsga2_seed2-artifacts
+wandb: uploading config.yaml; uploading output.log; uploading wandb-summary.json
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train █▆▃▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂▁▁▁▁▁▁▂▁▁▁▂▂▁▂▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train █▇▇▇▆▅▅▅▄▄▄▄▄▄▄▃▃▃▃▃▁▂▁▁▇▇▂▁▂▂▁▂▂▅▁▁▁▄▄▃
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train █▃▂▂▂▁▁▁▁▁▁▁▁▁▁▁▂▂▂▂▂▂▁▂▂▁▁▁▁▁▂▂▂▂▂▁▁▂▁▂
+wandb:       mo_metrics/pareto_size ▁▁▂▂▄███████████████████████████████████
+wandb:           mo_metrics/spacing █▃▃▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.06231
+wandb:          boundary_loss/train 0.06231
+wandb:                dyn_loss/eval 0.02504
+wandb:               dyn_loss/train 0.02504
+wandb:             hypervolume/eval 1.22721
+wandb:            hypervolume/train 1.22721
+wandb:  initial_condition_loss/eval 0.29685
+wandb: initial_condition_loss/train 0.29685
+wandb:       mo_metrics/pareto_size 64
+wandb:           mo_metrics/spacing 0.04178
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run burgers1d_nsga2_seed2 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/cfnfd2pm
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 6 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_131126-cfnfd2pm/logs
+  done: residual=0.3841950260102749 time=239.97s
+Running burgers1d/moo/ea/nsga3/nsga3_seed0.yaml ...
+2026-07-11 13:15:35 | INFO | evopinn.burgers1d_nsga3_seed0 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_nsga3 name=burgers1d_nsga3_seed0 mode=online
+wandb: setting up run 1j09ghlw
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_131535-1j09ghlw
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_nsga3_seed0
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/1j09ghlw
+2026-07-11 13:15:36 | INFO | evopinn.burgers1d_nsga3_seed0 | Starting run burgers1d_nsga3_seed0 (group=burgers1d_nsga3, seed=0)
+2026-07-11 13:15:36 | INFO | evopinn.burgers1d_nsga3_seed0 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d/moo/ea/nsga3/nsga3_seed0/run.log
+2026-07-11 13:15:36 | INFO | evopinn.burgers1d_nsga3_seed0 | Problem=burgers1d optimizer=nsga3 mode=moo
+2026-07-11 13:15:36 | INFO | evopinn.burgers1d_nsga3_seed0 | Built problem; collocation n=256
+2026-07-11 13:15:37 | INFO | evopinn.burgers1d_nsga3_seed0 | Parameter dimension d=921
+2026-07-11 13:15:37 | INFO | evopinn.burgers1d_nsga3_seed0 | Optimizer kwargs: {'xl': -2.0, 'xu': 2.0, 'n_partitions': 12, 'sigma_init': 0.1, 'crossover_prob': 1.0, 'crossover_eta': 30.0, 'mutation_prob': 0.9, 'mutation_eta': 20.0, 'seed': 0}
+2026-07-11 13:15:37 | INFO | evopinn.burgers1d_nsga3_seed0 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+WARNING: pop_size=64 is less than the number of reference directions ref_dirs=91.
+This might cause unwanted behavior of the algorithm. 
+Please make sure pop_size is equal or larger than the number of reference directions. 
+2026-07-11 13:19:36 | INFO | evopinn.burgers1d_nsga3_seed0 | Optimization finished: n_evals=64000 wall_time_s=238.869 best_fitness=[0.10593903064727783, 0.06296613067388535, 0.0006105487700551748]
+wandb: Adding directory to artifact (/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/burgers1d/moo/ea/nsga3/nsga3_seed0)... Done. 0.0s
+2026-07-11 13:19:39 | INFO | evopinn.burgers1d_nsga3_seed0 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'nsga3', 'seed': 0, 'group': 'burgers1d_nsga3', 'run_name': 'burgers1d_nsga3_seed0', 'n_evals': 64000, 'wall_time_s': 238.8693765390001, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'ea', 'taxonomy': 'MOO/EA', 'residuals/total': 0.16257224092260003, 'residuals/dyn_loss': 0.052159540355205536, 'residuals/initial_condition': 0.10600303113460541, 'residuals/boundary_loss': 0.004409669432789087, 'best_fitness': 0.16951571009121835, 'best_fitness_0': 0.10593903064727783, 'best_fitness_1': 0.06296613067388535, 'best_fitness_2': 0.0006105487700551748, 'n_params': 921, 'nadir_objectives': 0.8123538196086884, 'nadir_objectives_0': 0.03728916496038437, 'nadir_objectives_1': 0.6586614847183228, 'nadir_objectives_2': 0.11640316992998123, 'relative_l2': 1.2172439357242797, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.16257224092260003, 'single_solution/objectives_0': 0.052159540355205536, 'single_solution/objectives_1': 0.10600303113460541, 'single_solution/objectives_2': 0.004409669432789087, 'single_solution/residuals/total': 0.16257224092260003, 'single_solution/residuals/dyn_loss': 0.052159540355205536, 'single_solution/residuals/initial_condition': 0.10600303113460541, 'single_solution/residuals/boundary_loss': 0.004409669432789087, 'single_solution/relative_l2': 1.2172439357242797, 'pareto_size': 50.0, 'hypervolume': 0.03936684887472876, 'normalized_hypervolume': 0.4487266016956706, 'spacing': 0.015020675102349827, 'selected_objectives': 0.16257224092260003, 'selected_objectives_0': 0.052159540355205536, 'selected_objectives_1': 0.10600303113460541, 'selected_objectives_2': 0.004409669432789087, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/burgers1d/moo/ea/nsga3/nsga3_seed0', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d/moo/ea/nsga3/nsga3_seed0/run.log', 'log_subdir': 'burgers1d/moo/ea/nsga3/nsga3_seed0'}
+wandb: uploading artifact burgers1d_nsga3_seed0-artifacts
+wandb: uploading history steps 999-999, summary, console lines 11-12
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ▆▄▇▆██▆▅▂▂▃▃▂▂▂▃▃▂▂▃▁▂▂▂▂▂▂▂▂▁▁▁▂▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train █▂▅▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size ▁▁▁▁▁███████████████████████████████████
+wandb:           mo_metrics/spacing █▁▂▆▆▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.00441
+wandb:          boundary_loss/train 0.00441
+wandb:                dyn_loss/eval 0.05216
+wandb:               dyn_loss/train 0.05216
+wandb:             hypervolume/eval 0.03937
+wandb:            hypervolume/train 0.04708
+wandb:  initial_condition_loss/eval 0.106
+wandb: initial_condition_loss/train 0.106
+wandb:       mo_metrics/pareto_size 64
+wandb:           mo_metrics/spacing 0.01246
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run burgers1d_nsga3_seed0 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/1j09ghlw
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 5 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_131535-1j09ghlw/logs
+  done: residual=0.16257224092260003 time=238.87s
+Running burgers1d/moo/ea/nsga3/nsga3_seed1.yaml ...
+2026-07-11 13:19:41 | INFO | evopinn.burgers1d_nsga3_seed1 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_nsga3 name=burgers1d_nsga3_seed1 mode=online
+wandb: setting up run 45h3myjh
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_131941-45h3myjh
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_nsga3_seed1
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/45h3myjh
+2026-07-11 13:19:42 | INFO | evopinn.burgers1d_nsga3_seed1 | Starting run burgers1d_nsga3_seed1 (group=burgers1d_nsga3, seed=1)
+2026-07-11 13:19:42 | INFO | evopinn.burgers1d_nsga3_seed1 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d/moo/ea/nsga3/nsga3_seed1/run.log
+2026-07-11 13:19:42 | INFO | evopinn.burgers1d_nsga3_seed1 | Problem=burgers1d optimizer=nsga3 mode=moo
+2026-07-11 13:19:42 | INFO | evopinn.burgers1d_nsga3_seed1 | Built problem; collocation n=256
+2026-07-11 13:19:43 | INFO | evopinn.burgers1d_nsga3_seed1 | Parameter dimension d=921
+2026-07-11 13:19:43 | INFO | evopinn.burgers1d_nsga3_seed1 | Optimizer kwargs: {'xl': -2.0, 'xu': 2.0, 'n_partitions': 12, 'sigma_init': 0.1, 'crossover_prob': 1.0, 'crossover_eta': 30.0, 'mutation_prob': 0.9, 'mutation_eta': 20.0, 'seed': 1}
+2026-07-11 13:19:43 | INFO | evopinn.burgers1d_nsga3_seed1 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+WARNING: pop_size=64 is less than the number of reference directions ref_dirs=91.
+This might cause unwanted behavior of the algorithm. 
+Please make sure pop_size is equal or larger than the number of reference directions. 
+2026-07-11 13:23:24 | INFO | evopinn.burgers1d_nsga3_seed1 | Optimization finished: n_evals=64000 wall_time_s=220.957 best_fitness=[0.06818926334381104, 0.05469483882188797, 0.00010370507516199723]
+wandb: Adding directory to artifact (/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/burgers1d/moo/ea/nsga3/nsga3_seed1)... Done. 0.0s
+2026-07-11 13:23:27 | INFO | evopinn.burgers1d_nsga3_seed1 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'nsga3', 'seed': 1, 'group': 'burgers1d_nsga3', 'run_name': 'burgers1d_nsga3_seed1', 'n_evals': 64000, 'wall_time_s': 220.95747704199994, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'ea', 'taxonomy': 'MOO/EA', 'residuals/total': 0.122987807240861, 'residuals/dyn_loss': 0.06818926334381104, 'residuals/initial_condition': 0.05469483882188797, 'residuals/boundary_loss': 0.00010370507516199723, 'best_fitness': 0.122987807240861, 'best_fitness_0': 0.06818926334381104, 'best_fitness_1': 0.05469483882188797, 'best_fitness_2': 0.00010370507516199723, 'n_params': 921, 'nadir_objectives': 0.703435592353344, 'nadir_objectives_0': 0.03659912198781967, 'nadir_objectives_1': 0.5513782501220703, 'nadir_objectives_2': 0.11545822024345398, 'relative_l2': 2.6863881161421475, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.122987807240861, 'single_solution/objectives_0': 0.06818926334381104, 'single_solution/objectives_1': 0.05469483882188797, 'single_solution/objectives_2': 0.00010370507516199723, 'single_solution/residuals/total': 0.122987807240861, 'single_solution/residuals/dyn_loss': 0.06818926334381104, 'single_solution/residuals/initial_condition': 0.05469483882188797, 'single_solution/residuals/boundary_loss': 0.00010370507516199723, 'single_solution/relative_l2': 2.6863881161421475, 'pareto_size': 64.0, 'hypervolume': 0.03413875687279224, 'normalized_hypervolume': 0.5865358807683533, 'spacing': 0.009023567318182713, 'selected_objectives': 0.122987807240861, 'selected_objectives_0': 0.06818926334381104, 'selected_objectives_1': 0.05469483882188797, 'selected_objectives_2': 0.00010370507516199723, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/burgers1d/moo/ea/nsga3/nsga3_seed1', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d/moo/ea/nsga3/nsga3_seed1/run.log', 'log_subdir': 'burgers1d/moo/ea/nsga3/nsga3_seed1'}
+wandb: uploading history steps 948-998, summary, console lines 10-11; uploading artifact burgers1d_nsga3_seed1-artifacts
+wandb: uploading artifact burgers1d_nsga3_seed1-artifacts
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ██▅▄▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ██▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train █▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size ▁▂▃▆████████████████████████████████████
+wandb:           mo_metrics/spacing █▂▂▂▂▂▂▂▂▂▂▇██▂▂▁▂▂▁▁▁▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.0001
+wandb:          boundary_loss/train 0.0001
+wandb:                dyn_loss/eval 0.06819
+wandb:               dyn_loss/train 0.06819
+wandb:             hypervolume/eval 0.03414
+wandb:            hypervolume/train 0.03414
+wandb:  initial_condition_loss/eval 0.05469
+wandb: initial_condition_loss/train 0.05469
+wandb:       mo_metrics/pareto_size 64
+wandb:           mo_metrics/spacing 0.00782
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run burgers1d_nsga3_seed1 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/45h3myjh
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 5 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_131941-45h3myjh/logs
+  done: residual=0.122987807240861 time=220.96s
+Running burgers1d/moo/ea/nsga3/nsga3_seed2.yaml ...
+2026-07-11 13:23:29 | INFO | evopinn.burgers1d_nsga3_seed2 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_nsga3 name=burgers1d_nsga3_seed2 mode=online
+wandb: setting up run 2am1vrmp
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_132329-2am1vrmp
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_nsga3_seed2
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/2am1vrmp
+2026-07-11 13:23:31 | INFO | evopinn.burgers1d_nsga3_seed2 | Starting run burgers1d_nsga3_seed2 (group=burgers1d_nsga3, seed=2)
+2026-07-11 13:23:31 | INFO | evopinn.burgers1d_nsga3_seed2 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d/moo/ea/nsga3/nsga3_seed2/run.log
+2026-07-11 13:23:31 | INFO | evopinn.burgers1d_nsga3_seed2 | Problem=burgers1d optimizer=nsga3 mode=moo
+2026-07-11 13:23:31 | INFO | evopinn.burgers1d_nsga3_seed2 | Built problem; collocation n=256
+2026-07-11 13:23:31 | INFO | evopinn.burgers1d_nsga3_seed2 | Parameter dimension d=921
+2026-07-11 13:23:31 | INFO | evopinn.burgers1d_nsga3_seed2 | Optimizer kwargs: {'xl': -2.0, 'xu': 2.0, 'n_partitions': 12, 'sigma_init': 0.1, 'crossover_prob': 1.0, 'crossover_eta': 30.0, 'mutation_prob': 0.9, 'mutation_eta': 20.0, 'seed': 2}
+2026-07-11 13:23:31 | INFO | evopinn.burgers1d_nsga3_seed2 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+WARNING: pop_size=64 is less than the number of reference directions ref_dirs=91.
+This might cause unwanted behavior of the algorithm. 
+Please make sure pop_size is equal or larger than the number of reference directions. 
+2026-07-11 13:27:10 | INFO | evopinn.burgers1d_nsga3_seed2 | Optimization finished: n_evals=64000 wall_time_s=218.276 best_fitness=[0.061478421092033386, 0.07656697183847427, 0.003379399888217449]
+wandb: Adding directory to artifact (/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/burgers1d/moo/ea/nsga3/nsga3_seed2)... Done. 0.0s
+2026-07-11 13:27:13 | INFO | evopinn.burgers1d_nsga3_seed2 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'nsga3', 'seed': 2, 'group': 'burgers1d_nsga3', 'run_name': 'burgers1d_nsga3_seed2', 'n_evals': 64000, 'wall_time_s': 218.27556683300008, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'ea', 'taxonomy': 'MOO/EA', 'residuals/total': 0.1380362119525671, 'residuals/dyn_loss': 0.044441141188144684, 'residuals/initial_condition': 0.08959472179412842, 'residuals/boundary_loss': 0.004000348970293999, 'best_fitness': 0.1414247928187251, 'best_fitness_0': 0.061478421092033386, 'best_fitness_1': 0.07656697183847427, 'best_fitness_2': 0.003379399888217449, 'n_params': 921, 'nadir_objectives': 0.7571927644312382, 'nadir_objectives_0': 0.03723474219441414, 'nadir_objectives_1': 0.6057634353637695, 'nadir_objectives_2': 0.1141945868730545, 'relative_l2': 1.1114600598240678, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.1380362119525671, 'single_solution/objectives_0': 0.044441141188144684, 'single_solution/objectives_1': 0.08959472179412842, 'single_solution/objectives_2': 0.004000348970293999, 'single_solution/residuals/total': 0.1380362119525671, 'single_solution/residuals/dyn_loss': 0.044441141188144684, 'single_solution/residuals/initial_condition': 0.08959472179412842, 'single_solution/residuals/boundary_loss': 0.004000348970293999, 'single_solution/relative_l2': 1.1114600598240678, 'pareto_size': 69.0, 'hypervolume': 0.021880325489933943, 'normalized_hypervolume': 0.6422671148445358, 'spacing': 0.009902461242895162, 'selected_objectives': 0.1380362119525671, 'selected_objectives_0': 0.044441141188144684, 'selected_objectives_1': 0.08959472179412842, 'selected_objectives_2': 0.004000348970293999, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/burgers1d/moo/ea/nsga3/nsga3_seed2', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d/moo/ea/nsga3/nsga3_seed2/run.log', 'log_subdir': 'burgers1d/moo/ea/nsga3/nsga3_seed2'}
+wandb: uploading artifact burgers1d_nsga3_seed2-artifacts
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ▇█▆▃▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train █▆▆▃▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ▅▁█▃▃▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train ▆▄██▄▂▂▂▂▂▂▂▂▁▁▂▁▁▁▁▂▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂▁
+wandb:       mo_metrics/pareto_size ▂▁▃▃▃▅▅▇████████████████████████████████
+wandb:           mo_metrics/spacing ▂▆▆▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.004
+wandb:          boundary_loss/train 0.004
+wandb:                dyn_loss/eval 0.04444
+wandb:               dyn_loss/train 0.04444
+wandb:             hypervolume/eval 0.02188
+wandb:            hypervolume/train 0.02187
+wandb:  initial_condition_loss/eval 0.08959
+wandb: initial_condition_loss/train 0.08959
+wandb:       mo_metrics/pareto_size 64
+wandb:           mo_metrics/spacing 0.00997
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run burgers1d_nsga3_seed2 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/2am1vrmp
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 5 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_132329-2am1vrmp/logs
+  done: residual=0.1380362119525671 time=218.28s
+Wrote report snapshot: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/reports/2026-07-11/17-27-21/report.tex

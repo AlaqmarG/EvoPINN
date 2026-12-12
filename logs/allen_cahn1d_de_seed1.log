@@ -1,0 +1,55 @@
+2026-07-08 23:12:10 | INFO | evopinn.allen_cahn1d_de_seed1 | Initializing wandb: project=EvoPINN entity=rasa_research group=allen_cahn1d_soo name=allen_cahn1d_de_seed1 mode=online
+2026-07-08 23:12:11 | INFO | evopinn.allen_cahn1d_de_seed1 | Starting run allen_cahn1d_de_seed1 (group=allen_cahn1d_soo, seed=1)
+2026-07-08 23:12:11 | INFO | evopinn.allen_cahn1d_de_seed1 | Problem=allen_cahn1d optimizer=de mode=soo
+2026-07-08 23:12:11 | INFO | evopinn.allen_cahn1d_de_seed1 | Built problem with n_params pending; collocation n=256
+2026-07-08 23:12:11 | INFO | evopinn.allen_cahn1d_de_seed1 | Parameter dimension d=921
+2026-07-08 23:12:11 | INFO | evopinn.allen_cahn1d_de_seed1 | Budget: {'max_evals': 3200, 'max_generations': 80, 'max_seconds': None, 'population_size': 40, 'n_iter': 1000}
+2026-07-08 23:12:12 | INFO | evopinn.allen_cahn1d_de_seed1 | Optimization finished: n_evals=3200 wall_time_s=1.251 best_fitness=0.7569038044045974
+2026-07-08 23:12:14 | INFO | evopinn.allen_cahn1d_de_seed1 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'de', 'seed': 1, 'group': 'allen_cahn1d_soo', 'run_name': 'allen_cahn1d_de_seed1', 'n_evals': 3200, 'wall_time_s': 1.2512544999772217, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'ea', 'taxonomy': 'SOO/EA', 'residuals/total': 0.7569038044045975, 'residuals/dyn_loss': 0.2941006758548501, 'residuals/initial_condition': 0.4332958722704704, 'residuals/boundary_loss': 0.029507256279276976, 'best_fitness': 0.7569038044045974, 'n_params': 921, 'run_dir': 'C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\results\\allen_cahn1d_de_seed1', 'log_path': 'C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\logs\\allen_cahn1d_de_seed1.log'}
+2026-07-09 09:58:48 | INFO | evopinn.allen_cahn1d_de_seed1 | Initializing wandb: project=EvoPINN entity=rasa_research group=allen_cahn1d_soo name=allen_cahn1d_de_seed1 mode=online
+2026-07-09 09:58:50 | INFO | evopinn.allen_cahn1d_de_seed1 | Starting run allen_cahn1d_de_seed1 (group=allen_cahn1d_soo, seed=1)
+2026-07-09 09:58:50 | INFO | evopinn.allen_cahn1d_de_seed1 | Problem=allen_cahn1d optimizer=de mode=soo
+2026-07-09 09:58:50 | INFO | evopinn.allen_cahn1d_de_seed1 | Built problem with n_params pending; collocation n=256
+2026-07-09 09:58:50 | INFO | evopinn.allen_cahn1d_de_seed1 | Parameter dimension d=921
+2026-07-09 09:58:50 | INFO | evopinn.allen_cahn1d_de_seed1 | Budget: {'max_evals': 3200, 'max_generations': 80, 'max_seconds': None, 'population_size': 40, 'n_iter': 1000}
+2026-07-09 09:58:53 | INFO | evopinn.allen_cahn1d_de_seed1 | Optimization finished: n_evals=3200 wall_time_s=2.073 best_fitness=0.7569038044045959
+2026-07-09 09:59:07 | INFO | evopinn.allen_cahn1d_de_seed1 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'de', 'seed': 1, 'group': 'allen_cahn1d_soo', 'run_name': 'allen_cahn1d_de_seed1', 'n_evals': 3200, 'wall_time_s': 2.0732424969999954, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'ea', 'taxonomy': 'SOO/EA', 'residuals/total': 0.7569038044045959, 'residuals/dyn_loss': 0.29410067585484934, 'residuals/initial_condition': 0.43329587227046934, 'residuals/boundary_loss': 0.029507256279277312, 'best_fitness': 0.7569038044045959, 'n_params': 921, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d_de_seed1', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d_de_seed1.log'}
+2026-07-09 10:06:53 | INFO | evopinn.allen_cahn1d_de_seed1 | Initializing wandb: project=EvoPINN entity=rasa_research group=allen_cahn1d_soo name=allen_cahn1d_de_seed1 mode=online
+2026-07-09 10:06:54 | INFO | evopinn.allen_cahn1d_de_seed1 | Starting run allen_cahn1d_de_seed1 (group=allen_cahn1d_soo, seed=1)
+2026-07-09 10:06:54 | INFO | evopinn.allen_cahn1d_de_seed1 | Problem=allen_cahn1d optimizer=de mode=soo
+2026-07-09 10:06:54 | INFO | evopinn.allen_cahn1d_de_seed1 | Built problem with n_params pending; collocation n=256
+2026-07-09 10:06:54 | INFO | evopinn.allen_cahn1d_de_seed1 | Parameter dimension d=921
+2026-07-09 10:06:54 | INFO | evopinn.allen_cahn1d_de_seed1 | Budget: {'max_evals': 6400, 'max_steps': 100, 'max_seconds': None, 'population_size': 64, 'n_steps': 100}
+2026-07-09 10:10:40 | INFO | evopinn.allen_cahn1d_de_seed1 | Initializing wandb: project=EvoPINN entity=rasa_research group=allen_cahn1d_soo name=allen_cahn1d_de_seed1 mode=online
+2026-07-09 10:10:41 | INFO | evopinn.allen_cahn1d_de_seed1 | Starting run allen_cahn1d_de_seed1 (group=allen_cahn1d_soo, seed=1)
+2026-07-09 10:10:41 | INFO | evopinn.allen_cahn1d_de_seed1 | Problem=allen_cahn1d optimizer=de mode=soo
+2026-07-09 10:10:41 | INFO | evopinn.allen_cahn1d_de_seed1 | Built problem with n_params pending; collocation n=256
+2026-07-09 10:10:41 | INFO | evopinn.allen_cahn1d_de_seed1 | Parameter dimension d=921
+2026-07-09 10:10:41 | INFO | evopinn.allen_cahn1d_de_seed1 | Budget: {'max_evals': 6400, 'max_steps': 100, 'max_seconds': None, 'population_size': 64, 'n_steps': 6400}
+2026-07-09 10:10:44 | INFO | evopinn.allen_cahn1d_de_seed1 | Optimization finished: n_evals=6400 wall_time_s=2.211 best_fitness=0.8274183746164365
+2026-07-09 10:10:58 | INFO | evopinn.allen_cahn1d_de_seed1 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'de', 'seed': 1, 'group': 'allen_cahn1d_soo', 'run_name': 'allen_cahn1d_de_seed1', 'n_evals': 6400, 'wall_time_s': 2.2113213100000166, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'ea', 'taxonomy': 'SOO/EA', 'residuals/total': 0.8274183746164365, 'residuals/dyn_loss': 0.17940844843716644, 'residuals/initial_condition': 0.6334021475721849, 'residuals/boundary_loss': 0.014607778607085179, 'best_fitness': 0.8274183746164365, 'n_params': 921, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d_de_seed1', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d_de_seed1.log'}
+2026-07-09 10:29:23 | INFO | evopinn.allen_cahn1d_de_seed1 | Initializing wandb: project=EvoPINN entity=rasa_research group=allen_cahn1d_de name=allen_cahn1d_de_seed1 mode=online
+2026-07-09 10:29:24 | INFO | evopinn.allen_cahn1d_de_seed1 | Starting run allen_cahn1d_de_seed1 (group=allen_cahn1d_de, seed=1)
+2026-07-09 10:29:24 | INFO | evopinn.allen_cahn1d_de_seed1 | Problem=allen_cahn1d optimizer=de mode=soo
+2026-07-09 10:29:24 | INFO | evopinn.allen_cahn1d_de_seed1 | Built problem with n_params pending; collocation n=256
+2026-07-09 10:29:24 | INFO | evopinn.allen_cahn1d_de_seed1 | Parameter dimension d=921
+2026-07-09 10:29:24 | INFO | evopinn.allen_cahn1d_de_seed1 | Budget: {'max_evals': 6400, 'max_steps': 100, 'max_seconds': None, 'population_size': 64, 'n_steps': 6400}
+2026-07-09 10:29:27 | INFO | evopinn.allen_cahn1d_de_seed1 | Optimization finished: n_evals=6400 wall_time_s=2.120 best_fitness=0.8274183746164365
+2026-07-09 10:29:41 | INFO | evopinn.allen_cahn1d_de_seed1 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'de', 'seed': 1, 'group': 'allen_cahn1d_de', 'run_name': 'allen_cahn1d_de_seed1', 'n_evals': 6400, 'wall_time_s': 2.1204666270000416, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'ea', 'taxonomy': 'SOO/EA', 'residuals/total': 0.8274183746164365, 'residuals/dyn_loss': 0.17940844843716644, 'residuals/initial_condition': 0.6334021475721849, 'residuals/boundary_loss': 0.014607778607085179, 'best_fitness': 0.8274183746164365, 'n_params': 921, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d_de_seed1', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d_de_seed1.log'}
+2026-07-09 10:40:09 | INFO | evopinn.allen_cahn1d_de_seed1 | Initializing wandb: project=EvoPINN entity=rasa_research group=allen_cahn1d_de name=allen_cahn1d_de_seed1 mode=online
+2026-07-09 10:40:11 | INFO | evopinn.allen_cahn1d_de_seed1 | Starting run allen_cahn1d_de_seed1 (group=allen_cahn1d_de, seed=1)
+2026-07-09 10:40:11 | INFO | evopinn.allen_cahn1d_de_seed1 | Problem=allen_cahn1d optimizer=de mode=soo
+2026-07-09 10:40:11 | INFO | evopinn.allen_cahn1d_de_seed1 | Built problem with n_params pending; collocation n=256
+2026-07-09 10:40:11 | INFO | evopinn.allen_cahn1d_de_seed1 | Parameter dimension d=921
+2026-07-09 10:40:11 | INFO | evopinn.allen_cahn1d_de_seed1 | Budget: {'max_evals': 6400, 'max_steps': 100, 'max_seconds': None, 'population_size': 64, 'n_steps': 6400}
+2026-07-09 10:40:13 | INFO | evopinn.allen_cahn1d_de_seed1 | Optimization finished: n_evals=6400 wall_time_s=2.115 best_fitness=0.8274183746164365
+2026-07-09 10:40:28 | INFO | evopinn.allen_cahn1d_de_seed1 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'de', 'seed': 1, 'group': 'allen_cahn1d_de', 'run_name': 'allen_cahn1d_de_seed1', 'n_evals': 6400, 'wall_time_s': 2.114652402000047, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'ea', 'taxonomy': 'SOO/EA', 'residuals/total': 0.8274183746164365, 'residuals/dyn_loss': 0.17940844843716644, 'residuals/initial_condition': 0.6334021475721849, 'residuals/boundary_loss': 0.014607778607085179, 'best_fitness': 0.8274183746164365, 'n_params': 921, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/soo/ea/de/de_seed1', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d_de_seed1.log'}
+2026-07-09 11:47:21 | INFO | evopinn.allen_cahn1d_de_seed1 | Initializing wandb: project=EvoPINN entity=rasa_research group=allen_cahn1d_de name=allen_cahn1d_de_seed1 mode=online
+2026-07-09 11:47:22 | INFO | evopinn.allen_cahn1d_de_seed1 | Starting run allen_cahn1d_de_seed1 (group=allen_cahn1d_de, seed=1)
+2026-07-09 11:47:22 | INFO | evopinn.allen_cahn1d_de_seed1 | Problem=allen_cahn1d optimizer=de mode=soo
+2026-07-09 11:47:22 | INFO | evopinn.allen_cahn1d_de_seed1 | Built problem with n_params pending; collocation n=256
+2026-07-09 11:47:22 | INFO | evopinn.allen_cahn1d_de_seed1 | Parameter dimension d=921
+2026-07-09 11:47:22 | INFO | evopinn.allen_cahn1d_de_seed1 | Optimizer kwargs: {'sigma_init': 0.1, 'cr_prob': 0.9, 'diff_weight': 0.8, 'elitism': True, 'num_diff': 1, 'seed': 1}
+2026-07-09 11:47:22 | INFO | evopinn.allen_cahn1d_de_seed1 | Budget: {'max_evals': 6400, 'max_steps': 100, 'max_seconds': None, 'population_size': 64, 'n_steps': 6400}
+2026-07-09 11:47:25 | INFO | evopinn.allen_cahn1d_de_seed1 | Optimization finished: n_evals=6400 wall_time_s=1.995 best_fitness=0.8274183746164365
+2026-07-09 11:47:40 | INFO | evopinn.allen_cahn1d_de_seed1 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'de', 'seed': 1, 'group': 'allen_cahn1d_de', 'run_name': 'allen_cahn1d_de_seed1', 'n_evals': 6400, 'wall_time_s': 1.9953227600000218, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'ea', 'taxonomy': 'SOO/EA', 'residuals/total': 0.8274183746164365, 'residuals/dyn_loss': 0.17940844843716644, 'residuals/initial_condition': 0.6334021475721849, 'residuals/boundary_loss': 0.014607778607085179, 'best_fitness': 0.8274183746164365, 'n_params': 921, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/soo/ea/de/de_seed1', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d_de_seed1.log'}

@@ -1,0 +1,2575 @@
+=== MOO resume 2026-07-11T05:10:29Z missing=14 ===
+
+Running allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1.yaml ...
+2026-07-11 01:10:36 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_sgd_nesterov_moo name=allen_cahn1d_sgd_nesterov_moo_seed1 mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_011036-u9gwk6mm
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run allen_cahn1d_sgd_nesterov_moo_seed1
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/u9gwk6mm
+2026-07-11 01:10:40 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Starting run allen_cahn1d_sgd_nesterov_moo_seed1 (group=allen_cahn1d_sgd_nesterov_moo, seed=1)
+2026-07-11 01:10:40 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Log file: logs/allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1/run.log
+2026-07-11 01:10:40 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Problem=allen_cahn1d optimizer=sgd_nesterov mode=moo
+2026-07-11 01:10:40 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Built problem; collocation n=256
+2026-07-11 01:10:40 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Parameter dimension d=921
+2026-07-11 01:10:40 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Optimizer kwargs: {'learning_rate': 0.01, 'momentum': 0.9, 'verbose': False, 'seed': 1}
+2026-07-11 01:10:40 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed1 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+  FAILED (exit 139): allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1.yaml
+
+Running allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2.yaml ...
+2026-07-11 01:13:49 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed2 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_sgd_nesterov_moo name=allen_cahn1d_sgd_nesterov_moo_seed2 mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_011350-34vqfsvf
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run allen_cahn1d_sgd_nesterov_moo_seed2
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/34vqfsvf
+2026-07-11 01:13:53 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed2 | Starting run allen_cahn1d_sgd_nesterov_moo_seed2 (group=allen_cahn1d_sgd_nesterov_moo, seed=2)
+2026-07-11 01:13:53 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed2 | Log file: logs/allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2/run.log
+2026-07-11 01:13:53 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed2 | Problem=allen_cahn1d optimizer=sgd_nesterov mode=moo
+2026-07-11 01:13:53 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed2 | Built problem; collocation n=256
+2026-07-11 01:13:54 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed2 | Parameter dimension d=921
+2026-07-11 01:13:54 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed2 | Optimizer kwargs: {'learning_rate': 0.01, 'momentum': 0.9, 'verbose': False, 'seed': 2}
+2026-07-11 01:13:54 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed2 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 01:18:58 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed2 | Optimization finished: n_evals=64000 wall_time_s=304.413 best_fitness=[0.00908772461116314, 0.026942547410726547, 0.003972846549004316]
+wandb: Adding directory to artifact (results/allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2)... Done. 0.0s
+2026-07-11 01:19:01 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed2 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'sgd_nesterov', 'seed': 2, 'group': 'allen_cahn1d_sgd_nesterov_moo', 'run_name': 'allen_cahn1d_sgd_nesterov_moo_seed2', 'n_evals': 64000, 'wall_time_s': 304.4131378819984, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.03996632620692253, 'residuals/dyn_loss': 0.009069171734154224, 'residuals/initial_condition': 0.026925159618258476, 'residuals/boundary_loss': 0.0039719948545098305, 'best_fitness': 0.040003118570894, 'best_fitness_0': 0.00908772461116314, 'best_fitness_1': 0.026942547410726547, 'best_fitness_2': 0.003972846549004316, 'n_params': 921, 'nadir_objectives': 3.9319542348384857, 'nadir_objectives_0': 1.8161239624023438, 'nadir_objectives_1': 0.33217331767082214, 'nadir_objectives_2': 1.7836569547653198, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.040003118570894, 'single_solution/objectives_0': 0.00908772461116314, 'single_solution/objectives_1': 0.026942547410726547, 'single_solution/objectives_2': 0.003972846549004316, 'single_solution/residuals/total': 0.03996632620692253, 'single_solution/residuals/dyn_loss': 0.009069171734154224, 'single_solution/residuals/initial_condition': 0.026925159618258476, 'single_solution/residuals/boundary_loss': 0.0039719948545098305, 'pareto_size': 25.0, 'hypervolume': 3.325107116544995, 'normalized_hypervolume': 0.9607572667043974, 'spacing': 0.3215225502707051, 'selected_objectives': 0.040003118570894, 'selected_objectives_0': 0.00908772461116314, 'selected_objectives_1': 0.026942547410726547, 'selected_objectives_2': 0.003972846549004316, 'run_dir': 'results/allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2', 'log_path': 'logs/allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2/run.log', 'log_subdir': 'allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2'}
+wandb: uploading artifact allen_cahn1d_sgd_nesterov_moo_seed2-artifacts
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train █▄▃▅▁▁▁▁▁▁▁▁▂▂▂▃▃▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ▁▇▇▇▇▆▇▇▇▇▇▇▇▇▇▇▇▇██████████████████████
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train █▇█▇▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size ██▇▆▆▇▆▅▅▅▃▃▃▃▂▂▃▃▃▃▂▃▃▃▃▃▂▂▂▂▂▁▁▁▁▁▁▁▁▂
+wandb:           mo_metrics/spacing ▄▂▄▃▃▃▃▁▂▂▂▂▂▂▃▂▂▂▂▂▂▂▂▄▄▄▄▅▅▅▅▅▆▆▆▇▇▇▇█
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.00397
+wandb:          boundary_loss/train 0.00397
+wandb:                dyn_loss/eval 0.00907
+wandb:               dyn_loss/train 0.00909
+wandb:             hypervolume/eval 3.32511
+wandb:            hypervolume/train 3.32511
+wandb:  initial_condition_loss/eval 0.02693
+wandb: initial_condition_loss/train 0.02694
+wandb:       mo_metrics/pareto_size 25
+wandb:           mo_metrics/spacing 0.32152
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run allen_cahn1d_sgd_nesterov_moo_seed2 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/34vqfsvf
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 6 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_011350-34vqfsvf/logs
+{
+  "problem": "allen_cahn1d",
+  "optimizer": "sgd_nesterov",
+  "seed": 2,
+  "group": "allen_cahn1d_sgd_nesterov_moo",
+  "run_name": "allen_cahn1d_sgd_nesterov_moo_seed2",
+  "n_evals": 64000,
+  "wall_time_s": 304.4131378819984,
+  "mode": "moo",
+  "objective": "moo",
+  "paradigm": "gd",
+  "taxonomy": "MOO/GD",
+  "residuals": {
+    "total": 0.03996632620692253,
+    "dyn_loss": 0.009069171734154224,
+    "initial_condition": 0.026925159618258476,
+    "boundary_loss": 0.0039719948545098305
+  },
+  "best_fitness": [
+    0.00908772461116314,
+    0.026942547410726547,
+    0.003972846549004316
+  ],
+  "n_params": 921,
+  "random_reference_objectives": [
+    [
+      1.5429874658584595,
+      0.33217331767082214,
+      1.573913812637329
+    ],
+    [
+      1.8161239624023438,
+      0.3042508065700531,
+      1.7836569547653198
+    ],
+    [
+      0.05741265043616295,
+      0.12723788619041443,
+      0.901322603225708
+    ],
+    [
+      1.1949577331542969,
+      0.09837482124567032,
+      0.5893063545227051
+    ],
+    [
+      0.06587356328964233,
+      0.12505996227264404,
+      0.8871111273765564
+    ],
+    [
+      0.2979798913002014,
+      0.20188164710998535,
+      1.266594409942627
+    ],
+    [
+      0.11875240504741669,
+      0.17358724772930145,
+      1.1367485523223877
+    ],
+    [
+      0.1556677520275116,
+      0.11195829510688782,
+      0.8904358744621277
+    ],
+    [
+      0.3404523730278015,
+      0.18779057264328003,
+      1.2352697849273682
+    ],
+    [
+      0.3163560926914215,
+      0.12312883138656616,
+      0.7952950596809387
+    ],
+    [
+      0.4681609869003296,
+      0.21648743748664856,
+      1.2735837697982788
+    ],
+    [
+      0.5911825299263,
+      0.23019561171531677,
+      1.3589447736740112
+    ],
+    [
+      0.18921902775764465,
+      0.17659670114517212,
+      1.174027681350708
+    ],
+    [
+      0.914237916469574,
+      0.258380651473999,
+      1.4774706363677979
+    ],
+    [
+      0.761150598526001,
+      0.10013775527477264,
+      0.652336597442627
+    ],
+    [
+      0.01185248326510191,
+      0.1484743356704712,
+      1.030793309211731
+    ]
+  ],
+  "nadir_objectives": [
+    1.8161239624023438,
+    0.33217331767082214,
+    1.7836569547653198
+  ],
+  "single_solution": {
+    "selection": "min_total",
+    "objectives": [
+      0.00908772461116314,
+      0.026942547410726547,
+      0.003972846549004316
+    ],
+    "residuals": {
+      "total": 0.03996632620692253,
+      "dyn_loss": 0.009069171734154224,
+      "initial_condition": 0.026925159618258476,
+      "boundary_loss": 0.0039719948545098305
+    }
+  },
+  "pareto_size": 25.0,
+  "hypervolume": 3.325107116544995,
+  "normalized_hypervolume": 0.9607572667043974,
+  "spacing": 0.3215225502707051,
+  "selected_objectives": [
+    0.00908772461116314,
+    0.026942547410726547,
+    0.003972846549004316
+  ],
+  "run_dir": "results/allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2",
+  "log_path": "logs/allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2/run.log",
+  "log_subdir": "allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2"
+}
+  done: allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2.yaml
+
+Running burgers1d/moo/gd/adam/adam_seed0.yaml ...
+2026-07-11 01:19:08 | INFO | evopinn.burgers1d_adam_moo_seed0 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_adam_moo name=burgers1d_adam_moo_seed0 mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_011909-l7km4msd
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_adam_moo_seed0
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/l7km4msd
+2026-07-11 01:19:12 | INFO | evopinn.burgers1d_adam_moo_seed0 | Starting run burgers1d_adam_moo_seed0 (group=burgers1d_adam_moo, seed=0)
+2026-07-11 01:19:12 | INFO | evopinn.burgers1d_adam_moo_seed0 | Log file: logs/burgers1d/moo/gd/adam/adam_seed0/run.log
+2026-07-11 01:19:12 | INFO | evopinn.burgers1d_adam_moo_seed0 | Problem=burgers1d optimizer=adam mode=moo
+2026-07-11 01:19:12 | INFO | evopinn.burgers1d_adam_moo_seed0 | Built problem; collocation n=256
+2026-07-11 01:19:13 | INFO | evopinn.burgers1d_adam_moo_seed0 | Parameter dimension d=921
+2026-07-11 01:19:13 | INFO | evopinn.burgers1d_adam_moo_seed0 | Optimizer kwargs: {'learning_rate': 0.001, 'verbose': False, 'seed': 0}
+2026-07-11 01:19:13 | INFO | evopinn.burgers1d_adam_moo_seed0 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 01:24:58 | INFO | evopinn.burgers1d_adam_moo_seed0 | Optimization finished: n_evals=64000 wall_time_s=344.452 best_fitness=[0.012557054869830608, 0.04591389000415802, 0.0011513920035213232]
+wandb: Adding directory to artifact (results/burgers1d/moo/gd/adam/adam_seed0)... Done. 0.0s
+2026-07-11 01:25:01 | INFO | evopinn.burgers1d_adam_moo_seed0 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'adam', 'seed': 0, 'group': 'burgers1d_adam_moo', 'run_name': 'burgers1d_adam_moo_seed0', 'n_evals': 64000, 'wall_time_s': 344.45249842400153, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.05943051597569138, 'residuals/dyn_loss': 0.012724515050649643, 'residuals/initial_condition': 0.045528512448072433, 'residuals/boundary_loss': 0.0011774884769693017, 'best_fitness': 0.05962233687750995, 'best_fitness_0': 0.012557054869830608, 'best_fitness_1': 0.04591389000415802, 'best_fitness_2': 0.0011513920035213232, 'n_params': 921, 'nadir_objectives': 0.8120971247553825, 'nadir_objectives_0': 0.03728916496038437, 'nadir_objectives_1': 0.6586614847183228, 'nadir_objectives_2': 0.11614647507667542, 'relative_l2': 1.2779841997068682, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.05962233687750995, 'single_solution/objectives_0': 0.012557054869830608, 'single_solution/objectives_1': 0.04591389000415802, 'single_solution/objectives_2': 0.0011513920035213232, 'single_solution/residuals/total': 0.05943051597569138, 'single_solution/residuals/dyn_loss': 0.012724515050649643, 'single_solution/residuals/initial_condition': 0.045528512448072433, 'single_solution/residuals/boundary_loss': 0.0011774884769693017, 'single_solution/relative_l2': 1.2779841997068682, 'pareto_size': 56.0, 'hypervolume': 0.30877467395657615, 'normalized_hypervolume': 0.8887185103688648, 'spacing': 0.17067045515201407, 'selected_objectives': 0.05962233687750995, 'selected_objectives_0': 0.012557054869830608, 'selected_objectives_1': 0.04591389000415802, 'selected_objectives_2': 0.0011513920035213232, 'run_dir': 'results/burgers1d/moo/gd/adam/adam_seed0', 'log_path': 'logs/burgers1d/moo/gd/adam/adam_seed0/run.log', 'log_subdir': 'burgers1d/moo/gd/adam/adam_seed0'}
+wandb: uploading artifact burgers1d_adam_moo_seed0-artifacts
+wandb: uploading history steps 999-999, summary, console lines 7-9
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ▅▂▇▇▆▆▆█▄▃▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ▁▁▁▁▂▃▅▄▄▅██▆▆▆▆▆▆▆▆▅▅▅▅▅▅▅▅▅▅▅▅▅▅▃▄▃▃▂▂
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ▁▁▅▄▇▆▇▆▃▅▇█▇█▇▆▆▅▅▅▄▃▃▃▃▃▃▃▃▃▃▃▇▇▇▇▇▇██
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train █▇▇▇▅▅▄▄▄▄▄▃▃▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size ██▇▇▇███▇▇▇▇▃▁▂▃▃▄▄▄▅▅▅▅▄▄▅▅▄▃▄▃▄▄▂▁▂▁▂▄
+wandb:           mo_metrics/spacing ▁▁▂▂▄▄▄▄▂▂▅▄▄▄▄▃▃▃▃▂▂▂▂▂▂▂▂▂▂▂▇▇████████
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.00118
+wandb:          boundary_loss/train 0.00115
+wandb:                dyn_loss/eval 0.01272
+wandb:               dyn_loss/train 0.01256
+wandb:             hypervolume/eval 0.30877
+wandb:            hypervolume/train 0.30877
+wandb:  initial_condition_loss/eval 0.04553
+wandb: initial_condition_loss/train 0.04591
+wandb:       mo_metrics/pareto_size 56
+wandb:           mo_metrics/spacing 0.17067
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run burgers1d_adam_moo_seed0 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/l7km4msd
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 6 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_011909-l7km4msd/logs
+{
+  "problem": "burgers1d",
+  "optimizer": "adam",
+  "seed": 0,
+  "group": "burgers1d_adam_moo",
+  "run_name": "burgers1d_adam_moo_seed0",
+  "n_evals": 64000,
+  "wall_time_s": 344.45249842400153,
+  "mode": "moo",
+  "objective": "moo",
+  "paradigm": "gd",
+  "taxonomy": "MOO/GD",
+  "residuals": {
+    "total": 0.05943051597569138,
+    "dyn_loss": 0.012724515050649643,
+    "initial_condition": 0.045528512448072433,
+    "boundary_loss": 0.0011774884769693017
+  },
+  "best_fitness": [
+    0.012557054869830608,
+    0.04591389000415802,
+    0.0011513920035213232
+  ],
+  "n_params": 921,
+  "random_reference_objectives": [
+    [
+      0.002693944377824664,
+      0.5672125220298767,
+      0.02260642684996128
+    ],
+    [
+      0.0002066568413283676,
+      0.6544235944747925,
+      0.07158245146274567
+    ],
+    [
+      0.00015385868027806282,
+      0.6586614847183228,
+      0.06740092486143112
+    ],
+    [
+      0.03728916496038437,
+      0.6036397218704224,
+      0.11614647507667542
+    ],
+    [
+      0.0003665897238533944,
+      0.5563042759895325,
+      0.003477632300928235
+    ],
+    [
+      0.0001765582273947075,
+      0.5621520280838013,
+      0.054767824709415436
+    ],
+    [
+      0.0005577930714935064,
+      0.5533648729324341,
+      0.003865489037707448
+    ],
+    [
+      3.8095815398264676e-05,
+      0.5610697269439697,
+      0.015786372125148773
+    ],
+    [
+      0.00013058788317721337,
+      0.5331779718399048,
+      0.00445586396381259
+    ],
+    [
+      0.002128440886735916,
+      0.47423943877220154,
+      0.01199437491595745
+    ],
+    [
+      0.00035107118310406804,
+      0.501819908618927,
+      0.01659432426095009
+    ],
+    [
+      0.009206405840814114,
+      0.5881076455116272,
+      0.018096579238772392
+    ],
+    [
+      0.0004330383671913296,
+      0.5686273574829102,
+      0.016405697911977768
+    ],
+    [
+      0.00017799530178308487,
+      0.5776798725128174,
+      0.027989868074655533
+    ],
+    [
+      6.38543933746405e-05,
+      0.5092923641204834,
+      0.00937298871576786
+    ],
+    [
+      0.006906826980412006,
+      0.6321076154708862,
+      0.05352947115898132
+    ]
+  ],
+  "nadir_objectives": [
+    0.03728916496038437,
+    0.6586614847183228,
+    0.11614647507667542
+  ],
+  "relative_l2": 1.2779841997068682,
+  "single_solution": {
+    "selection": "min_total",
+    "objectives": [
+      0.012557054869830608,
+      0.04591389000415802,
+      0.0011513920035213232
+    ],
+    "residuals": {
+      "total": 0.05943051597569138,
+      "dyn_loss": 0.012724515050649643,
+      "initial_condition": 0.045528512448072433,
+      "boundary_loss": 0.0011774884769693017
+    },
+    "relative_l2": 1.2779841997068682
+  },
+  "pareto_size": 56.0,
+  "hypervolume": 0.30877467395657615,
+  "normalized_hypervolume": 0.8887185103688648,
+  "spacing": 0.17067045515201407,
+  "selected_objectives": [
+    0.012557054869830608,
+    0.04591389000415802,
+    0.0011513920035213232
+  ],
+  "run_dir": "results/burgers1d/moo/gd/adam/adam_seed0",
+  "log_path": "logs/burgers1d/moo/gd/adam/adam_seed0/run.log",
+  "log_subdir": "burgers1d/moo/gd/adam/adam_seed0"
+}
+  done: burgers1d/moo/gd/adam/adam_seed0.yaml
+
+Running burgers1d/moo/gd/adam/adam_seed1.yaml ...
+2026-07-11 01:25:08 | INFO | evopinn.burgers1d_adam_moo_seed1 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_adam_moo name=burgers1d_adam_moo_seed1 mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_012508-wu605af5
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_adam_moo_seed1
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/wu605af5
+2026-07-11 01:25:12 | INFO | evopinn.burgers1d_adam_moo_seed1 | Starting run burgers1d_adam_moo_seed1 (group=burgers1d_adam_moo, seed=1)
+2026-07-11 01:25:12 | INFO | evopinn.burgers1d_adam_moo_seed1 | Log file: logs/burgers1d/moo/gd/adam/adam_seed1/run.log
+2026-07-11 01:25:12 | INFO | evopinn.burgers1d_adam_moo_seed1 | Problem=burgers1d optimizer=adam mode=moo
+2026-07-11 01:25:12 | INFO | evopinn.burgers1d_adam_moo_seed1 | Built problem; collocation n=256
+2026-07-11 01:25:12 | INFO | evopinn.burgers1d_adam_moo_seed1 | Parameter dimension d=921
+2026-07-11 01:25:12 | INFO | evopinn.burgers1d_adam_moo_seed1 | Optimizer kwargs: {'learning_rate': 0.001, 'verbose': False, 'seed': 1}
+2026-07-11 01:25:12 | INFO | evopinn.burgers1d_adam_moo_seed1 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 01:31:08 | INFO | evopinn.burgers1d_adam_moo_seed1 | Optimization finished: n_evals=64000 wall_time_s=355.154 best_fitness=[0.016310326755046844, 0.034801822155714035, 0.004137611482292414]
+wandb: Adding directory to artifact (results/burgers1d/moo/gd/adam/adam_seed1)... Done. 0.0s
+2026-07-11 01:31:11 | INFO | evopinn.burgers1d_adam_moo_seed1 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'adam', 'seed': 1, 'group': 'burgers1d_adam_moo', 'run_name': 'burgers1d_adam_moo_seed1', 'n_evals': 64000, 'wall_time_s': 355.1544360330008, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.05498189479112625, 'residuals/dyn_loss': 0.016275620087981224, 'residuals/initial_condition': 0.034708768129348755, 'residuals/boundary_loss': 0.003997506573796272, 'best_fitness': 0.05524976039305329, 'best_fitness_0': 0.016310326755046844, 'best_fitness_1': 0.034801822155714035, 'best_fitness_2': 0.004137611482292414, 'n_params': 921, 'nadir_objectives': 0.7038426846265793, 'nadir_objectives_0': 0.03659912198781967, 'nadir_objectives_1': 0.5513782501220703, 'nadir_objectives_2': 0.1158653125166893, 'relative_l2': 1.2266911476875773, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.05524976039305329, 'single_solution/objectives_0': 0.016310326755046844, 'single_solution/objectives_1': 0.034801822155714035, 'single_solution/objectives_2': 0.004137611482292414, 'single_solution/residuals/total': 0.05498189479112625, 'single_solution/residuals/dyn_loss': 0.016275620087981224, 'single_solution/residuals/initial_condition': 0.034708768129348755, 'single_solution/residuals/boundary_loss': 0.003997506573796272, 'single_solution/relative_l2': 1.2266911476875773, 'pareto_size': 59.0, 'hypervolume': 0.23893112612983966, 'normalized_hypervolume': 0.8910781381831143, 'spacing': 0.27015757558508996, 'selected_objectives': 0.05524976039305329, 'selected_objectives_0': 0.016310326755046844, 'selected_objectives_1': 0.034801822155714035, 'selected_objectives_2': 0.004137611482292414, 'run_dir': 'results/burgers1d/moo/gd/adam/adam_seed1', 'log_path': 'logs/burgers1d/moo/gd/adam/adam_seed1/run.log', 'log_subdir': 'burgers1d/moo/gd/adam/adam_seed1'}
+wandb: uploading artifact burgers1d_adam_moo_seed1-artifacts; updating run metadata
+wandb: uploading artifact burgers1d_adam_moo_seed1-artifacts
+wandb: uploading artifact burgers1d_adam_moo_seed1-artifacts; uploading history steps 968-999, summary, console lines 7-9
+wandb: uploading artifact burgers1d_adam_moo_seed1-artifacts
+wandb: uploading data
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ██▅▄▄▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▂▂▂▂▂▂▂▂▂▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ▁▁▁▃▂▆▆▆█▇▇▇▇▇▆▆▆▅▅▅▆▆▆▆▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃▃
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ▃▃▃▂▂▃▁▂▂▂▁▂▁▁▁▁▁▁▆▇██████████████████▇█
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train █▆▆▆▆▅▅▅▄▄▃▂▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size ▇▇▇▇█▆▂▁▂▂▅▅▆▆▆▆▆▅▆▅▆▆▆▆▇▇▄▄▅▆▄▅▅▅▅▅▅▅▆▆
+wandb:           mo_metrics/spacing ▁▁▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▇▇▇▇▇████████████████▇
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.004
+wandb:          boundary_loss/train 0.00414
+wandb:                dyn_loss/eval 0.01628
+wandb:               dyn_loss/train 0.01631
+wandb:             hypervolume/eval 0.23893
+wandb:            hypervolume/train 0.23893
+wandb:  initial_condition_loss/eval 0.03471
+wandb: initial_condition_loss/train 0.0348
+wandb:       mo_metrics/pareto_size 59
+wandb:           mo_metrics/spacing 0.27016
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run burgers1d_adam_moo_seed1 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/wu605af5
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 6 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_012508-wu605af5/logs
+{
+  "problem": "burgers1d",
+  "optimizer": "adam",
+  "seed": 1,
+  "group": "burgers1d_adam_moo",
+  "run_name": "burgers1d_adam_moo_seed1",
+  "n_evals": 64000,
+  "wall_time_s": 355.1544360330008,
+  "mode": "moo",
+  "objective": "moo",
+  "paradigm": "gd",
+  "taxonomy": "MOO/GD",
+  "residuals": {
+    "total": 0.05498189479112625,
+    "dyn_loss": 0.016275620087981224,
+    "initial_condition": 0.034708768129348755,
+    "boundary_loss": 0.003997506573796272
+  },
+  "best_fitness": [
+    0.016310326755046844,
+    0.034801822155714035,
+    0.004137611482292414
+  ],
+  "n_params": 921,
+  "random_reference_objectives": [
+    [
+      0.00022712998907081783,
+      0.5478403568267822,
+      0.07161358743906021
+    ],
+    [
+      0.00011665933561744168,
+      0.5513782501220703,
+      0.06736630946397781
+    ],
+    [
+      0.03659912198781967,
+      0.5002250075340271,
+      0.1158653125166893
+    ],
+    [
+      0.0003865287872031331,
+      0.43326854705810547,
+      0.0034944782964885235
+    ],
+    [
+      0.00021063329768367112,
+      0.43702301383018494,
+      0.0548027940094471
+    ],
+    [
+      0.000553844787646085,
+      0.4305739402770996,
+      0.003844358492642641
+    ],
+    [
+      3.981906047556549e-05,
+      0.4490603506565094,
+      0.015847770497202873
+    ],
+    [
+      0.00010003657371271402,
+      0.4214994013309479,
+      0.0044248769991099834
+    ],
+    [
+      0.0019315716344863176,
+      0.36594846844673157,
+      0.012110725045204163
+    ],
+    [
+      0.0002610927331261337,
+      0.3976714015007019,
+      0.016619708389043808
+    ],
+    [
+      0.008975476957857609,
+      0.45838379859924316,
+      0.018161237239837646
+    ],
+    [
+      0.0004630780313163996,
+      0.45733338594436646,
+      0.01652037724852562
+    ],
+    [
+      0.00016172495088540018,
+      0.46723538637161255,
+      0.027996094897389412
+    ],
+    [
+      5.647414582199417e-05,
+      0.4023649990558624,
+      0.009388554841279984
+    ],
+    [
+      0.006747483741492033,
+      0.5176938772201538,
+      0.05334740877151489
+    ],
+    [
+      0.0044162399135529995,
+      0.4413268268108368,
+      0.03887353837490082
+    ]
+  ],
+  "nadir_objectives": [
+    0.03659912198781967,
+    0.5513782501220703,
+    0.1158653125166893
+  ],
+  "relative_l2": 1.2266911476875773,
+  "single_solution": {
+    "selection": "min_total",
+    "objectives": [
+      0.016310326755046844,
+      0.034801822155714035,
+      0.004137611482292414
+    ],
+    "residuals": {
+      "total": 0.05498189479112625,
+      "dyn_loss": 0.016275620087981224,
+      "initial_condition": 0.034708768129348755,
+      "boundary_loss": 0.003997506573796272
+    },
+    "relative_l2": 1.2266911476875773
+  },
+  "pareto_size": 59.0,
+  "hypervolume": 0.23893112612983966,
+  "normalized_hypervolume": 0.8910781381831143,
+  "spacing": 0.27015757558508996,
+  "selected_objectives": [
+    0.016310326755046844,
+    0.034801822155714035,
+    0.004137611482292414
+  ],
+  "run_dir": "results/burgers1d/moo/gd/adam/adam_seed1",
+  "log_path": "logs/burgers1d/moo/gd/adam/adam_seed1/run.log",
+  "log_subdir": "burgers1d/moo/gd/adam/adam_seed1"
+}
+  done: burgers1d/moo/gd/adam/adam_seed1.yaml
+
+Running burgers1d/moo/gd/adam/adam_seed2.yaml ...
+2026-07-11 01:31:18 | INFO | evopinn.burgers1d_adam_moo_seed2 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_adam_moo name=burgers1d_adam_moo_seed2 mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_013118-bpki6pld
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_adam_moo_seed2
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/bpki6pld
+2026-07-11 01:31:22 | INFO | evopinn.burgers1d_adam_moo_seed2 | Starting run burgers1d_adam_moo_seed2 (group=burgers1d_adam_moo, seed=2)
+2026-07-11 01:31:22 | INFO | evopinn.burgers1d_adam_moo_seed2 | Log file: logs/burgers1d/moo/gd/adam/adam_seed2/run.log
+2026-07-11 01:31:22 | INFO | evopinn.burgers1d_adam_moo_seed2 | Problem=burgers1d optimizer=adam mode=moo
+2026-07-11 01:31:22 | INFO | evopinn.burgers1d_adam_moo_seed2 | Built problem; collocation n=256
+2026-07-11 01:31:23 | INFO | evopinn.burgers1d_adam_moo_seed2 | Parameter dimension d=921
+2026-07-11 01:31:23 | INFO | evopinn.burgers1d_adam_moo_seed2 | Optimizer kwargs: {'learning_rate': 0.001, 'verbose': False, 'seed': 2}
+2026-07-11 01:31:23 | INFO | evopinn.burgers1d_adam_moo_seed2 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 01:37:14 | INFO | evopinn.burgers1d_adam_moo_seed2 | Optimization finished: n_evals=64000 wall_time_s=350.801 best_fitness=[0.020189058035612106, 0.028256600722670555, 0.0005159578868187964]
+wandb: Adding directory to artifact (results/burgers1d/moo/gd/adam/adam_seed2)... Done. 0.0s
+2026-07-11 01:37:17 | INFO | evopinn.burgers1d_adam_moo_seed2 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'adam', 'seed': 2, 'group': 'burgers1d_adam_moo', 'run_name': 'burgers1d_adam_moo_seed2', 'n_evals': 64000, 'wall_time_s': 350.8011475759995, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.04922206443734467, 'residuals/dyn_loss': 0.019578559324145317, 'residuals/initial_condition': 0.0291946642100811, 'residuals/boundary_loss': 0.00044884090311825275, 'best_fitness': 0.04896161664510146, 'best_fitness_0': 0.020189058035612106, 'best_fitness_1': 0.028256600722670555, 'best_fitness_2': 0.0005159578868187964, 'n_params': 921, 'nadir_objectives': 0.7578584589064121, 'nadir_objectives_0': 0.03723474219441414, 'nadir_objectives_1': 0.6057634353637695, 'nadir_objectives_2': 0.11486028134822845, 'relative_l2': 1.2848813167902455, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.04896161664510146, 'single_solution/objectives_0': 0.020189058035612106, 'single_solution/objectives_1': 0.028256600722670555, 'single_solution/objectives_2': 0.0005159578868187964, 'single_solution/residuals/total': 0.04922206443734467, 'single_solution/residuals/dyn_loss': 0.019578559324145317, 'single_solution/residuals/initial_condition': 0.0291946642100811, 'single_solution/residuals/boundary_loss': 0.00044884090311825275, 'single_solution/relative_l2': 1.2848813167902455, 'pareto_size': 43.0, 'hypervolume': 0.24288531383528264, 'normalized_hypervolume': 0.9178635915269275, 'spacing': 0.18965910488474172, 'selected_objectives': 0.04896161664510146, 'selected_objectives_0': 0.020189058035612106, 'selected_objectives_1': 0.028256600722670555, 'selected_objectives_2': 0.0005159578868187964, 'run_dir': 'results/burgers1d/moo/gd/adam/adam_seed2', 'log_path': 'logs/burgers1d/moo/gd/adam/adam_seed2/run.log', 'log_subdir': 'burgers1d/moo/gd/adam/adam_seed2'}
+wandb: uploading artifact burgers1d_adam_moo_seed2-artifacts
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ▂█▇▇▆▆▃▂▂▂▁▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ▁▁▁▂▂▃▄▄▄▆▆█▆▆▆▇▇▇▇▇▆▆▆▅▅▅▅▅▅▄▄▄▄▂▂▂▂▂▂▃
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ▁▂▆▆▅▅▇▄▃▃▂▂▂▂▂▂▆▆▇▇▇▇▇▇▇███████████████
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train ███▇▇▇▇▇▆▅▃▃▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▁▁▁▂▂▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size ▃▆▇▇██████▁▄▆▆▇▆▆▆▇▇▇▇▇▇▆▅▅▄▄▄▄▄▄▄▄▅▄▄▅▃
+wandb:           mo_metrics/spacing ▁▁▁▁▃▃▃▃▃▂▂▂▂▂▂▂▂▂▂▂▂▂▂▆▆▇▇▇▇▇▇▇▇▇▇█▇▇▇█
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.00045
+wandb:          boundary_loss/train 0.00052
+wandb:                dyn_loss/eval 0.01958
+wandb:               dyn_loss/train 0.02019
+wandb:             hypervolume/eval 0.24289
+wandb:            hypervolume/train 0.24289
+wandb:  initial_condition_loss/eval 0.02919
+wandb: initial_condition_loss/train 0.02826
+wandb:       mo_metrics/pareto_size 43
+wandb:           mo_metrics/spacing 0.18966
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run burgers1d_adam_moo_seed2 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/bpki6pld
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 6 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_013118-bpki6pld/logs
+{
+  "problem": "burgers1d",
+  "optimizer": "adam",
+  "seed": 2,
+  "group": "burgers1d_adam_moo",
+  "run_name": "burgers1d_adam_moo_seed2",
+  "n_evals": 64000,
+  "wall_time_s": 350.8011475759995,
+  "mode": "moo",
+  "objective": "moo",
+  "paradigm": "gd",
+  "taxonomy": "MOO/GD",
+  "residuals": {
+    "total": 0.04922206443734467,
+    "dyn_loss": 0.019578559324145317,
+    "initial_condition": 0.0291946642100811,
+    "boundary_loss": 0.00044884090311825275
+  },
+  "best_fitness": [
+    0.020189058035612106,
+    0.028256600722670555,
+    0.0005159578868187964
+  ],
+  "n_params": 921,
+  "random_reference_objectives": [
+    [
+      0.00012934449478052557,
+      0.6057634353637695,
+      0.0675782561302185
+    ],
+    [
+      0.03723474219441414,
+      0.550078272819519,
+      0.11486028134822845
+    ],
+    [
+      0.00037847593193873763,
+      0.4782054126262665,
+      0.003480558982118964
+    ],
+    [
+      0.0002000854874495417,
+      0.47433263063430786,
+      0.05481286719441414
+    ],
+    [
+      0.0005465977592393756,
+      0.47510799765586853,
+      0.0038130790926516056
+    ],
+    [
+      3.8428908737841994e-05,
+      0.497109591960907,
+      0.015840839594602585
+    ],
+    [
+      0.00010782369645312428,
+      0.46649888157844543,
+      0.004463231656700373
+    ],
+    [
+      0.001984377857297659,
+      0.40269142389297485,
+      0.012228017672896385
+    ],
+    [
+      0.000296066515147686,
+      0.4397180378437042,
+      0.016534343361854553
+    ],
+    [
+      0.009079352021217346,
+      0.5049348473548889,
+      0.01804206520318985
+    ],
+    [
+      0.0004310228687245399,
+      0.5055594444274902,
+      0.016573963686823845
+    ],
+    [
+      0.00016891691484488547,
+      0.5165143013000488,
+      0.027917061001062393
+    ],
+    [
+      5.952986975898966e-05,
+      0.445146381855011,
+      0.009348714724183083
+    ],
+    [
+      0.006852642633020878,
+      0.5720153450965881,
+      0.05306401476264
+    ],
+    [
+      0.004451422952115536,
+      0.4826125502586365,
+      0.038717299699783325
+    ],
+    [
+      0.0007997082429938018,
+      0.45645231008529663,
+      0.00040293490746989846
+    ]
+  ],
+  "nadir_objectives": [
+    0.03723474219441414,
+    0.6057634353637695,
+    0.11486028134822845
+  ],
+  "relative_l2": 1.2848813167902455,
+  "single_solution": {
+    "selection": "min_total",
+    "objectives": [
+      0.020189058035612106,
+      0.028256600722670555,
+      0.0005159578868187964
+    ],
+    "residuals": {
+      "total": 0.04922206443734467,
+      "dyn_loss": 0.019578559324145317,
+      "initial_condition": 0.0291946642100811,
+      "boundary_loss": 0.00044884090311825275
+    },
+    "relative_l2": 1.2848813167902455
+  },
+  "pareto_size": 43.0,
+  "hypervolume": 0.24288531383528264,
+  "normalized_hypervolume": 0.9178635915269275,
+  "spacing": 0.18965910488474172,
+  "selected_objectives": [
+    0.020189058035612106,
+    0.028256600722670555,
+    0.0005159578868187964
+  ],
+  "run_dir": "results/burgers1d/moo/gd/adam/adam_seed2",
+  "log_path": "logs/burgers1d/moo/gd/adam/adam_seed2/run.log",
+  "log_subdir": "burgers1d/moo/gd/adam/adam_seed2"
+}
+  done: burgers1d/moo/gd/adam/adam_seed2.yaml
+
+Running burgers1d/moo/gd/lbfgs/lbfgs_seed0.yaml ...
+2026-07-11 01:37:24 | INFO | evopinn.burgers1d_lbfgs_moo_seed0 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_lbfgs_moo name=burgers1d_lbfgs_moo_seed0 mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_013724-clkkuo1k
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_lbfgs_moo_seed0
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/clkkuo1k
+2026-07-11 01:37:28 | INFO | evopinn.burgers1d_lbfgs_moo_seed0 | Starting run burgers1d_lbfgs_moo_seed0 (group=burgers1d_lbfgs_moo, seed=0)
+2026-07-11 01:37:28 | INFO | evopinn.burgers1d_lbfgs_moo_seed0 | Log file: logs/burgers1d/moo/gd/lbfgs/lbfgs_seed0/run.log
+2026-07-11 01:37:28 | INFO | evopinn.burgers1d_lbfgs_moo_seed0 | Problem=burgers1d optimizer=lbfgs mode=moo
+2026-07-11 01:37:28 | INFO | evopinn.burgers1d_lbfgs_moo_seed0 | Built problem; collocation n=256
+2026-07-11 01:37:28 | INFO | evopinn.burgers1d_lbfgs_moo_seed0 | Parameter dimension d=921
+2026-07-11 01:37:28 | INFO | evopinn.burgers1d_lbfgs_moo_seed0 | Optimizer kwargs: {'learning_rate': 1.0, 'history_size': 10, 'verbose': False, 'seed': 0}
+2026-07-11 01:37:28 | INFO | evopinn.burgers1d_lbfgs_moo_seed0 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 01:51:52 | INFO | evopinn.burgers1d_lbfgs_moo_seed0 | Optimization finished: n_evals=64000 wall_time_s=863.127 best_fitness=[0.00787624716758728, 0.3161042034626007, 0.03644370287656784]
+wandb: Adding directory to artifact (results/burgers1d/moo/gd/lbfgs/lbfgs_seed0)... Done. 0.0s
+2026-07-11 01:51:54 | INFO | evopinn.burgers1d_lbfgs_moo_seed0 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'lbfgs', 'seed': 0, 'group': 'burgers1d_lbfgs_moo', 'run_name': 'burgers1d_lbfgs_moo_seed0', 'n_evals': 64000, 'wall_time_s': 863.1274112009996, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.36042415350675583, 'residuals/dyn_loss': 0.00787624716758728, 'residuals/initial_condition': 0.3161042034626007, 'residuals/boundary_loss': 0.03644370287656784, 'best_fitness': 0.36042415350675583, 'best_fitness_0': 0.00787624716758728, 'best_fitness_1': 0.3161042034626007, 'best_fitness_2': 0.03644370287656784, 'n_params': 921, 'nadir_objectives': 0.8120971247553825, 'nadir_objectives_0': 0.03728916496038437, 'nadir_objectives_1': 0.6586614847183228, 'nadir_objectives_2': 0.11614647507667542, 'relative_l2': 1.0968293692745932, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.36042415350675583, 'single_solution/objectives_0': 0.00787624716758728, 'single_solution/objectives_1': 0.3161042034626007, 'single_solution/objectives_2': 0.03644370287656784, 'single_solution/residuals/total': 0.36042415350675583, 'single_solution/residuals/dyn_loss': 0.00787624716758728, 'single_solution/residuals/initial_condition': 0.3161042034626007, 'single_solution/residuals/boundary_loss': 0.03644370287656784, 'single_solution/relative_l2': 1.0968293692745932, 'pareto_size': 28.0, 'hypervolume': 0.020625302820944963, 'normalized_hypervolume': 0.465256719052239, 'spacing': 0.06558841833462076, 'selected_objectives': 0.36042415350675583, 'selected_objectives_0': 0.00787624716758728, 'selected_objectives_1': 0.3161042034626007, 'selected_objectives_2': 0.03644370287656784, 'run_dir': 'results/burgers1d/moo/gd/lbfgs/lbfgs_seed0', 'log_path': 'logs/burgers1d/moo/gd/lbfgs/lbfgs_seed0/run.log', 'log_subdir': 'burgers1d/moo/gd/lbfgs/lbfgs_seed0'}
+wandb: uploading artifact burgers1d_lbfgs_moo_seed0-artifacts; updating run metadata
+wandb: uploading artifact burgers1d_lbfgs_moo_seed0-artifacts
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ▂▁██████████████████████████████████████
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:           mo_metrics/spacing ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.03644
+wandb:          boundary_loss/train 0.03644
+wandb:                dyn_loss/eval 0.00788
+wandb:               dyn_loss/train 0.00788
+wandb:             hypervolume/eval 0.02063
+wandb:            hypervolume/train 0.02063
+wandb:  initial_condition_loss/eval 0.3161
+wandb: initial_condition_loss/train 0.3161
+wandb:       mo_metrics/pareto_size 28
+wandb:           mo_metrics/spacing 0.06559
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run burgers1d_lbfgs_moo_seed0 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/clkkuo1k
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 6 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_013724-clkkuo1k/logs
+{
+  "problem": "burgers1d",
+  "optimizer": "lbfgs",
+  "seed": 0,
+  "group": "burgers1d_lbfgs_moo",
+  "run_name": "burgers1d_lbfgs_moo_seed0",
+  "n_evals": 64000,
+  "wall_time_s": 863.1274112009996,
+  "mode": "moo",
+  "objective": "moo",
+  "paradigm": "gd",
+  "taxonomy": "MOO/GD",
+  "residuals": {
+    "total": 0.36042415350675583,
+    "dyn_loss": 0.00787624716758728,
+    "initial_condition": 0.3161042034626007,
+    "boundary_loss": 0.03644370287656784
+  },
+  "best_fitness": [
+    0.00787624716758728,
+    0.3161042034626007,
+    0.03644370287656784
+  ],
+  "n_params": 921,
+  "random_reference_objectives": [
+    [
+      0.002693944377824664,
+      0.5672125220298767,
+      0.02260642684996128
+    ],
+    [
+      0.0002066568413283676,
+      0.6544235944747925,
+      0.07158245146274567
+    ],
+    [
+      0.00015385868027806282,
+      0.6586614847183228,
+      0.06740092486143112
+    ],
+    [
+      0.03728916496038437,
+      0.6036397218704224,
+      0.11614647507667542
+    ],
+    [
+      0.0003665897238533944,
+      0.5563042759895325,
+      0.003477632300928235
+    ],
+    [
+      0.0001765582273947075,
+      0.5621520280838013,
+      0.054767824709415436
+    ],
+    [
+      0.0005577930714935064,
+      0.5533648729324341,
+      0.003865489037707448
+    ],
+    [
+      3.8095815398264676e-05,
+      0.5610697269439697,
+      0.015786372125148773
+    ],
+    [
+      0.00013058788317721337,
+      0.5331779718399048,
+      0.00445586396381259
+    ],
+    [
+      0.002128440886735916,
+      0.47423943877220154,
+      0.01199437491595745
+    ],
+    [
+      0.00035107118310406804,
+      0.501819908618927,
+      0.01659432426095009
+    ],
+    [
+      0.009206405840814114,
+      0.5881076455116272,
+      0.018096579238772392
+    ],
+    [
+      0.0004330383671913296,
+      0.5686273574829102,
+      0.016405697911977768
+    ],
+    [
+      0.00017799530178308487,
+      0.5776798725128174,
+      0.027989868074655533
+    ],
+    [
+      6.38543933746405e-05,
+      0.5092923641204834,
+      0.00937298871576786
+    ],
+    [
+      0.006906826980412006,
+      0.6321076154708862,
+      0.05352947115898132
+    ]
+  ],
+  "nadir_objectives": [
+    0.03728916496038437,
+    0.6586614847183228,
+    0.11614647507667542
+  ],
+  "relative_l2": 1.0968293692745932,
+  "single_solution": {
+    "selection": "min_total",
+    "objectives": [
+      0.00787624716758728,
+      0.3161042034626007,
+      0.03644370287656784
+    ],
+    "residuals": {
+      "total": 0.36042415350675583,
+      "dyn_loss": 0.00787624716758728,
+      "initial_condition": 0.3161042034626007,
+      "boundary_loss": 0.03644370287656784
+    },
+    "relative_l2": 1.0968293692745932
+  },
+  "pareto_size": 28.0,
+  "hypervolume": 0.020625302820944963,
+  "normalized_hypervolume": 0.465256719052239,
+  "spacing": 0.06558841833462076,
+  "selected_objectives": [
+    0.00787624716758728,
+    0.3161042034626007,
+    0.03644370287656784
+  ],
+  "run_dir": "results/burgers1d/moo/gd/lbfgs/lbfgs_seed0",
+  "log_path": "logs/burgers1d/moo/gd/lbfgs/lbfgs_seed0/run.log",
+  "log_subdir": "burgers1d/moo/gd/lbfgs/lbfgs_seed0"
+}
+  done: burgers1d/moo/gd/lbfgs/lbfgs_seed0.yaml
+
+Running burgers1d/moo/gd/lbfgs/lbfgs_seed1.yaml ...
+2026-07-11 01:52:01 | INFO | evopinn.burgers1d_lbfgs_moo_seed1 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_lbfgs_moo name=burgers1d_lbfgs_moo_seed1 mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_015201-m3grorrh
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_lbfgs_moo_seed1
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/m3grorrh
+2026-07-11 01:52:05 | INFO | evopinn.burgers1d_lbfgs_moo_seed1 | Starting run burgers1d_lbfgs_moo_seed1 (group=burgers1d_lbfgs_moo, seed=1)
+2026-07-11 01:52:05 | INFO | evopinn.burgers1d_lbfgs_moo_seed1 | Log file: logs/burgers1d/moo/gd/lbfgs/lbfgs_seed1/run.log
+2026-07-11 01:52:05 | INFO | evopinn.burgers1d_lbfgs_moo_seed1 | Problem=burgers1d optimizer=lbfgs mode=moo
+2026-07-11 01:52:05 | INFO | evopinn.burgers1d_lbfgs_moo_seed1 | Built problem; collocation n=256
+2026-07-11 01:52:05 | INFO | evopinn.burgers1d_lbfgs_moo_seed1 | Parameter dimension d=921
+2026-07-11 01:52:05 | INFO | evopinn.burgers1d_lbfgs_moo_seed1 | Optimizer kwargs: {'learning_rate': 1.0, 'history_size': 10, 'verbose': False, 'seed': 1}
+2026-07-11 01:52:05 | INFO | evopinn.burgers1d_lbfgs_moo_seed1 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 02:06:14 | INFO | evopinn.burgers1d_lbfgs_moo_seed1 | Optimization finished: n_evals=64000 wall_time_s=848.594 best_fitness=[0.03633759915828705, 0.11159657686948776, 0.005048239603638649]
+wandb: Adding directory to artifact (results/burgers1d/moo/gd/lbfgs/lbfgs_seed1)... Done. 0.0s
+2026-07-11 02:06:17 | INFO | evopinn.burgers1d_lbfgs_moo_seed1 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'lbfgs', 'seed': 1, 'group': 'burgers1d_lbfgs_moo', 'run_name': 'burgers1d_lbfgs_moo_seed1', 'n_evals': 64000, 'wall_time_s': 848.5939232240016, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.15298241563141346, 'residuals/dyn_loss': 0.03633759915828705, 'residuals/initial_condition': 0.11159657686948776, 'residuals/boundary_loss': 0.005048239603638649, 'best_fitness': 0.15298241563141346, 'best_fitness_0': 0.03633759915828705, 'best_fitness_1': 0.11159657686948776, 'best_fitness_2': 0.005048239603638649, 'n_params': 921, 'nadir_objectives': 0.7038426846265793, 'nadir_objectives_0': 0.03659912198781967, 'nadir_objectives_1': 0.5513782501220703, 'nadir_objectives_2': 0.1158653125166893, 'relative_l2': 1.3020654916708392, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.15298241563141346, 'single_solution/objectives_0': 0.03633759915828705, 'single_solution/objectives_1': 0.11159657686948776, 'single_solution/objectives_2': 0.005048239603638649, 'single_solution/residuals/total': 0.15298241563141346, 'single_solution/residuals/dyn_loss': 0.03633759915828705, 'single_solution/residuals/initial_condition': 0.11159657686948776, 'single_solution/residuals/boundary_loss': 0.005048239603638649, 'single_solution/relative_l2': 1.3020654916708392, 'pareto_size': 29.0, 'hypervolume': 0.007193350212427426, 'normalized_hypervolume': 0.5420214601960387, 'spacing': 0.02952397455698329, 'selected_objectives': 0.15298241563141346, 'selected_objectives_0': 0.03633759915828705, 'selected_objectives_1': 0.11159657686948776, 'selected_objectives_2': 0.005048239603638649, 'run_dir': 'results/burgers1d/moo/gd/lbfgs/lbfgs_seed1', 'log_path': 'logs/burgers1d/moo/gd/lbfgs/lbfgs_seed1/run.log', 'log_subdir': 'burgers1d/moo/gd/lbfgs/lbfgs_seed1'}
+wandb: uploading artifact burgers1d_lbfgs_moo_seed1-artifacts; updating run metadata
+wandb: uploading artifact burgers1d_lbfgs_moo_seed1-artifacts
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ▁███████████████████████████████████████
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:           mo_metrics/spacing ▁███████████████████████████████████████
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.00505
+wandb:          boundary_loss/train 0.00505
+wandb:                dyn_loss/eval 0.03634
+wandb:               dyn_loss/train 0.03634
+wandb:             hypervolume/eval 0.00719
+wandb:            hypervolume/train 0.00719
+wandb:  initial_condition_loss/eval 0.1116
+wandb: initial_condition_loss/train 0.1116
+wandb:       mo_metrics/pareto_size 29
+wandb:           mo_metrics/spacing 0.02952
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run burgers1d_lbfgs_moo_seed1 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/m3grorrh
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 6 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_015201-m3grorrh/logs
+{
+  "problem": "burgers1d",
+  "optimizer": "lbfgs",
+  "seed": 1,
+  "group": "burgers1d_lbfgs_moo",
+  "run_name": "burgers1d_lbfgs_moo_seed1",
+  "n_evals": 64000,
+  "wall_time_s": 848.5939232240016,
+  "mode": "moo",
+  "objective": "moo",
+  "paradigm": "gd",
+  "taxonomy": "MOO/GD",
+  "residuals": {
+    "total": 0.15298241563141346,
+    "dyn_loss": 0.03633759915828705,
+    "initial_condition": 0.11159657686948776,
+    "boundary_loss": 0.005048239603638649
+  },
+  "best_fitness": [
+    0.03633759915828705,
+    0.11159657686948776,
+    0.005048239603638649
+  ],
+  "n_params": 921,
+  "random_reference_objectives": [
+    [
+      0.00022712998907081783,
+      0.5478403568267822,
+      0.07161358743906021
+    ],
+    [
+      0.00011665933561744168,
+      0.5513782501220703,
+      0.06736630946397781
+    ],
+    [
+      0.03659912198781967,
+      0.5002250075340271,
+      0.1158653125166893
+    ],
+    [
+      0.0003865287872031331,
+      0.43326854705810547,
+      0.0034944782964885235
+    ],
+    [
+      0.00021063329768367112,
+      0.43702301383018494,
+      0.0548027940094471
+    ],
+    [
+      0.000553844787646085,
+      0.4305739402770996,
+      0.003844358492642641
+    ],
+    [
+      3.981906047556549e-05,
+      0.4490603506565094,
+      0.015847770497202873
+    ],
+    [
+      0.00010003657371271402,
+      0.4214994013309479,
+      0.0044248769991099834
+    ],
+    [
+      0.0019315716344863176,
+      0.36594846844673157,
+      0.012110725045204163
+    ],
+    [
+      0.0002610927331261337,
+      0.3976714015007019,
+      0.016619708389043808
+    ],
+    [
+      0.008975476957857609,
+      0.45838379859924316,
+      0.018161237239837646
+    ],
+    [
+      0.0004630780313163996,
+      0.45733338594436646,
+      0.01652037724852562
+    ],
+    [
+      0.00016172495088540018,
+      0.46723538637161255,
+      0.027996094897389412
+    ],
+    [
+      5.647414582199417e-05,
+      0.4023649990558624,
+      0.009388554841279984
+    ],
+    [
+      0.006747483741492033,
+      0.5176938772201538,
+      0.05334740877151489
+    ],
+    [
+      0.0044162399135529995,
+      0.4413268268108368,
+      0.03887353837490082
+    ]
+  ],
+  "nadir_objectives": [
+    0.03659912198781967,
+    0.5513782501220703,
+    0.1158653125166893
+  ],
+  "relative_l2": 1.3020654916708392,
+  "single_solution": {
+    "selection": "min_total",
+    "objectives": [
+      0.03633759915828705,
+      0.11159657686948776,
+      0.005048239603638649
+    ],
+    "residuals": {
+      "total": 0.15298241563141346,
+      "dyn_loss": 0.03633759915828705,
+      "initial_condition": 0.11159657686948776,
+      "boundary_loss": 0.005048239603638649
+    },
+    "relative_l2": 1.3020654916708392
+  },
+  "pareto_size": 29.0,
+  "hypervolume": 0.007193350212427426,
+  "normalized_hypervolume": 0.5420214601960387,
+  "spacing": 0.02952397455698329,
+  "selected_objectives": [
+    0.03633759915828705,
+    0.11159657686948776,
+    0.005048239603638649
+  ],
+  "run_dir": "results/burgers1d/moo/gd/lbfgs/lbfgs_seed1",
+  "log_path": "logs/burgers1d/moo/gd/lbfgs/lbfgs_seed1/run.log",
+  "log_subdir": "burgers1d/moo/gd/lbfgs/lbfgs_seed1"
+}
+  done: burgers1d/moo/gd/lbfgs/lbfgs_seed1.yaml
+
+Running burgers1d/moo/gd/lbfgs/lbfgs_seed2.yaml ...
+2026-07-11 02:06:23 | INFO | evopinn.burgers1d_lbfgs_moo_seed2 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_lbfgs_moo name=burgers1d_lbfgs_moo_seed2 mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: setting up run uuoehhgo
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_020623-uuoehhgo
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_lbfgs_moo_seed2
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/uuoehhgo
+2026-07-11 02:06:27 | INFO | evopinn.burgers1d_lbfgs_moo_seed2 | Starting run burgers1d_lbfgs_moo_seed2 (group=burgers1d_lbfgs_moo, seed=2)
+2026-07-11 02:06:27 | INFO | evopinn.burgers1d_lbfgs_moo_seed2 | Log file: logs/burgers1d/moo/gd/lbfgs/lbfgs_seed2/run.log
+2026-07-11 02:06:27 | INFO | evopinn.burgers1d_lbfgs_moo_seed2 | Problem=burgers1d optimizer=lbfgs mode=moo
+2026-07-11 02:06:27 | INFO | evopinn.burgers1d_lbfgs_moo_seed2 | Built problem; collocation n=256
+2026-07-11 02:06:27 | INFO | evopinn.burgers1d_lbfgs_moo_seed2 | Parameter dimension d=921
+2026-07-11 02:06:27 | INFO | evopinn.burgers1d_lbfgs_moo_seed2 | Optimizer kwargs: {'learning_rate': 1.0, 'history_size': 10, 'verbose': False, 'seed': 2}
+2026-07-11 02:06:27 | INFO | evopinn.burgers1d_lbfgs_moo_seed2 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 02:20:23 | INFO | evopinn.burgers1d_lbfgs_moo_seed2 | Optimization finished: n_evals=64000 wall_time_s=835.556 best_fitness=[0.12913592159748077, 0.056704241782426834, 0.11288456618785858]
+wandb: Adding directory to artifact (results/burgers1d/moo/gd/lbfgs/lbfgs_seed2)... Done. 0.0s
+2026-07-11 02:20:26 | INFO | evopinn.burgers1d_lbfgs_moo_seed2 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'lbfgs', 'seed': 2, 'group': 'burgers1d_lbfgs_moo', 'run_name': 'burgers1d_lbfgs_moo_seed2', 'n_evals': 64000, 'wall_time_s': 835.5558076170018, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.2987247295677662, 'residuals/dyn_loss': 0.12913592159748077, 'residuals/initial_condition': 0.056704241782426834, 'residuals/boundary_loss': 0.11288456618785858, 'best_fitness': 0.2987247295677662, 'best_fitness_0': 0.12913592159748077, 'best_fitness_1': 0.056704241782426834, 'best_fitness_2': 0.11288456618785858, 'n_params': 921, 'nadir_objectives': 0.7578584589064121, 'nadir_objectives_0': 0.03723474219441414, 'nadir_objectives_1': 0.6057634353637695, 'nadir_objectives_2': 0.11486028134822845, 'relative_l2': 1.2677714288630832, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.2987247295677662, 'single_solution/objectives_0': 0.12913592159748077, 'single_solution/objectives_1': 0.056704241782426834, 'single_solution/objectives_2': 0.11288456618785858, 'single_solution/residuals/total': 0.2987247295677662, 'single_solution/residuals/dyn_loss': 0.12913592159748077, 'single_solution/residuals/initial_condition': 0.056704241782426834, 'single_solution/residuals/boundary_loss': 0.11288456618785858, 'single_solution/relative_l2': 1.2677714288630832, 'pareto_size': 46.0, 'hypervolume': 0.022642796589312043, 'normalized_hypervolume': 0.4807822847353471, 'spacing': 0.037112689335212966, 'selected_objectives': 0.2987247295677662, 'selected_objectives_0': 0.12913592159748077, 'selected_objectives_1': 0.056704241782426834, 'selected_objectives_2': 0.11288456618785858, 'run_dir': 'results/burgers1d/moo/gd/lbfgs/lbfgs_seed2', 'log_path': 'logs/burgers1d/moo/gd/lbfgs/lbfgs_seed2/run.log', 'log_subdir': 'burgers1d/moo/gd/lbfgs/lbfgs_seed2'}
+wandb: uploading artifact burgers1d_lbfgs_moo_seed2-artifacts; updating run metadata
+wandb: uploading artifact burgers1d_lbfgs_moo_seed2-artifacts
+wandb: uploading artifact burgers1d_lbfgs_moo_seed2-artifacts; uploading history steps 986-999, summary, console lines 7-9
+wandb: uploading data
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ▁▆██████████████████████████████████████
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ▁▇██████████████████████████████████████
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ▁███████████████████████████████████████
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:           mo_metrics/spacing ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.11288
+wandb:          boundary_loss/train 0.11288
+wandb:                dyn_loss/eval 0.12914
+wandb:               dyn_loss/train 0.12914
+wandb:             hypervolume/eval 0.02264
+wandb:            hypervolume/train 0.02264
+wandb:  initial_condition_loss/eval 0.0567
+wandb: initial_condition_loss/train 0.0567
+wandb:       mo_metrics/pareto_size 46
+wandb:           mo_metrics/spacing 0.03711
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run burgers1d_lbfgs_moo_seed2 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/uuoehhgo
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 6 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_020623-uuoehhgo/logs
+{
+  "problem": "burgers1d",
+  "optimizer": "lbfgs",
+  "seed": 2,
+  "group": "burgers1d_lbfgs_moo",
+  "run_name": "burgers1d_lbfgs_moo_seed2",
+  "n_evals": 64000,
+  "wall_time_s": 835.5558076170018,
+  "mode": "moo",
+  "objective": "moo",
+  "paradigm": "gd",
+  "taxonomy": "MOO/GD",
+  "residuals": {
+    "total": 0.2987247295677662,
+    "dyn_loss": 0.12913592159748077,
+    "initial_condition": 0.056704241782426834,
+    "boundary_loss": 0.11288456618785858
+  },
+  "best_fitness": [
+    0.12913592159748077,
+    0.056704241782426834,
+    0.11288456618785858
+  ],
+  "n_params": 921,
+  "random_reference_objectives": [
+    [
+      0.00012934449478052557,
+      0.6057634353637695,
+      0.0675782561302185
+    ],
+    [
+      0.03723474219441414,
+      0.550078272819519,
+      0.11486028134822845
+    ],
+    [
+      0.00037847593193873763,
+      0.4782054126262665,
+      0.003480558982118964
+    ],
+    [
+      0.0002000854874495417,
+      0.47433263063430786,
+      0.05481286719441414
+    ],
+    [
+      0.0005465977592393756,
+      0.47510799765586853,
+      0.0038130790926516056
+    ],
+    [
+      3.8428908737841994e-05,
+      0.497109591960907,
+      0.015840839594602585
+    ],
+    [
+      0.00010782369645312428,
+      0.46649888157844543,
+      0.004463231656700373
+    ],
+    [
+      0.001984377857297659,
+      0.40269142389297485,
+      0.012228017672896385
+    ],
+    [
+      0.000296066515147686,
+      0.4397180378437042,
+      0.016534343361854553
+    ],
+    [
+      0.009079352021217346,
+      0.5049348473548889,
+      0.01804206520318985
+    ],
+    [
+      0.0004310228687245399,
+      0.5055594444274902,
+      0.016573963686823845
+    ],
+    [
+      0.00016891691484488547,
+      0.5165143013000488,
+      0.027917061001062393
+    ],
+    [
+      5.952986975898966e-05,
+      0.445146381855011,
+      0.009348714724183083
+    ],
+    [
+      0.006852642633020878,
+      0.5720153450965881,
+      0.05306401476264
+    ],
+    [
+      0.004451422952115536,
+      0.4826125502586365,
+      0.038717299699783325
+    ],
+    [
+      0.0007997082429938018,
+      0.45645231008529663,
+      0.00040293490746989846
+    ]
+  ],
+  "nadir_objectives": [
+    0.03723474219441414,
+    0.6057634353637695,
+    0.11486028134822845
+  ],
+  "relative_l2": 1.2677714288630832,
+  "single_solution": {
+    "selection": "min_total",
+    "objectives": [
+      0.12913592159748077,
+      0.056704241782426834,
+      0.11288456618785858
+    ],
+    "residuals": {
+      "total": 0.2987247295677662,
+      "dyn_loss": 0.12913592159748077,
+      "initial_condition": 0.056704241782426834,
+      "boundary_loss": 0.11288456618785858
+    },
+    "relative_l2": 1.2677714288630832
+  },
+  "pareto_size": 46.0,
+  "hypervolume": 0.022642796589312043,
+  "normalized_hypervolume": 0.4807822847353471,
+  "spacing": 0.037112689335212966,
+  "selected_objectives": [
+    0.12913592159748077,
+    0.056704241782426834,
+    0.11288456618785858
+  ],
+  "run_dir": "results/burgers1d/moo/gd/lbfgs/lbfgs_seed2",
+  "log_path": "logs/burgers1d/moo/gd/lbfgs/lbfgs_seed2/run.log",
+  "log_subdir": "burgers1d/moo/gd/lbfgs/lbfgs_seed2"
+}
+  done: burgers1d/moo/gd/lbfgs/lbfgs_seed2.yaml
+
+Running burgers1d/moo/gd/sgd/sgd_seed0.yaml ...
+2026-07-11 02:20:32 | INFO | evopinn.burgers1d_sgd_moo_seed0 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_sgd_moo name=burgers1d_sgd_moo_seed0 mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_022033-pwugt6ff
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_sgd_moo_seed0
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/pwugt6ff
+2026-07-11 02:20:36 | INFO | evopinn.burgers1d_sgd_moo_seed0 | Starting run burgers1d_sgd_moo_seed0 (group=burgers1d_sgd_moo, seed=0)
+2026-07-11 02:20:36 | INFO | evopinn.burgers1d_sgd_moo_seed0 | Log file: logs/burgers1d/moo/gd/sgd/sgd_seed0/run.log
+2026-07-11 02:20:36 | INFO | evopinn.burgers1d_sgd_moo_seed0 | Problem=burgers1d optimizer=sgd mode=moo
+2026-07-11 02:20:36 | INFO | evopinn.burgers1d_sgd_moo_seed0 | Built problem; collocation n=256
+2026-07-11 02:20:36 | INFO | evopinn.burgers1d_sgd_moo_seed0 | Parameter dimension d=921
+2026-07-11 02:20:36 | INFO | evopinn.burgers1d_sgd_moo_seed0 | Optimizer kwargs: {'learning_rate': 0.01, 'verbose': False, 'seed': 0}
+2026-07-11 02:20:36 | INFO | evopinn.burgers1d_sgd_moo_seed0 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 02:26:05 | INFO | evopinn.burgers1d_sgd_moo_seed0 | Optimization finished: n_evals=64000 wall_time_s=328.060 best_fitness=[0.00439022621139884, 0.3666868209838867, 0.06319700926542282]
+wandb: Adding directory to artifact (results/burgers1d/moo/gd/sgd/sgd_seed0)... Done. 0.0s
+2026-07-11 02:26:08 | INFO | evopinn.burgers1d_sgd_moo_seed0 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'sgd', 'seed': 0, 'group': 'burgers1d_sgd_moo', 'run_name': 'burgers1d_sgd_moo_seed0', 'n_evals': 64000, 'wall_time_s': 328.0602689660009, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.434253531973809, 'residuals/dyn_loss': 0.004403177183121443, 'residuals/initial_condition': 0.3666423559188843, 'residuals/boundary_loss': 0.06320799887180328, 'best_fitness': 0.4342740564607084, 'best_fitness_0': 0.00439022621139884, 'best_fitness_1': 0.3666868209838867, 'best_fitness_2': 0.06319700926542282, 'n_params': 921, 'nadir_objectives': 0.8120971247553825, 'nadir_objectives_0': 0.03728916496038437, 'nadir_objectives_1': 0.6586614847183228, 'nadir_objectives_2': 0.11614647507667542, 'relative_l2': 1.040230002834373, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.4342740564607084, 'single_solution/objectives_0': 0.00439022621139884, 'single_solution/objectives_1': 0.3666868209838867, 'single_solution/objectives_2': 0.06319700926542282, 'single_solution/residuals/total': 0.434253531973809, 'single_solution/residuals/dyn_loss': 0.004403177183121443, 'single_solution/residuals/initial_condition': 0.3666423559188843, 'single_solution/residuals/boundary_loss': 0.06320799887180328, 'single_solution/relative_l2': 1.040230002834373, 'pareto_size': 60.0, 'hypervolume': 0.2169669376842003, 'normalized_hypervolume': 0.3934844421206036, 'spacing': 0.06508154507468035, 'selected_objectives': 0.4342740564607084, 'selected_objectives_0': 0.00439022621139884, 'selected_objectives_1': 0.3666868209838867, 'selected_objectives_2': 0.06319700926542282, 'run_dir': 'results/burgers1d/moo/gd/sgd/sgd_seed0', 'log_path': 'logs/burgers1d/moo/gd/sgd/sgd_seed0/run.log', 'log_subdir': 'burgers1d/moo/gd/sgd/sgd_seed0'}
+wandb: uploading artifact burgers1d_sgd_moo_seed0-artifacts
+wandb: uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ▁▄▅▅▄▅▅▆▅▅▇▇█▅▅▇▇▆▆▆▆▆▆▆▆▆▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ▃▁▁▁▂▇▇▇█▇▆▆▆▅▅▅▅▅▄▄▄▄▄▄▄▄▃▃▃▃▃▃▃▃▃▃▃▄▄▄
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ▁▁▁▁▁▁▁▁▁▂▄▄▇▇▇██████████▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train █▇▇▇▆▄▃▂▂▂▂▂▂▂▂▂▂▂▂▂▂▁▁▁▁▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size ▁▆▆▆▆▇▇▇▇▇▇▇▇█████████▇█████████▇▇▇▇▇▇▇▇
+wandb:           mo_metrics/spacing ▁▁▁▁▂▃▃▃▄████████▇█▇▇█▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▆
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.06321
+wandb:          boundary_loss/train 0.0632
+wandb:                dyn_loss/eval 0.0044
+wandb:               dyn_loss/train 0.00439
+wandb:             hypervolume/eval 0.21697
+wandb:            hypervolume/train 0.21697
+wandb:  initial_condition_loss/eval 0.36664
+wandb: initial_condition_loss/train 0.36669
+wandb:       mo_metrics/pareto_size 60
+wandb:           mo_metrics/spacing 0.06508
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run burgers1d_sgd_moo_seed0 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/pwugt6ff
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 6 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_022033-pwugt6ff/logs
+{
+  "problem": "burgers1d",
+  "optimizer": "sgd",
+  "seed": 0,
+  "group": "burgers1d_sgd_moo",
+  "run_name": "burgers1d_sgd_moo_seed0",
+  "n_evals": 64000,
+  "wall_time_s": 328.0602689660009,
+  "mode": "moo",
+  "objective": "moo",
+  "paradigm": "gd",
+  "taxonomy": "MOO/GD",
+  "residuals": {
+    "total": 0.434253531973809,
+    "dyn_loss": 0.004403177183121443,
+    "initial_condition": 0.3666423559188843,
+    "boundary_loss": 0.06320799887180328
+  },
+  "best_fitness": [
+    0.00439022621139884,
+    0.3666868209838867,
+    0.06319700926542282
+  ],
+  "n_params": 921,
+  "random_reference_objectives": [
+    [
+      0.002693944377824664,
+      0.5672125220298767,
+      0.02260642684996128
+    ],
+    [
+      0.0002066568413283676,
+      0.6544235944747925,
+      0.07158245146274567
+    ],
+    [
+      0.00015385868027806282,
+      0.6586614847183228,
+      0.06740092486143112
+    ],
+    [
+      0.03728916496038437,
+      0.6036397218704224,
+      0.11614647507667542
+    ],
+    [
+      0.0003665897238533944,
+      0.5563042759895325,
+      0.003477632300928235
+    ],
+    [
+      0.0001765582273947075,
+      0.5621520280838013,
+      0.054767824709415436
+    ],
+    [
+      0.0005577930714935064,
+      0.5533648729324341,
+      0.003865489037707448
+    ],
+    [
+      3.8095815398264676e-05,
+      0.5610697269439697,
+      0.015786372125148773
+    ],
+    [
+      0.00013058788317721337,
+      0.5331779718399048,
+      0.00445586396381259
+    ],
+    [
+      0.002128440886735916,
+      0.47423943877220154,
+      0.01199437491595745
+    ],
+    [
+      0.00035107118310406804,
+      0.501819908618927,
+      0.01659432426095009
+    ],
+    [
+      0.009206405840814114,
+      0.5881076455116272,
+      0.018096579238772392
+    ],
+    [
+      0.0004330383671913296,
+      0.5686273574829102,
+      0.016405697911977768
+    ],
+    [
+      0.00017799530178308487,
+      0.5776798725128174,
+      0.027989868074655533
+    ],
+    [
+      6.38543933746405e-05,
+      0.5092923641204834,
+      0.00937298871576786
+    ],
+    [
+      0.006906826980412006,
+      0.6321076154708862,
+      0.05352947115898132
+    ]
+  ],
+  "nadir_objectives": [
+    0.03728916496038437,
+    0.6586614847183228,
+    0.11614647507667542
+  ],
+  "relative_l2": 1.040230002834373,
+  "single_solution": {
+    "selection": "min_total",
+    "objectives": [
+      0.00439022621139884,
+      0.3666868209838867,
+      0.06319700926542282
+    ],
+    "residuals": {
+      "total": 0.434253531973809,
+      "dyn_loss": 0.004403177183121443,
+      "initial_condition": 0.3666423559188843,
+      "boundary_loss": 0.06320799887180328
+    },
+    "relative_l2": 1.040230002834373
+  },
+  "pareto_size": 60.0,
+  "hypervolume": 0.2169669376842003,
+  "normalized_hypervolume": 0.3934844421206036,
+  "spacing": 0.06508154507468035,
+  "selected_objectives": [
+    0.00439022621139884,
+    0.3666868209838867,
+    0.06319700926542282
+  ],
+  "run_dir": "results/burgers1d/moo/gd/sgd/sgd_seed0",
+  "log_path": "logs/burgers1d/moo/gd/sgd/sgd_seed0/run.log",
+  "log_subdir": "burgers1d/moo/gd/sgd/sgd_seed0"
+}
+  done: burgers1d/moo/gd/sgd/sgd_seed0.yaml
+
+Running burgers1d/moo/gd/sgd/sgd_seed1.yaml ...
+2026-07-11 02:26:14 | INFO | evopinn.burgers1d_sgd_moo_seed1 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_sgd_moo name=burgers1d_sgd_moo_seed1 mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_022615-2ku27uvz
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_sgd_moo_seed1
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/2ku27uvz
+2026-07-11 02:26:18 | INFO | evopinn.burgers1d_sgd_moo_seed1 | Starting run burgers1d_sgd_moo_seed1 (group=burgers1d_sgd_moo, seed=1)
+2026-07-11 02:26:18 | INFO | evopinn.burgers1d_sgd_moo_seed1 | Log file: logs/burgers1d/moo/gd/sgd/sgd_seed1/run.log
+2026-07-11 02:26:18 | INFO | evopinn.burgers1d_sgd_moo_seed1 | Problem=burgers1d optimizer=sgd mode=moo
+2026-07-11 02:26:18 | INFO | evopinn.burgers1d_sgd_moo_seed1 | Built problem; collocation n=256
+2026-07-11 02:26:19 | INFO | evopinn.burgers1d_sgd_moo_seed1 | Parameter dimension d=921
+2026-07-11 02:26:19 | INFO | evopinn.burgers1d_sgd_moo_seed1 | Optimizer kwargs: {'learning_rate': 0.01, 'verbose': False, 'seed': 1}
+2026-07-11 02:26:19 | INFO | evopinn.burgers1d_sgd_moo_seed1 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 02:31:51 | INFO | evopinn.burgers1d_sgd_moo_seed1 | Optimization finished: n_evals=64000 wall_time_s=331.646 best_fitness=[0.010073866695165634, 0.2870672345161438, 0.04402361437678337]
+wandb: Adding directory to artifact (results/burgers1d/moo/gd/sgd/sgd_seed1)... Done. 0.0s
+2026-07-11 02:31:54 | INFO | evopinn.burgers1d_sgd_moo_seed1 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'sgd', 'seed': 1, 'group': 'burgers1d_sgd_moo', 'run_name': 'burgers1d_sgd_moo_seed1', 'n_evals': 64000, 'wall_time_s': 331.6457832320011, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.34115408547222614, 'residuals/dyn_loss': 0.010087503120303154, 'residuals/initial_condition': 0.2870464324951172, 'residuals/boundary_loss': 0.0440201498568058, 'best_fitness': 0.3411647155880928, 'best_fitness_0': 0.010073866695165634, 'best_fitness_1': 0.2870672345161438, 'best_fitness_2': 0.04402361437678337, 'n_params': 921, 'nadir_objectives': 0.7038426846265793, 'nadir_objectives_0': 0.03659912198781967, 'nadir_objectives_1': 0.5513782501220703, 'nadir_objectives_2': 0.1158653125166893, 'relative_l2': 1.0512542829044205, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.3411647155880928, 'single_solution/objectives_0': 0.010073866695165634, 'single_solution/objectives_1': 0.2870672345161438, 'single_solution/objectives_2': 0.04402361437678337, 'single_solution/residuals/total': 0.34115408547222614, 'single_solution/residuals/dyn_loss': 0.010087503120303154, 'single_solution/residuals/initial_condition': 0.2870464324951172, 'single_solution/residuals/boundary_loss': 0.0440201498568058, 'single_solution/relative_l2': 1.0512542829044205, 'pareto_size': 64.0, 'hypervolume': 0.06209529468736885, 'normalized_hypervolume': 0.45281525304135306, 'spacing': 0.02960407588105312, 'selected_objectives': 0.3411647155880928, 'selected_objectives_0': 0.010073866695165634, 'selected_objectives_1': 0.2870672345161438, 'selected_objectives_2': 0.04402361437678337, 'run_dir': 'results/burgers1d/moo/gd/sgd/sgd_seed1', 'log_path': 'logs/burgers1d/moo/gd/sgd/sgd_seed1/run.log', 'log_subdir': 'burgers1d/moo/gd/sgd/sgd_seed1'}
+wandb: uploading artifact burgers1d_sgd_moo_seed1-artifacts; updating run metadata
+wandb: uploading artifact burgers1d_sgd_moo_seed1-artifacts
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ▂▁▄▅▆▇▄▄▆█▄▅▅▅▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ▄▅▄▃▃▃▂▂▂▂▁▁▁▁▁▂▂▂▃▃▃▃▃▄▄▄▄▄▄▅▆▆▆▆▇▇▇▇██
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ▁▁▁▁▁▁▄▅▆▆█████████████████████▇▇▇▇▇▇▇▇▇
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train █▃▃▃▂▃▃▂▂▂▂▂▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size ▆▆▅▅▅▅▅▅▅▃▁▁▃▃▅▅▅▃▃▃▃▅▅▅▅▆▆▆▆▆██████████
+wandb:           mo_metrics/spacing ▁▁▁▁▁▂▄▄▅▆██████████████████████████████
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.04402
+wandb:          boundary_loss/train 0.04402
+wandb:                dyn_loss/eval 0.01009
+wandb:               dyn_loss/train 0.01007
+wandb:             hypervolume/eval 0.0621
+wandb:            hypervolume/train 0.0621
+wandb:  initial_condition_loss/eval 0.28705
+wandb: initial_condition_loss/train 0.28707
+wandb:       mo_metrics/pareto_size 64
+wandb:           mo_metrics/spacing 0.0296
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run burgers1d_sgd_moo_seed1 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/2ku27uvz
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 6 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_022615-2ku27uvz/logs
+{
+  "problem": "burgers1d",
+  "optimizer": "sgd",
+  "seed": 1,
+  "group": "burgers1d_sgd_moo",
+  "run_name": "burgers1d_sgd_moo_seed1",
+  "n_evals": 64000,
+  "wall_time_s": 331.6457832320011,
+  "mode": "moo",
+  "objective": "moo",
+  "paradigm": "gd",
+  "taxonomy": "MOO/GD",
+  "residuals": {
+    "total": 0.34115408547222614,
+    "dyn_loss": 0.010087503120303154,
+    "initial_condition": 0.2870464324951172,
+    "boundary_loss": 0.0440201498568058
+  },
+  "best_fitness": [
+    0.010073866695165634,
+    0.2870672345161438,
+    0.04402361437678337
+  ],
+  "n_params": 921,
+  "random_reference_objectives": [
+    [
+      0.00022712998907081783,
+      0.5478403568267822,
+      0.07161358743906021
+    ],
+    [
+      0.00011665933561744168,
+      0.5513782501220703,
+      0.06736630946397781
+    ],
+    [
+      0.03659912198781967,
+      0.5002250075340271,
+      0.1158653125166893
+    ],
+    [
+      0.0003865287872031331,
+      0.43326854705810547,
+      0.0034944782964885235
+    ],
+    [
+      0.00021063329768367112,
+      0.43702301383018494,
+      0.0548027940094471
+    ],
+    [
+      0.000553844787646085,
+      0.4305739402770996,
+      0.003844358492642641
+    ],
+    [
+      3.981906047556549e-05,
+      0.4490603506565094,
+      0.015847770497202873
+    ],
+    [
+      0.00010003657371271402,
+      0.4214994013309479,
+      0.0044248769991099834
+    ],
+    [
+      0.0019315716344863176,
+      0.36594846844673157,
+      0.012110725045204163
+    ],
+    [
+      0.0002610927331261337,
+      0.3976714015007019,
+      0.016619708389043808
+    ],
+    [
+      0.008975476957857609,
+      0.45838379859924316,
+      0.018161237239837646
+    ],
+    [
+      0.0004630780313163996,
+      0.45733338594436646,
+      0.01652037724852562
+    ],
+    [
+      0.00016172495088540018,
+      0.46723538637161255,
+      0.027996094897389412
+    ],
+    [
+      5.647414582199417e-05,
+      0.4023649990558624,
+      0.009388554841279984
+    ],
+    [
+      0.006747483741492033,
+      0.5176938772201538,
+      0.05334740877151489
+    ],
+    [
+      0.0044162399135529995,
+      0.4413268268108368,
+      0.03887353837490082
+    ]
+  ],
+  "nadir_objectives": [
+    0.03659912198781967,
+    0.5513782501220703,
+    0.1158653125166893
+  ],
+  "relative_l2": 1.0512542829044205,
+  "single_solution": {
+    "selection": "min_total",
+    "objectives": [
+      0.010073866695165634,
+      0.2870672345161438,
+      0.04402361437678337
+    ],
+    "residuals": {
+      "total": 0.34115408547222614,
+      "dyn_loss": 0.010087503120303154,
+      "initial_condition": 0.2870464324951172,
+      "boundary_loss": 0.0440201498568058
+    },
+    "relative_l2": 1.0512542829044205
+  },
+  "pareto_size": 64.0,
+  "hypervolume": 0.06209529468736885,
+  "normalized_hypervolume": 0.45281525304135306,
+  "spacing": 0.02960407588105312,
+  "selected_objectives": [
+    0.010073866695165634,
+    0.2870672345161438,
+    0.04402361437678337
+  ],
+  "run_dir": "results/burgers1d/moo/gd/sgd/sgd_seed1",
+  "log_path": "logs/burgers1d/moo/gd/sgd/sgd_seed1/run.log",
+  "log_subdir": "burgers1d/moo/gd/sgd/sgd_seed1"
+}
+  done: burgers1d/moo/gd/sgd/sgd_seed1.yaml
+
+Running burgers1d/moo/gd/sgd/sgd_seed2.yaml ...
+2026-07-11 02:32:00 | INFO | evopinn.burgers1d_sgd_moo_seed2 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_sgd_moo name=burgers1d_sgd_moo_seed2 mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_023201-f3cm2cy4
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_sgd_moo_seed2
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/f3cm2cy4
+2026-07-11 02:32:04 | INFO | evopinn.burgers1d_sgd_moo_seed2 | Starting run burgers1d_sgd_moo_seed2 (group=burgers1d_sgd_moo, seed=2)
+2026-07-11 02:32:04 | INFO | evopinn.burgers1d_sgd_moo_seed2 | Log file: logs/burgers1d/moo/gd/sgd/sgd_seed2/run.log
+2026-07-11 02:32:04 | INFO | evopinn.burgers1d_sgd_moo_seed2 | Problem=burgers1d optimizer=sgd mode=moo
+2026-07-11 02:32:04 | INFO | evopinn.burgers1d_sgd_moo_seed2 | Built problem; collocation n=256
+2026-07-11 02:32:05 | INFO | evopinn.burgers1d_sgd_moo_seed2 | Parameter dimension d=921
+2026-07-11 02:32:05 | INFO | evopinn.burgers1d_sgd_moo_seed2 | Optimizer kwargs: {'learning_rate': 0.01, 'verbose': False, 'seed': 2}
+2026-07-11 02:32:05 | INFO | evopinn.burgers1d_sgd_moo_seed2 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 02:37:40 | INFO | evopinn.burgers1d_sgd_moo_seed2 | Optimization finished: n_evals=64000 wall_time_s=335.350 best_fitness=[0.008504271507263184, 0.31947648525238037, 0.045591358095407486]
+wandb: Adding directory to artifact (results/burgers1d/moo/gd/sgd/sgd_seed2)... Done. 0.0s
+2026-07-11 02:37:43 | INFO | evopinn.burgers1d_sgd_moo_seed2 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'sgd', 'seed': 2, 'group': 'burgers1d_sgd_moo', 'run_name': 'burgers1d_sgd_moo_seed2', 'n_evals': 64000, 'wall_time_s': 335.3503371170009, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.3735622735694051, 'residuals/dyn_loss': 0.008510214276611805, 'residuals/initial_condition': 0.319461852312088, 'residuals/boundary_loss': 0.04559020698070526, 'best_fitness': 0.37357211485505104, 'best_fitness_0': 0.008504271507263184, 'best_fitness_1': 0.31947648525238037, 'best_fitness_2': 0.045591358095407486, 'n_params': 921, 'nadir_objectives': 0.7578584589064121, 'nadir_objectives_0': 0.03723474219441414, 'nadir_objectives_1': 0.6057634353637695, 'nadir_objectives_2': 0.11486028134822845, 'relative_l2': 1.0672097233744147, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.37357211485505104, 'single_solution/objectives_0': 0.008504271507263184, 'single_solution/objectives_1': 0.31947648525238037, 'single_solution/objectives_2': 0.045591358095407486, 'single_solution/residuals/total': 0.3735622735694051, 'single_solution/residuals/dyn_loss': 0.008510214276611805, 'single_solution/residuals/initial_condition': 0.319461852312088, 'single_solution/residuals/boundary_loss': 0.04559020698070526, 'single_solution/relative_l2': 1.0672097233744147, 'pareto_size': 64.0, 'hypervolume': 0.08985160729414884, 'normalized_hypervolume': 0.44860305005165174, 'spacing': 0.031148926337501395, 'selected_objectives': 0.37357211485505104, 'selected_objectives_0': 0.008504271507263184, 'selected_objectives_1': 0.31947648525238037, 'selected_objectives_2': 0.045591358095407486, 'run_dir': 'results/burgers1d/moo/gd/sgd/sgd_seed2', 'log_path': 'logs/burgers1d/moo/gd/sgd/sgd_seed2/run.log', 'log_subdir': 'burgers1d/moo/gd/sgd/sgd_seed2'}
+wandb: uploading artifact burgers1d_sgd_moo_seed2-artifacts
+wandb: uploading history steps 981-999, summary, console lines 7-9
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ▁▂▃▄▅▆▇▆▇▇▆▆▆▇▆█████▇▇▇▇▇▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ▁▁▅▅▆▆▆▇▇▅▅▄▄▅▅▅▅▆▇█▆▆▆▆▆▆▆▆▆▆▇▇▇▇▇█████
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ▁▁▁▁▁▂▂▂▂▂▆██████████████▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train █▅▃▃▂▂▂▃▃▂▂▂▂▂▂▁▁▁▂▂▁▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂
+wandb:       mo_metrics/pareto_size ▁▅▇▃▆▆██████████████████▇▇▇▇▇▇▇█████████
+wandb:           mo_metrics/spacing ▁▁▁▁▁▂▂▃▃▄▅█████████████████████████████
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.04559
+wandb:          boundary_loss/train 0.04559
+wandb:                dyn_loss/eval 0.00851
+wandb:               dyn_loss/train 0.0085
+wandb:             hypervolume/eval 0.08985
+wandb:            hypervolume/train 0.08985
+wandb:  initial_condition_loss/eval 0.31946
+wandb: initial_condition_loss/train 0.31948
+wandb:       mo_metrics/pareto_size 64
+wandb:           mo_metrics/spacing 0.03115
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run burgers1d_sgd_moo_seed2 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/f3cm2cy4
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 6 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_023201-f3cm2cy4/logs
+{
+  "problem": "burgers1d",
+  "optimizer": "sgd",
+  "seed": 2,
+  "group": "burgers1d_sgd_moo",
+  "run_name": "burgers1d_sgd_moo_seed2",
+  "n_evals": 64000,
+  "wall_time_s": 335.3503371170009,
+  "mode": "moo",
+  "objective": "moo",
+  "paradigm": "gd",
+  "taxonomy": "MOO/GD",
+  "residuals": {
+    "total": 0.3735622735694051,
+    "dyn_loss": 0.008510214276611805,
+    "initial_condition": 0.319461852312088,
+    "boundary_loss": 0.04559020698070526
+  },
+  "best_fitness": [
+    0.008504271507263184,
+    0.31947648525238037,
+    0.045591358095407486
+  ],
+  "n_params": 921,
+  "random_reference_objectives": [
+    [
+      0.00012934449478052557,
+      0.6057634353637695,
+      0.0675782561302185
+    ],
+    [
+      0.03723474219441414,
+      0.550078272819519,
+      0.11486028134822845
+    ],
+    [
+      0.00037847593193873763,
+      0.4782054126262665,
+      0.003480558982118964
+    ],
+    [
+      0.0002000854874495417,
+      0.47433263063430786,
+      0.05481286719441414
+    ],
+    [
+      0.0005465977592393756,
+      0.47510799765586853,
+      0.0038130790926516056
+    ],
+    [
+      3.8428908737841994e-05,
+      0.497109591960907,
+      0.015840839594602585
+    ],
+    [
+      0.00010782369645312428,
+      0.46649888157844543,
+      0.004463231656700373
+    ],
+    [
+      0.001984377857297659,
+      0.40269142389297485,
+      0.012228017672896385
+    ],
+    [
+      0.000296066515147686,
+      0.4397180378437042,
+      0.016534343361854553
+    ],
+    [
+      0.009079352021217346,
+      0.5049348473548889,
+      0.01804206520318985
+    ],
+    [
+      0.0004310228687245399,
+      0.5055594444274902,
+      0.016573963686823845
+    ],
+    [
+      0.00016891691484488547,
+      0.5165143013000488,
+      0.027917061001062393
+    ],
+    [
+      5.952986975898966e-05,
+      0.445146381855011,
+      0.009348714724183083
+    ],
+    [
+      0.006852642633020878,
+      0.5720153450965881,
+      0.05306401476264
+    ],
+    [
+      0.004451422952115536,
+      0.4826125502586365,
+      0.038717299699783325
+    ],
+    [
+      0.0007997082429938018,
+      0.45645231008529663,
+      0.00040293490746989846
+    ]
+  ],
+  "nadir_objectives": [
+    0.03723474219441414,
+    0.6057634353637695,
+    0.11486028134822845
+  ],
+  "relative_l2": 1.0672097233744147,
+  "single_solution": {
+    "selection": "min_total",
+    "objectives": [
+      0.008504271507263184,
+      0.31947648525238037,
+      0.045591358095407486
+    ],
+    "residuals": {
+      "total": 0.3735622735694051,
+      "dyn_loss": 0.008510214276611805,
+      "initial_condition": 0.319461852312088,
+      "boundary_loss": 0.04559020698070526
+    },
+    "relative_l2": 1.0672097233744147
+  },
+  "pareto_size": 64.0,
+  "hypervolume": 0.08985160729414884,
+  "normalized_hypervolume": 0.44860305005165174,
+  "spacing": 0.031148926337501395,
+  "selected_objectives": [
+    0.008504271507263184,
+    0.31947648525238037,
+    0.045591358095407486
+  ],
+  "run_dir": "results/burgers1d/moo/gd/sgd/sgd_seed2",
+  "log_path": "logs/burgers1d/moo/gd/sgd/sgd_seed2/run.log",
+  "log_subdir": "burgers1d/moo/gd/sgd/sgd_seed2"
+}
+  done: burgers1d/moo/gd/sgd/sgd_seed2.yaml
+
+Running burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed0.yaml ...
+2026-07-11 02:37:50 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed0 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_sgd_nesterov_moo name=burgers1d_sgd_nesterov_moo_seed0 mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_023751-i8q6pbd3
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_sgd_nesterov_moo_seed0
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/i8q6pbd3
+2026-07-11 02:37:54 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed0 | Starting run burgers1d_sgd_nesterov_moo_seed0 (group=burgers1d_sgd_nesterov_moo, seed=0)
+2026-07-11 02:37:54 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed0 | Log file: logs/burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed0/run.log
+2026-07-11 02:37:54 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed0 | Problem=burgers1d optimizer=sgd_nesterov mode=moo
+2026-07-11 02:37:54 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed0 | Built problem; collocation n=256
+2026-07-11 02:37:55 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed0 | Parameter dimension d=921
+2026-07-11 02:37:55 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed0 | Optimizer kwargs: {'learning_rate': 0.01, 'momentum': 0.9, 'verbose': False, 'seed': 0}
+2026-07-11 02:37:55 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed0 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 02:43:37 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed0 | Optimization finished: n_evals=64000 wall_time_s=341.687 best_fitness=[0.07196611166000366, 0.0803237184882164, 0.01491825096309185]
+wandb: Adding directory to artifact (results/burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed0)... Done. 0.0s
+2026-07-11 02:43:40 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed0 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'sgd_nesterov', 'seed': 0, 'group': 'burgers1d_sgd_nesterov_moo', 'run_name': 'burgers1d_sgd_nesterov_moo_seed0', 'n_evals': 64000, 'wall_time_s': 341.68678500399983, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.1671648547053337, 'residuals/dyn_loss': 0.07197637856006622, 'residuals/initial_condition': 0.08029108494520187, 'residuals/boundary_loss': 0.014897391200065613, 'best_fitness': 0.1672080811113119, 'best_fitness_0': 0.07196611166000366, 'best_fitness_1': 0.0803237184882164, 'best_fitness_2': 0.01491825096309185, 'n_params': 921, 'nadir_objectives': 0.8123538196086884, 'nadir_objectives_0': 0.03728916496038437, 'nadir_objectives_1': 0.6586614847183228, 'nadir_objectives_2': 0.11640316992998123, 'relative_l2': 1.2349523296443696, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.1672080811113119, 'single_solution/objectives_0': 0.07196611166000366, 'single_solution/objectives_1': 0.0803237184882164, 'single_solution/objectives_2': 0.01491825096309185, 'single_solution/residuals/total': 0.1671648547053337, 'single_solution/residuals/dyn_loss': 0.07197637856006622, 'single_solution/residuals/initial_condition': 0.08029108494520187, 'single_solution/residuals/boundary_loss': 0.014897391200065613, 'single_solution/relative_l2': 1.2349523296443696, 'pareto_size': 59.0, 'hypervolume': 0.19059417191026698, 'normalized_hypervolume': 0.5695613356595133, 'spacing': 0.053306467059170526, 'selected_objectives': 0.1672080811113119, 'selected_objectives_0': 0.07196611166000366, 'selected_objectives_1': 0.0803237184882164, 'selected_objectives_2': 0.01491825096309185, 'run_dir': 'results/burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed0', 'log_path': 'logs/burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed0/run.log', 'log_subdir': 'burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed0'}
+wandb: uploading artifact burgers1d_sgd_nesterov_moo_seed0-artifacts; updating run metadata
+wandb: uploading artifact burgers1d_sgd_nesterov_moo_seed0-artifacts
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ▂▃▃▃▄▃▃▄▆▅▅██▆▅▆▄▃▃▃▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ▁▁▁▁▁▁▁▂▂▂▆▇▆▇▇▇▇▇████▄▄▅▅▅▅▅▅▅▅▅▅▅▅▅▅▆▆
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ▁▁▁▄▅▂▂▂▂▂▃▃▃▃▄▄▅▅▄▇███████▇▇▇▇▇▇▆▆▆▆▅▄▄
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train ██▇▇▇▅▅▅▃▃▂▂▂▁▁▁▁▁▁▂▂▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size ▁▇██████████████████████████████████████
+wandb:           mo_metrics/spacing ▁▂▅▄▅▄▄▂▂▂▃▃▃▃▃▄▄▄▄▅▄▄▇▇█████▇▇▇▇▇▇▇▇▆▆▅
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.0149
+wandb:          boundary_loss/train 0.01492
+wandb:                dyn_loss/eval 0.07198
+wandb:               dyn_loss/train 0.07197
+wandb:             hypervolume/eval 0.19059
+wandb:            hypervolume/train 0.19059
+wandb:  initial_condition_loss/eval 0.08029
+wandb: initial_condition_loss/train 0.08032
+wandb:       mo_metrics/pareto_size 59
+wandb:           mo_metrics/spacing 0.05331
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run burgers1d_sgd_nesterov_moo_seed0 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/i8q6pbd3
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 6 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_023751-i8q6pbd3/logs
+{
+  "problem": "burgers1d",
+  "optimizer": "sgd_nesterov",
+  "seed": 0,
+  "group": "burgers1d_sgd_nesterov_moo",
+  "run_name": "burgers1d_sgd_nesterov_moo_seed0",
+  "n_evals": 64000,
+  "wall_time_s": 341.68678500399983,
+  "mode": "moo",
+  "objective": "moo",
+  "paradigm": "gd",
+  "taxonomy": "MOO/GD",
+  "residuals": {
+    "total": 0.1671648547053337,
+    "dyn_loss": 0.07197637856006622,
+    "initial_condition": 0.08029108494520187,
+    "boundary_loss": 0.014897391200065613
+  },
+  "best_fitness": [
+    0.07196611166000366,
+    0.0803237184882164,
+    0.01491825096309185
+  ],
+  "n_params": 921,
+  "random_reference_objectives": [
+    [
+      0.002693944377824664,
+      0.5672125220298767,
+      0.022558804601430893
+    ],
+    [
+      0.0002066568413283676,
+      0.6544235944747925,
+      0.07156822085380554
+    ],
+    [
+      0.00015385868027806282,
+      0.6586614847183228,
+      0.06741201877593994
+    ],
+    [
+      0.03728916496038437,
+      0.6036397218704224,
+      0.11640316992998123
+    ],
+    [
+      0.0003665897238533944,
+      0.5563042759895325,
+      0.003492160467430949
+    ],
+    [
+      0.0001765582273947075,
+      0.5621520280838013,
+      0.054837726056575775
+    ],
+    [
+      0.0005577930714935064,
+      0.5533648729324341,
+      0.0038456199690699577
+    ],
+    [
+      3.8095815398264676e-05,
+      0.5610697269439697,
+      0.01582248881459236
+    ],
+    [
+      0.00013058788317721337,
+      0.5331779718399048,
+      0.004465572070330381
+    ],
+    [
+      0.002128440886735916,
+      0.47423943877220154,
+      0.012023438699543476
+    ],
+    [
+      0.00035107118310406804,
+      0.501819908618927,
+      0.016553260385990143
+    ],
+    [
+      0.009206405840814114,
+      0.5881076455116272,
+      0.01813751831650734
+    ],
+    [
+      0.0004330383671913296,
+      0.5686273574829102,
+      0.016449440270662308
+    ],
+    [
+      0.00017799530178308487,
+      0.5776798725128174,
+      0.028024667873978615
+    ],
+    [
+      6.38543933746405e-05,
+      0.5092923641204834,
+      0.009339970536530018
+    ],
+    [
+      0.006906826980412006,
+      0.6321076154708862,
+      0.053593959659338
+    ]
+  ],
+  "nadir_objectives": [
+    0.03728916496038437,
+    0.6586614847183228,
+    0.11640316992998123
+  ],
+  "relative_l2": 1.2349523296443696,
+  "single_solution": {
+    "selection": "min_total",
+    "objectives": [
+      0.07196611166000366,
+      0.0803237184882164,
+      0.01491825096309185
+    ],
+    "residuals": {
+      "total": 0.1671648547053337,
+      "dyn_loss": 0.07197637856006622,
+      "initial_condition": 0.08029108494520187,
+      "boundary_loss": 0.014897391200065613
+    },
+    "relative_l2": 1.2349523296443696
+  },
+  "pareto_size": 59.0,
+  "hypervolume": 0.19059417191026698,
+  "normalized_hypervolume": 0.5695613356595133,
+  "spacing": 0.053306467059170526,
+  "selected_objectives": [
+    0.07196611166000366,
+    0.0803237184882164,
+    0.01491825096309185
+  ],
+  "run_dir": "results/burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed0",
+  "log_path": "logs/burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed0/run.log",
+  "log_subdir": "burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed0"
+}
+  done: burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed0.yaml
+
+Running burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1.yaml ...
+2026-07-11 02:43:47 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed1 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_sgd_nesterov_moo name=burgers1d_sgd_nesterov_moo_seed1 mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_024347-b1rvslrx
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_sgd_nesterov_moo_seed1
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/b1rvslrx
+2026-07-11 02:43:50 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed1 | Starting run burgers1d_sgd_nesterov_moo_seed1 (group=burgers1d_sgd_nesterov_moo, seed=1)
+2026-07-11 02:43:50 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed1 | Log file: logs/burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1/run.log
+2026-07-11 02:43:50 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed1 | Problem=burgers1d optimizer=sgd_nesterov mode=moo
+2026-07-11 02:43:50 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed1 | Built problem; collocation n=256
+2026-07-11 02:43:51 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed1 | Parameter dimension d=921
+2026-07-11 02:43:51 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed1 | Optimizer kwargs: {'learning_rate': 0.01, 'momentum': 0.9, 'verbose': False, 'seed': 1}
+2026-07-11 02:43:51 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed1 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 02:49:32 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed1 | Optimization finished: n_evals=64000 wall_time_s=340.839 best_fitness=[0.04699862748384476, 0.07858370989561081, 0.010708989575505257]
+wandb: Adding directory to artifact (results/burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1)... Done. 0.0s
+2026-07-11 02:49:35 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed1 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'sgd_nesterov', 'seed': 1, 'group': 'burgers1d_sgd_nesterov_moo', 'run_name': 'burgers1d_sgd_nesterov_moo_seed1', 'n_evals': 64000, 'wall_time_s': 340.8394930470022, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.13627651892602444, 'residuals/dyn_loss': 0.046992264688014984, 'residuals/initial_condition': 0.0785740315914154, 'residuals/boundary_loss': 0.010710222646594048, 'best_fitness': 0.13629132695496082, 'best_fitness_0': 0.04699862748384476, 'best_fitness_1': 0.07858370989561081, 'best_fitness_2': 0.010708989575505257, 'n_params': 921, 'nadir_objectives': 0.703435592353344, 'nadir_objectives_0': 0.03659912198781967, 'nadir_objectives_1': 0.5513782501220703, 'nadir_objectives_2': 0.11545822024345398, 'relative_l2': 1.3215309425159, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.13629132695496082, 'single_solution/objectives_0': 0.04699862748384476, 'single_solution/objectives_1': 0.07858370989561081, 'single_solution/objectives_2': 0.010708989575505257, 'single_solution/residuals/total': 0.13627651892602444, 'single_solution/residuals/dyn_loss': 0.046992264688014984, 'single_solution/residuals/initial_condition': 0.0785740315914154, 'single_solution/residuals/boundary_loss': 0.010710222646594048, 'single_solution/relative_l2': 1.3215309425159, 'pareto_size': 64.0, 'hypervolume': 0.17502399869003826, 'normalized_hypervolume': 0.6088963570115615, 'spacing': 0.11500149302256782, 'selected_objectives': 0.13629132695496082, 'selected_objectives_0': 0.04699862748384476, 'selected_objectives_1': 0.07858370989561081, 'selected_objectives_2': 0.010708989575505257, 'run_dir': 'results/burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1', 'log_path': 'logs/burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1/run.log', 'log_subdir': 'burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1'}
+wandb: uploading artifact burgers1d_sgd_nesterov_moo_seed1-artifacts
+wandb: uploading data
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ▂▄▄▄▄▄▄▄▄▄▅▅▆▆█▃▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ▁▁▁▁▁▂▂▃▄▇███▅▇███▅▅▆▄▄▄▄▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ▁▄▂▂▃▂▂▂▁▁▂▂▂▂▁▁▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂████████
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train ███▇▇▇▇▇▆▆▂▂▁▁▁▁▁▁▁▁▁▂▂▁▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂
+wandb:       mo_metrics/pareto_size ▁▅▇▇████████▇▇▇▇█▇▇▇▇▇▆▆▆▇▇▇▇███████████
+wandb:           mo_metrics/spacing ▁▄▃▃▃▃▃▃▂▃▃▃▃▃▂▃▃▃▂▂▂▂▂▂▂▂▂▂▂▂▂▇▇▇▇█████
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.01071
+wandb:          boundary_loss/train 0.01071
+wandb:                dyn_loss/eval 0.04699
+wandb:               dyn_loss/train 0.047
+wandb:             hypervolume/eval 0.17502
+wandb:            hypervolume/train 0.17502
+wandb:  initial_condition_loss/eval 0.07857
+wandb: initial_condition_loss/train 0.07858
+wandb:       mo_metrics/pareto_size 64
+wandb:           mo_metrics/spacing 0.115
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run burgers1d_sgd_nesterov_moo_seed1 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/b1rvslrx
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 6 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_024347-b1rvslrx/logs
+{
+  "problem": "burgers1d",
+  "optimizer": "sgd_nesterov",
+  "seed": 1,
+  "group": "burgers1d_sgd_nesterov_moo",
+  "run_name": "burgers1d_sgd_nesterov_moo_seed1",
+  "n_evals": 64000,
+  "wall_time_s": 340.8394930470022,
+  "mode": "moo",
+  "objective": "moo",
+  "paradigm": "gd",
+  "taxonomy": "MOO/GD",
+  "residuals": {
+    "total": 0.13627651892602444,
+    "dyn_loss": 0.046992264688014984,
+    "initial_condition": 0.0785740315914154,
+    "boundary_loss": 0.010710222646594048
+  },
+  "best_fitness": [
+    0.04699862748384476,
+    0.07858370989561081,
+    0.010708989575505257
+  ],
+  "n_params": 921,
+  "random_reference_objectives": [
+    [
+      0.00022712998907081783,
+      0.5478403568267822,
+      0.07160733640193939
+    ],
+    [
+      0.00011665933561744168,
+      0.5513782501220703,
+      0.06737177073955536
+    ],
+    [
+      0.03659912198781967,
+      0.5002250075340271,
+      0.11545822024345398
+    ],
+    [
+      0.0003865287872031331,
+      0.43326854705810547,
+      0.0034511075355112553
+    ],
+    [
+      0.00021063329768367112,
+      0.43702301383018494,
+      0.054685890674591064
+    ],
+    [
+      0.000553844787646085,
+      0.4305739402770996,
+      0.003845175262540579
+    ],
+    [
+      3.981906047556549e-05,
+      0.4490603506565094,
+      0.015778884291648865
+    ],
+    [
+      0.00010003657371271402,
+      0.4214994013309479,
+      0.004460541065782309
+    ],
+    [
+      0.0019315716344863176,
+      0.36594846844673157,
+      0.011927749961614609
+    ],
+    [
+      0.0002610927331261337,
+      0.3976714015007019,
+      0.016596471890807152
+    ],
+    [
+      0.008975476957857609,
+      0.45838379859924316,
+      0.017840392887592316
+    ],
+    [
+      0.0004630780313163996,
+      0.45733338594436646,
+      0.016385773196816444
+    ],
+    [
+      0.00016172495088540018,
+      0.46723538637161255,
+      0.028041735291481018
+    ],
+    [
+      5.647414582199417e-05,
+      0.4023649990558624,
+      0.009364885278046131
+    ],
+    [
+      0.006747483741492033,
+      0.5176938772201538,
+      0.053626373410224915
+    ],
+    [
+      0.0044162399135529995,
+      0.4413268268108368,
+      0.03853578492999077
+    ]
+  ],
+  "nadir_objectives": [
+    0.03659912198781967,
+    0.5513782501220703,
+    0.11545822024345398
+  ],
+  "relative_l2": 1.3215309425159,
+  "single_solution": {
+    "selection": "min_total",
+    "objectives": [
+      0.04699862748384476,
+      0.07858370989561081,
+      0.010708989575505257
+    ],
+    "residuals": {
+      "total": 0.13627651892602444,
+      "dyn_loss": 0.046992264688014984,
+      "initial_condition": 0.0785740315914154,
+      "boundary_loss": 0.010710222646594048
+    },
+    "relative_l2": 1.3215309425159
+  },
+  "pareto_size": 64.0,
+  "hypervolume": 0.17502399869003826,
+  "normalized_hypervolume": 0.6088963570115615,
+  "spacing": 0.11500149302256782,
+  "selected_objectives": [
+    0.04699862748384476,
+    0.07858370989561081,
+    0.010708989575505257
+  ],
+  "run_dir": "results/burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1",
+  "log_path": "logs/burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1/run.log",
+  "log_subdir": "burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1"
+}
+  done: burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1.yaml
+
+Running burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2.yaml ...
+2026-07-11 02:49:41 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed2 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=burgers1d_sgd_nesterov_moo name=burgers1d_sgd_nesterov_moo_seed2 mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_024942-jjw553w8
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run burgers1d_sgd_nesterov_moo_seed2
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/jjw553w8
+2026-07-11 02:49:46 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed2 | Starting run burgers1d_sgd_nesterov_moo_seed2 (group=burgers1d_sgd_nesterov_moo, seed=2)
+2026-07-11 02:49:46 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed2 | Log file: logs/burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2/run.log
+2026-07-11 02:49:46 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed2 | Problem=burgers1d optimizer=sgd_nesterov mode=moo
+2026-07-11 02:49:46 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed2 | Built problem; collocation n=256
+2026-07-11 02:49:46 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed2 | Parameter dimension d=921
+2026-07-11 02:49:46 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed2 | Optimizer kwargs: {'learning_rate': 0.01, 'momentum': 0.9, 'verbose': False, 'seed': 2}
+2026-07-11 02:49:46 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed2 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 02:55:23 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed2 | Optimization finished: n_evals=64000 wall_time_s=337.065 best_fitness=[0.060496747493743896, 0.0785437598824501, 0.014056761749088764]
+wandb: Adding directory to artifact (results/burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2)... Done. 0.0s
+2026-07-11 02:55:27 | INFO | evopinn.burgers1d_sgd_nesterov_moo_seed2 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'sgd_nesterov', 'seed': 2, 'group': 'burgers1d_sgd_nesterov_moo', 'run_name': 'burgers1d_sgd_nesterov_moo_seed2', 'n_evals': 64000, 'wall_time_s': 337.06495523800186, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.15306937508285046, 'residuals/dyn_loss': 0.06048978865146637, 'residuals/initial_condition': 0.07852981984615326, 'residuals/boundary_loss': 0.014049766585230827, 'best_fitness': 0.15309726912528276, 'best_fitness_0': 0.060496747493743896, 'best_fitness_1': 0.0785437598824501, 'best_fitness_2': 0.014056761749088764, 'n_params': 921, 'nadir_objectives': 0.7571927644312382, 'nadir_objectives_0': 0.03723474219441414, 'nadir_objectives_1': 0.6057634353637695, 'nadir_objectives_2': 0.1141945868730545, 'relative_l2': 1.2723735840765669, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.15309726912528276, 'single_solution/objectives_0': 0.060496747493743896, 'single_solution/objectives_1': 0.0785437598824501, 'single_solution/objectives_2': 0.014056761749088764, 'single_solution/residuals/total': 0.15306937508285046, 'single_solution/residuals/dyn_loss': 0.06048978865146637, 'single_solution/residuals/initial_condition': 0.07852981984615326, 'single_solution/residuals/boundary_loss': 0.014049766585230827, 'single_solution/relative_l2': 1.2723735840765669, 'pareto_size': 59.0, 'hypervolume': 0.044808276386614346, 'normalized_hypervolume': 0.6077363611205491, 'spacing': 0.021170235679061768, 'selected_objectives': 0.15309726912528276, 'selected_objectives_0': 0.060496747493743896, 'selected_objectives_1': 0.0785437598824501, 'selected_objectives_2': 0.014056761749088764, 'run_dir': 'results/burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2', 'log_path': 'logs/burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2/run.log', 'log_subdir': 'burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2'}
+wandb: uploading artifact burgers1d_sgd_nesterov_moo_seed2-artifacts
+wandb: uploading history steps 977-999, summary, console lines 7-9
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ▃▃▃▃▃▃▃▃▃▃██▇▃▃▃▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ▁▁▁▁▁▂▂▂▂▂▃▄▄██▆▇▆▆█▅▅▅▅▆▆▆▆▆▅▅▅▅▅▅▅▅▅▅▅
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ▁▇█▇▇▆▅▄▄▄▅▆▅▆▆▆▆▆▆▆▆▆▆▆▅▅▅▅▅▅▅▄▄▄▄▄▄▄▄▄
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train ██████████▂▁▁▃▂▂▂▁▁▁▂▂▁▁▁▁▂▂▂▂▂▂▂▂▂▂▂▂▂▂
+wandb:       mo_metrics/pareto_size ████████▇▇▇▇▇▆▅▅▅▆▆▆▅▄▄▃▄▄▄▄▄▄▁▃▄▄▄▄▃▃▄▄
+wandb:           mo_metrics/spacing ▁▆▆▆▆▆▆▆▆▅▅▆▆▆█▄▄▄▄▄▄▄▄▄▄▄▄▄▄▅▄▄▄▄▄▄▄▄▄▄
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.01405
+wandb:          boundary_loss/train 0.01406
+wandb:                dyn_loss/eval 0.06049
+wandb:               dyn_loss/train 0.0605
+wandb:             hypervolume/eval 0.04481
+wandb:            hypervolume/train 0.04481
+wandb:  initial_condition_loss/eval 0.07853
+wandb: initial_condition_loss/train 0.07854
+wandb:       mo_metrics/pareto_size 59
+wandb:           mo_metrics/spacing 0.02117
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run burgers1d_sgd_nesterov_moo_seed2 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/jjw553w8
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 6 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_024942-jjw553w8/logs
+{
+  "problem": "burgers1d",
+  "optimizer": "sgd_nesterov",
+  "seed": 2,
+  "group": "burgers1d_sgd_nesterov_moo",
+  "run_name": "burgers1d_sgd_nesterov_moo_seed2",
+  "n_evals": 64000,
+  "wall_time_s": 337.06495523800186,
+  "mode": "moo",
+  "objective": "moo",
+  "paradigm": "gd",
+  "taxonomy": "MOO/GD",
+  "residuals": {
+    "total": 0.15306937508285046,
+    "dyn_loss": 0.06048978865146637,
+    "initial_condition": 0.07852981984615326,
+    "boundary_loss": 0.014049766585230827
+  },
+  "best_fitness": [
+    0.060496747493743896,
+    0.0785437598824501,
+    0.014056761749088764
+  ],
+  "n_params": 921,
+  "random_reference_objectives": [
+    [
+      0.00012934449478052557,
+      0.6057634353637695,
+      0.06757980585098267
+    ],
+    [
+      0.03723474219441414,
+      0.550078272819519,
+      0.1141945868730545
+    ],
+    [
+      0.00037847593193873763,
+      0.4782054126262665,
+      0.0034169256687164307
+    ],
+    [
+      0.0002000854874495417,
+      0.47433263063430786,
+      0.05462395027279854
+    ],
+    [
+      0.0005465977592393756,
+      0.47510799765586853,
+      0.0038233939558267593
+    ],
+    [
+      3.8428908737841994e-05,
+      0.497109591960907,
+      0.015730785205960274
+    ],
+    [
+      0.00010782369645312428,
+      0.46649888157844543,
+      0.004503079690039158
+    ],
+    [
+      0.001984377857297659,
+      0.40269142389297485,
+      0.01197841390967369
+    ],
+    [
+      0.000296066515147686,
+      0.4397180378437042,
+      0.0165264829993248
+    ],
+    [
+      0.009079352021217346,
+      0.5049348473548889,
+      0.01760604977607727
+    ],
+    [
+      0.0004310228687245399,
+      0.5055594444274902,
+      0.016375688835978508
+    ],
+    [
+      0.00016891691484488547,
+      0.5165143013000488,
+      0.02795802801847458
+    ],
+    [
+      5.952986975898966e-05,
+      0.445146381855011,
+      0.00933491624891758
+    ],
+    [
+      0.006852642633020878,
+      0.5720153450965881,
+      0.053395673632621765
+    ],
+    [
+      0.004451422952115536,
+      0.4826125502586365,
+      0.038195785135030746
+    ],
+    [
+      0.0007997082429938018,
+      0.45645231008529663,
+      0.00042840291280299425
+    ]
+  ],
+  "nadir_objectives": [
+    0.03723474219441414,
+    0.6057634353637695,
+    0.1141945868730545
+  ],
+  "relative_l2": 1.2723735840765669,
+  "single_solution": {
+    "selection": "min_total",
+    "objectives": [
+      0.060496747493743896,
+      0.0785437598824501,
+      0.014056761749088764
+    ],
+    "residuals": {
+      "total": 0.15306937508285046,
+      "dyn_loss": 0.06048978865146637,
+      "initial_condition": 0.07852981984615326,
+      "boundary_loss": 0.014049766585230827
+    },
+    "relative_l2": 1.2723735840765669
+  },
+  "pareto_size": 59.0,
+  "hypervolume": 0.044808276386614346,
+  "normalized_hypervolume": 0.6077363611205491,
+  "spacing": 0.021170235679061768,
+  "selected_objectives": [
+    0.060496747493743896,
+    0.0785437598824501,
+    0.014056761749088764
+  ],
+  "run_dir": "results/burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2",
+  "log_path": "logs/burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2/run.log",
+  "log_subdir": "burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2"
+}
+  done: burgers1d/moo/gd/sgd_nesterov/sgd_nesterov_seed2.yaml
+=== Resume finished failures=1 ===

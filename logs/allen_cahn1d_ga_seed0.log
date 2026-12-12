@@ -1,0 +1,72 @@
+2026-07-08 23:12:21 | INFO | evopinn.allen_cahn1d_ga_seed0 | Initializing wandb: project=EvoPINN entity=rasa_research group=allen_cahn1d_soo name=allen_cahn1d_ga_seed0 mode=online
+2026-07-08 23:12:22 | INFO | evopinn.allen_cahn1d_ga_seed0 | Starting run allen_cahn1d_ga_seed0 (group=allen_cahn1d_soo, seed=0)
+2026-07-08 23:12:22 | INFO | evopinn.allen_cahn1d_ga_seed0 | Problem=allen_cahn1d optimizer=ga mode=soo
+2026-07-08 23:12:22 | INFO | evopinn.allen_cahn1d_ga_seed0 | Built problem with n_params pending; collocation n=256
+2026-07-08 23:12:22 | INFO | evopinn.allen_cahn1d_ga_seed0 | Parameter dimension d=921
+2026-07-08 23:12:22 | INFO | evopinn.allen_cahn1d_ga_seed0 | Budget: {'max_evals': 3200, 'max_generations': 80, 'max_seconds': None, 'population_size': 40, 'n_iter': 1000}
+2026-07-08 23:12:23 | INFO | evopinn.allen_cahn1d_ga_seed0 | Optimization finished: n_evals=3200 wall_time_s=1.006 best_fitness=1.9418412963414022
+2026-07-08 23:12:24 | INFO | evopinn.allen_cahn1d_ga_seed0 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'ga', 'seed': 0, 'group': 'allen_cahn1d_soo', 'run_name': 'allen_cahn1d_ga_seed0', 'n_evals': 3200, 'wall_time_s': 1.0059287000040058, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'ea', 'taxonomy': 'SOO/EA', 'residuals/total': 44.18724013716994, 'residuals/dyn_loss': 41.60757061696637, 'residuals/initial_condition': 2.2924287745600695, 'residuals/boundary_loss': 0.2872407456434938, 'best_fitness': 1.9418412963414022, 'n_params': 921, 'run_dir': 'C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\results\\allen_cahn1d_ga_seed0', 'log_path': 'C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\logs\\allen_cahn1d_ga_seed0.log'}
+2026-07-09 09:59:33 | INFO | evopinn.allen_cahn1d_ga_seed0 | Initializing wandb: project=EvoPINN entity=rasa_research group=allen_cahn1d_soo name=allen_cahn1d_ga_seed0 mode=online
+2026-07-09 09:59:34 | INFO | evopinn.allen_cahn1d_ga_seed0 | Starting run allen_cahn1d_ga_seed0 (group=allen_cahn1d_soo, seed=0)
+2026-07-09 09:59:34 | INFO | evopinn.allen_cahn1d_ga_seed0 | Problem=allen_cahn1d optimizer=ga mode=soo
+2026-07-09 09:59:34 | INFO | evopinn.allen_cahn1d_ga_seed0 | Built problem with n_params pending; collocation n=256
+2026-07-09 09:59:34 | INFO | evopinn.allen_cahn1d_ga_seed0 | Parameter dimension d=921
+2026-07-09 09:59:34 | INFO | evopinn.allen_cahn1d_ga_seed0 | Budget: {'max_evals': 3200, 'max_generations': 80, 'max_seconds': None, 'population_size': 40, 'n_iter': 1000}
+2026-07-09 09:59:37 | INFO | evopinn.allen_cahn1d_ga_seed0 | Optimization finished: n_evals=3200 wall_time_s=1.991 best_fitness=1.9418412963414022
+2026-07-09 09:59:51 | INFO | evopinn.allen_cahn1d_ga_seed0 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'ga', 'seed': 0, 'group': 'allen_cahn1d_soo', 'run_name': 'allen_cahn1d_ga_seed0', 'n_evals': 3200, 'wall_time_s': 1.990837961000011, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'ea', 'taxonomy': 'SOO/EA', 'residuals/total': 44.1872401371699, 'residuals/dyn_loss': 41.607570616966335, 'residuals/initial_condition': 2.2924287745600704, 'residuals/boundary_loss': 0.2872407456434938, 'best_fitness': 1.9418412963414022, 'n_params': 921, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d_ga_seed0', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d_ga_seed0.log'}
+2026-07-09 10:11:25 | INFO | evopinn.allen_cahn1d_ga_seed0 | Initializing wandb: project=EvoPINN entity=rasa_research group=allen_cahn1d_soo name=allen_cahn1d_ga_seed0 mode=online
+2026-07-09 10:11:26 | INFO | evopinn.allen_cahn1d_ga_seed0 | Starting run allen_cahn1d_ga_seed0 (group=allen_cahn1d_soo, seed=0)
+2026-07-09 10:11:26 | INFO | evopinn.allen_cahn1d_ga_seed0 | Problem=allen_cahn1d optimizer=ga mode=soo
+2026-07-09 10:11:26 | INFO | evopinn.allen_cahn1d_ga_seed0 | Built problem with n_params pending; collocation n=256
+2026-07-09 10:11:26 | INFO | evopinn.allen_cahn1d_ga_seed0 | Parameter dimension d=921
+2026-07-09 10:11:26 | INFO | evopinn.allen_cahn1d_ga_seed0 | Budget: {'max_evals': 6400, 'max_steps': 100, 'max_seconds': None, 'population_size': 64, 'n_steps': 6400}
+2026-07-09 10:11:29 | INFO | evopinn.allen_cahn1d_ga_seed0 | Optimization finished: n_evals=6400 wall_time_s=2.126 best_fitness=1.882607998072068
+2026-07-09 10:11:43 | INFO | evopinn.allen_cahn1d_ga_seed0 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'ga', 'seed': 0, 'group': 'allen_cahn1d_soo', 'run_name': 'allen_cahn1d_ga_seed0', 'n_evals': 6400, 'wall_time_s': 2.126463221999984, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'ea', 'taxonomy': 'SOO/EA', 'residuals/total': 1231.7255316356027, 'residuals/dyn_loss': 1218.3530541581658, 'residuals/initial_condition': 9.181787803715986, 'residuals/boundary_loss': 4.190689673720993, 'best_fitness': 1.882607998072068, 'n_params': 921, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d_ga_seed0', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d_ga_seed0.log'}
+2026-07-09 10:30:06 | INFO | evopinn.allen_cahn1d_ga_seed0 | Initializing wandb: project=EvoPINN entity=rasa_research group=allen_cahn1d_ga name=allen_cahn1d_ga_seed0 mode=online
+2026-07-09 10:30:08 | INFO | evopinn.allen_cahn1d_ga_seed0 | Starting run allen_cahn1d_ga_seed0 (group=allen_cahn1d_ga, seed=0)
+2026-07-09 10:30:08 | INFO | evopinn.allen_cahn1d_ga_seed0 | Problem=allen_cahn1d optimizer=ga mode=soo
+2026-07-09 10:30:08 | INFO | evopinn.allen_cahn1d_ga_seed0 | Built problem with n_params pending; collocation n=256
+2026-07-09 10:30:08 | INFO | evopinn.allen_cahn1d_ga_seed0 | Parameter dimension d=921
+2026-07-09 10:30:08 | INFO | evopinn.allen_cahn1d_ga_seed0 | Budget: {'max_evals': 6400, 'max_steps': 100, 'max_seconds': None, 'population_size': 64, 'n_steps': 6400}
+2026-07-09 10:30:10 | INFO | evopinn.allen_cahn1d_ga_seed0 | Optimization finished: n_evals=6400 wall_time_s=2.108 best_fitness=1.882607998072068
+2026-07-09 10:30:25 | ERROR | evopinn.allen_cahn1d_ga_seed0 | Experiment failed
+Traceback (most recent call last):
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/train/runner.py", line 282, in run_experiment
+    def predict_fn(z):
+  File "/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/src/evopinn/viz/solution.py", line 51, in plot_solution_field
+    fig.savefig(path, dpi=140)
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/figure.py", line 3515, in savefig
+    self.canvas.print_figure(fname, **kwargs)
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/backend_bases.py", line 2281, in print_figure
+    result = print_method(
+             ^^^^^^^^^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/backend_bases.py", line 2138, in <lambda>
+    print_method = functools.wraps(meth)(lambda *args, **kwargs: meth(
+                                                                 ^^^^^
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/backends/backend_agg.py", line 537, in print_png
+    self._print_pil(filename_or_obj, "png", pil_kwargs, metadata)
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/backends/backend_agg.py", line 486, in _print_pil
+    mpl.image.imsave(
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/matplotlib/image.py", line 1722, in imsave
+    image.save(fname, **pil_kwargs)
+  File "/root/evopinn-venv311/lib/python3.11/site-packages/PIL/Image.py", line 2706, in save
+    fp = builtins.open(filename, "w+b")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d_ga_seed0/solution.png'
+2026-07-09 10:40:52 | INFO | evopinn.allen_cahn1d_ga_seed0 | Initializing wandb: project=EvoPINN entity=rasa_research group=allen_cahn1d_ga name=allen_cahn1d_ga_seed0 mode=online
+2026-07-09 10:40:53 | INFO | evopinn.allen_cahn1d_ga_seed0 | Starting run allen_cahn1d_ga_seed0 (group=allen_cahn1d_ga, seed=0)
+2026-07-09 10:40:53 | INFO | evopinn.allen_cahn1d_ga_seed0 | Problem=allen_cahn1d optimizer=ga mode=soo
+2026-07-09 10:40:53 | INFO | evopinn.allen_cahn1d_ga_seed0 | Built problem with n_params pending; collocation n=256
+2026-07-09 10:40:53 | INFO | evopinn.allen_cahn1d_ga_seed0 | Parameter dimension d=921
+2026-07-09 10:40:53 | INFO | evopinn.allen_cahn1d_ga_seed0 | Budget: {'max_evals': 6400, 'max_steps': 100, 'max_seconds': None, 'population_size': 64, 'n_steps': 6400}
+2026-07-09 10:40:56 | INFO | evopinn.allen_cahn1d_ga_seed0 | Optimization finished: n_evals=6400 wall_time_s=2.038 best_fitness=1.882607998072068
+2026-07-09 10:41:10 | INFO | evopinn.allen_cahn1d_ga_seed0 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'ga', 'seed': 0, 'group': 'allen_cahn1d_ga', 'run_name': 'allen_cahn1d_ga_seed0', 'n_evals': 6400, 'wall_time_s': 2.038055591000102, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'ea', 'taxonomy': 'SOO/EA', 'residuals/total': 1231.7255316356027, 'residuals/dyn_loss': 1218.3530541581658, 'residuals/initial_condition': 9.181787803715986, 'residuals/boundary_loss': 4.190689673720993, 'best_fitness': 1.882607998072068, 'n_params': 921, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/soo/ea/ga/ga_seed0', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d_ga_seed0.log'}
+2026-07-09 11:48:07 | INFO | evopinn.allen_cahn1d_ga_seed0 | Initializing wandb: project=EvoPINN entity=rasa_research group=allen_cahn1d_ga name=allen_cahn1d_ga_seed0 mode=online
+2026-07-09 11:48:08 | INFO | evopinn.allen_cahn1d_ga_seed0 | Starting run allen_cahn1d_ga_seed0 (group=allen_cahn1d_ga, seed=0)
+2026-07-09 11:48:08 | INFO | evopinn.allen_cahn1d_ga_seed0 | Problem=allen_cahn1d optimizer=ga mode=soo
+2026-07-09 11:48:08 | INFO | evopinn.allen_cahn1d_ga_seed0 | Built problem with n_params pending; collocation n=256
+2026-07-09 11:48:08 | INFO | evopinn.allen_cahn1d_ga_seed0 | Parameter dimension d=921
+2026-07-09 11:48:08 | INFO | evopinn.allen_cahn1d_ga_seed0 | Optimizer kwargs: {'sigma_init': 0.1, 'cr_prob': 0.5, 'seed': 0}
+2026-07-09 11:48:08 | INFO | evopinn.allen_cahn1d_ga_seed0 | Budget: {'max_evals': 6400, 'max_steps': 100, 'max_seconds': None, 'population_size': 64, 'n_steps': 6400}
+2026-07-09 11:48:11 | INFO | evopinn.allen_cahn1d_ga_seed0 | Optimization finished: n_evals=6400 wall_time_s=2.117 best_fitness=0.7333175895193749
+2026-07-09 11:48:26 | INFO | evopinn.allen_cahn1d_ga_seed0 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'ga', 'seed': 0, 'group': 'allen_cahn1d_ga', 'run_name': 'allen_cahn1d_ga_seed0', 'n_evals': 6400, 'wall_time_s': 2.116633843000045, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'ea', 'taxonomy': 'SOO/EA', 'residuals/total': 0.7333175895193749, 'residuals/dyn_loss': 0.06803188229129328, 'residuals/initial_condition': 0.65885791273296, 'residuals/boundary_loss': 0.006427794495121548, 'best_fitness': 0.7333175895193749, 'n_params': 921, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/soo/ea/ga/ga_seed0', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d_ga_seed0.log'}

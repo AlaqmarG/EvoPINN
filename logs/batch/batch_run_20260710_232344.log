@@ -1,0 +1,60 @@
+Batch start 2026-07-10T23:23:44.811440+00:00
+
+=== allen_cahn1d/moo/ea/mopso/mopso_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/ea/mopso/mopso_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/ea/mopso/mopso_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/ea/nsga2/nsga2_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/ea/nsga2/nsga2_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/ea/nsga2/nsga2_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/ea/nsga3/nsga3_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/ea/nsga3/nsga3_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/ea/nsga3/nsga3_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/gd/adam/adam_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/gd/adam/adam_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/gd/adam/adam_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/gd/lbfgs/lbfgs_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/gd/lbfgs/lbfgs_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/gd/lbfgs/lbfgs_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/gd/sgd/sgd_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/gd/sgd/sgd_seed1.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/gd/sgd/sgd_seed2.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed0.yaml ===
+FAILED: mat1 and mat2 must have the same dtype, but got Double and Float
+
+=== allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed1.yaml ===

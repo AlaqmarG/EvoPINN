@@ -1,0 +1,556 @@
+=== seed 3+4 batch 2026-07-11T17:27:31Z n=64 ===
+Running allen_cahn1d/moo/ea/nsga2/nsga2_seed3.yaml ...
+2026-07-11 13:27:36 | INFO | evopinn.allen_cahn1d_nsga2_seed3 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_nsga2 name=allen_cahn1d_nsga2_seed3 mode=online
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /root/.netrc.
+wandb: Currently logged in as: raasa (rasa_research) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: WARNING Using a boolean value for 'reinit' is deprecated. Use 'return_previous' or 'finish_previous' instead.
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_132736-r2cn8fu5
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run allen_cahn1d_nsga2_seed3
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/r2cn8fu5
+2026-07-11 13:27:38 | INFO | evopinn.allen_cahn1d_nsga2_seed3 | Starting run allen_cahn1d_nsga2_seed3 (group=allen_cahn1d_nsga2, seed=3)
+2026-07-11 13:27:38 | INFO | evopinn.allen_cahn1d_nsga2_seed3 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/ea/nsga2/nsga2_seed3/run.log
+2026-07-11 13:27:38 | INFO | evopinn.allen_cahn1d_nsga2_seed3 | Problem=allen_cahn1d optimizer=nsga2 mode=moo
+2026-07-11 13:27:38 | INFO | evopinn.allen_cahn1d_nsga2_seed3 | Built problem; collocation n=256
+2026-07-11 13:27:39 | INFO | evopinn.allen_cahn1d_nsga2_seed3 | Parameter dimension d=921
+2026-07-11 13:27:39 | INFO | evopinn.allen_cahn1d_nsga2_seed3 | Optimizer kwargs: {'xl': -2.0, 'xu': 2.0, 'sigma_init': 0.1, 'crossover_prob': 1.0, 'crossover_eta': 30.0, 'mutation_prob': 0.9, 'mutation_eta': 20.0, 'seed': 3}
+2026-07-11 13:27:39 | INFO | evopinn.allen_cahn1d_nsga2_seed3 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 13:31:01 | INFO | evopinn.allen_cahn1d_nsga2_seed3 | Optimization finished: n_evals=64000 wall_time_s=202.352 best_fitness=[0.49563610553741455, 0.010660983622074127, 0.0071342415176332]
+wandb: Adding directory to artifact (/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/ea/nsga2/nsga2_seed3)... Done. 0.0s
+2026-07-11 13:31:04 | INFO | evopinn.allen_cahn1d_nsga2_seed3 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'nsga2', 'seed': 3, 'group': 'allen_cahn1d_nsga2', 'run_name': 'allen_cahn1d_nsga2_seed3', 'n_evals': 64000, 'wall_time_s': 202.351705154, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'ea', 'taxonomy': 'MOO/EA', 'residuals/total': 0.1282290630042553, 'residuals/dyn_loss': 0.05314265936613083, 'residuals/initial_condition': 0.06431499123573303, 'residuals/boundary_loss': 0.010771412402391434, 'best_fitness': 0.5134313306771219, 'best_fitness_0': 0.49563610553741455, 'best_fitness_1': 0.010660983622074127, 'best_fitness_2': 0.0071342415176332, 'n_params': 921, 'nadir_objectives': 3.917337656021118, 'nadir_objectives_0': 1.8317537307739258, 'nadir_objectives_1': 0.2856299877166748, 'nadir_objectives_2': 1.7999539375305176, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.1282290630042553, 'single_solution/objectives_0': 0.05314265936613083, 'single_solution/objectives_1': 0.06431499123573303, 'single_solution/objectives_2': 0.010771412402391434, 'single_solution/residuals/total': 0.1282290630042553, 'single_solution/residuals/dyn_loss': 0.05314265936613083, 'single_solution/residuals/initial_condition': 0.06431499123573303, 'single_solution/residuals/boundary_loss': 0.010771412402391434, 'pareto_size': 64.0, 'hypervolume': 13.91542618469127, 'normalized_hypervolume': 0.9427435203313932, 'spacing': 0.0713817377106957, 'selected_objectives': 0.1282290630042553, 'selected_objectives_0': 0.05314265936613083, 'selected_objectives_1': 0.06431499123573303, 'selected_objectives_2': 0.010771412402391434, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/ea/nsga2/nsga2_seed3', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/ea/nsga2/nsga2_seed3/run.log', 'log_subdir': 'allen_cahn1d/moo/ea/nsga2/nsga2_seed3'}
+wandb: uploading artifact allen_cahn1d_nsga2_seed3-artifacts
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train █▂▂▂▃▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ██▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train █▂▅▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train ▃▃▃██▂▂▅▂▂▂▂▂▂▄▄▄▄▃▃▃▃▃▃▃▃▃▄▃▃▃▃▃▂▂▁▁▁▂▁
+wandb:       mo_metrics/pareto_size ▂▂▁▁▆▆██████████████████████████████████
+wandb:           mo_metrics/spacing █▆▇▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.01077
+wandb:          boundary_loss/train 0.01077
+wandb:                dyn_loss/eval 0.05314
+wandb:               dyn_loss/train 0.05314
+wandb:             hypervolume/eval 13.91543
+wandb:            hypervolume/train 13.91543
+wandb:  initial_condition_loss/eval 0.06431
+wandb: initial_condition_loss/train 0.06431
+wandb:       mo_metrics/pareto_size 64
+wandb:           mo_metrics/spacing 0.07138
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run allen_cahn1d_nsga2_seed3 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/r2cn8fu5
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 5 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_132736-r2cn8fu5/logs
+  done: residual=0.1282290630042553 time=202.35s
+Running allen_cahn1d/moo/ea/nsga2/nsga2_seed4.yaml ...
+2026-07-11 13:31:06 | INFO | evopinn.allen_cahn1d_nsga2_seed4 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_nsga2 name=allen_cahn1d_nsga2_seed4 mode=online
+wandb: setting up run x3zn1q5b
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_133106-x3zn1q5b
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run allen_cahn1d_nsga2_seed4
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/x3zn1q5b
+2026-07-11 13:31:08 | INFO | evopinn.allen_cahn1d_nsga2_seed4 | Starting run allen_cahn1d_nsga2_seed4 (group=allen_cahn1d_nsga2, seed=4)
+2026-07-11 13:31:08 | INFO | evopinn.allen_cahn1d_nsga2_seed4 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/ea/nsga2/nsga2_seed4/run.log
+2026-07-11 13:31:08 | INFO | evopinn.allen_cahn1d_nsga2_seed4 | Problem=allen_cahn1d optimizer=nsga2 mode=moo
+2026-07-11 13:31:08 | INFO | evopinn.allen_cahn1d_nsga2_seed4 | Built problem; collocation n=256
+2026-07-11 13:31:08 | INFO | evopinn.allen_cahn1d_nsga2_seed4 | Parameter dimension d=921
+2026-07-11 13:31:08 | INFO | evopinn.allen_cahn1d_nsga2_seed4 | Optimizer kwargs: {'xl': -2.0, 'xu': 2.0, 'sigma_init': 0.1, 'crossover_prob': 1.0, 'crossover_eta': 30.0, 'mutation_prob': 0.9, 'mutation_eta': 20.0, 'seed': 4}
+2026-07-11 13:31:08 | INFO | evopinn.allen_cahn1d_nsga2_seed4 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 13:34:30 | INFO | evopinn.allen_cahn1d_nsga2_seed4 | Optimization finished: n_evals=64000 wall_time_s=201.292 best_fitness=[0.6256849765777588, 0.00925240758806467, 0.05553395673632622]
+wandb: Adding directory to artifact (/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/ea/nsga2/nsga2_seed4)... Done. 0.0s
+2026-07-11 13:34:33 | INFO | evopinn.allen_cahn1d_nsga2_seed4 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'nsga2', 'seed': 4, 'group': 'allen_cahn1d_nsga2', 'run_name': 'allen_cahn1d_nsga2_seed4', 'n_evals': 64000, 'wall_time_s': 201.2922313580002, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'ea', 'taxonomy': 'MOO/EA', 'residuals/total': 0.548609359189868, 'residuals/dyn_loss': 0.44241341948509216, 'residuals/initial_condition': 0.020712709054350853, 'residuals/boundary_loss': 0.08548323065042496, 'best_fitness': 0.6904713409021497, 'best_fitness_0': 0.6256849765777588, 'best_fitness_1': 0.00925240758806467, 'best_fitness_2': 0.05553395673632622, 'n_params': 921, 'nadir_objectives': 2.927454635500908, 'nadir_objectives_0': 1.1958458423614502, 'nadir_objectives_1': 0.24788109958171844, 'nadir_objectives_2': 1.4837276935577393, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.548609359189868, 'single_solution/objectives_0': 0.44241341948509216, 'single_solution/objectives_1': 0.020712709054350853, 'single_solution/objectives_2': 0.08548323065042496, 'single_solution/residuals/total': 0.548609359189868, 'single_solution/residuals/dyn_loss': 0.44241341948509216, 'single_solution/residuals/initial_condition': 0.020712709054350853, 'single_solution/residuals/boundary_loss': 0.08548323065042496, 'pareto_size': 64.0, 'hypervolume': 7.115837141016172, 'normalized_hypervolume': 0.6868762783851158, 'spacing': 0.11923992467656373, 'selected_objectives': 0.548609359189868, 'selected_objectives_0': 0.44241341948509216, 'selected_objectives_1': 0.020712709054350853, 'selected_objectives_2': 0.08548323065042496, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/ea/nsga2/nsga2_seed4', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/ea/nsga2/nsga2_seed4/run.log', 'log_subdir': 'allen_cahn1d/moo/ea/nsga2/nsga2_seed4'}
+wandb: uploading artifact allen_cahn1d_nsga2_seed4-artifacts; updating run metadata
+wandb: uploading artifact allen_cahn1d_nsga2_seed4-artifacts
+wandb: uploading wandb-summary.json; uploading config.yaml; uploading output.log
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train █▁▁▂▂▂▂▂▂▂▂▂▂▁▁▁▂▁▁▁▁▁▁▁▁▁▁▁▁▂▁▁▁▁▂▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ██▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ▁▁▃█▆▃▃▂▄▄▃▄▄▄▅▆▅▄▃▃▂▂▃▂▂▂▂▂▂▃▂▂▂▂▂▃▃▃▃▁
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train ██▃▃▃▃▃▄▃▃▂▂▂▂▁▁▁▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size ▁▁██████████▇███████████████████████████
+wandb:           mo_metrics/spacing █▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.08548
+wandb:          boundary_loss/train 0.08548
+wandb:                dyn_loss/eval 0.44241
+wandb:               dyn_loss/train 0.44241
+wandb:             hypervolume/eval 7.11584
+wandb:            hypervolume/train 7.11584
+wandb:  initial_condition_loss/eval 0.02071
+wandb: initial_condition_loss/train 0.02071
+wandb:       mo_metrics/pareto_size 64
+wandb:           mo_metrics/spacing 0.11924
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run allen_cahn1d_nsga2_seed4 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/x3zn1q5b
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 5 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_133106-x3zn1q5b/logs
+  done: residual=0.548609359189868 time=201.29s
+Running allen_cahn1d/moo/ea/nsga3/nsga3_seed3.yaml ...
+2026-07-11 13:34:34 | INFO | evopinn.allen_cahn1d_nsga3_seed3 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_nsga3 name=allen_cahn1d_nsga3_seed3 mode=online
+wandb: setting up run brjkpkf6
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_133435-brjkpkf6
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run allen_cahn1d_nsga3_seed3
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/brjkpkf6
+2026-07-11 13:34:37 | INFO | evopinn.allen_cahn1d_nsga3_seed3 | Starting run allen_cahn1d_nsga3_seed3 (group=allen_cahn1d_nsga3, seed=3)
+2026-07-11 13:34:37 | INFO | evopinn.allen_cahn1d_nsga3_seed3 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/ea/nsga3/nsga3_seed3/run.log
+2026-07-11 13:34:37 | INFO | evopinn.allen_cahn1d_nsga3_seed3 | Problem=allen_cahn1d optimizer=nsga3 mode=moo
+2026-07-11 13:34:37 | INFO | evopinn.allen_cahn1d_nsga3_seed3 | Built problem; collocation n=256
+2026-07-11 13:34:37 | INFO | evopinn.allen_cahn1d_nsga3_seed3 | Parameter dimension d=921
+2026-07-11 13:34:37 | INFO | evopinn.allen_cahn1d_nsga3_seed3 | Optimizer kwargs: {'xl': -2.0, 'xu': 2.0, 'n_partitions': 12, 'sigma_init': 0.1, 'crossover_prob': 1.0, 'crossover_eta': 30.0, 'mutation_prob': 0.9, 'mutation_eta': 20.0, 'seed': 3}
+2026-07-11 13:34:37 | INFO | evopinn.allen_cahn1d_nsga3_seed3 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+WARNING: pop_size=64 is less than the number of reference directions ref_dirs=91.
+This might cause unwanted behavior of the algorithm. 
+Please make sure pop_size is equal or larger than the number of reference directions. 
+2026-07-11 13:37:57 | INFO | evopinn.allen_cahn1d_nsga3_seed3 | Optimization finished: n_evals=64000 wall_time_s=199.601 best_fitness=[0.04289029538631439, 0.0028191993478685617, 2.6068888473673724e-05]
+wandb: Adding directory to artifact (/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/ea/nsga3/nsga3_seed3)... Done. 0.0s
+2026-07-11 13:37:59 | INFO | evopinn.allen_cahn1d_nsga3_seed3 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'nsga3', 'seed': 3, 'group': 'allen_cahn1d_nsga3', 'run_name': 'allen_cahn1d_nsga3_seed3', 'n_evals': 64000, 'wall_time_s': 199.60052797900016, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'ea', 'taxonomy': 'MOO/EA', 'residuals/total': 0.031482534599490464, 'residuals/dyn_loss': 0.024458136409521103, 'residuals/initial_condition': 0.006832699291408062, 'residuals/boundary_loss': 0.00019169889856129885, 'best_fitness': 0.04573556362265663, 'best_fitness_0': 0.04289029538631439, 'best_fitness_1': 0.0028191993478685617, 'best_fitness_2': 2.6068888473673724e-05, 'n_params': 921, 'nadir_objectives': 3.916828751564026, 'nadir_objectives_0': 1.8317537307739258, 'nadir_objectives_1': 0.2856299877166748, 'nadir_objectives_2': 1.7994450330734253, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.031482534599490464, 'single_solution/objectives_0': 0.024458136409521103, 'single_solution/objectives_1': 0.006832699291408062, 'single_solution/objectives_2': 0.00019169889856129885, 'single_solution/residuals/total': 0.031482534599490464, 'single_solution/residuals/dyn_loss': 0.024458136409521103, 'single_solution/residuals/initial_condition': 0.006832699291408062, 'single_solution/residuals/boundary_loss': 0.00019169889856129885, 'pareto_size': 62.0, 'hypervolume': 1.233256369651113, 'normalized_hypervolume': 0.9825605801462451, 'spacing': 0.001823747419078379, 'selected_objectives': 0.031482534599490464, 'selected_objectives_0': 0.024458136409521103, 'selected_objectives_1': 0.006832699291408062, 'selected_objectives_2': 0.00019169889856129885, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/ea/nsga3/nsga3_seed3', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/ea/nsga3/nsga3_seed3/run.log', 'log_subdir': 'allen_cahn1d/moo/ea/nsga3/nsga3_seed3'}
+wandb: uploading artifact allen_cahn1d_nsga3_seed3-artifacts
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train █▃▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train █▅▃▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train █▁▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size ▂▁▂▂▅██▆████████████████████████████████
+wandb:           mo_metrics/spacing █▆▃▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.00019
+wandb:          boundary_loss/train 0.00019
+wandb:                dyn_loss/eval 0.02446
+wandb:               dyn_loss/train 0.02446
+wandb:             hypervolume/eval 1.23326
+wandb:            hypervolume/train 1.23326
+wandb:  initial_condition_loss/eval 0.00683
+wandb: initial_condition_loss/train 0.00683
+wandb:       mo_metrics/pareto_size 64
+wandb:           mo_metrics/spacing 0.0018
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run allen_cahn1d_nsga3_seed3 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/brjkpkf6
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 5 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_133435-brjkpkf6/logs
+  done: residual=0.031482534599490464 time=199.60s
+Running allen_cahn1d/moo/ea/nsga3/nsga3_seed4.yaml ...
+2026-07-11 13:38:01 | INFO | evopinn.allen_cahn1d_nsga3_seed4 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_nsga3 name=allen_cahn1d_nsga3_seed4 mode=online
+wandb: setting up run kq04hz9h
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_133801-kq04hz9h
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run allen_cahn1d_nsga3_seed4
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/kq04hz9h
+2026-07-11 13:38:03 | INFO | evopinn.allen_cahn1d_nsga3_seed4 | Starting run allen_cahn1d_nsga3_seed4 (group=allen_cahn1d_nsga3, seed=4)
+2026-07-11 13:38:03 | INFO | evopinn.allen_cahn1d_nsga3_seed4 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/ea/nsga3/nsga3_seed4/run.log
+2026-07-11 13:38:03 | INFO | evopinn.allen_cahn1d_nsga3_seed4 | Problem=allen_cahn1d optimizer=nsga3 mode=moo
+2026-07-11 13:38:03 | INFO | evopinn.allen_cahn1d_nsga3_seed4 | Built problem; collocation n=256
+2026-07-11 13:38:03 | INFO | evopinn.allen_cahn1d_nsga3_seed4 | Parameter dimension d=921
+2026-07-11 13:38:03 | INFO | evopinn.allen_cahn1d_nsga3_seed4 | Optimizer kwargs: {'xl': -2.0, 'xu': 2.0, 'n_partitions': 12, 'sigma_init': 0.1, 'crossover_prob': 1.0, 'crossover_eta': 30.0, 'mutation_prob': 0.9, 'mutation_eta': 20.0, 'seed': 4}
+2026-07-11 13:38:03 | INFO | evopinn.allen_cahn1d_nsga3_seed4 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+WARNING: pop_size=64 is less than the number of reference directions ref_dirs=91.
+This might cause unwanted behavior of the algorithm. 
+Please make sure pop_size is equal or larger than the number of reference directions. 
+2026-07-11 13:41:25 | INFO | evopinn.allen_cahn1d_nsga3_seed4 | Optimization finished: n_evals=64000 wall_time_s=201.747 best_fitness=[0.008122608065605164, 0.016799353063106537, 3.623799784691073e-05]
+wandb: Adding directory to artifact (/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/ea/nsga3/nsga3_seed4)... Done. 0.0s
+2026-07-11 13:41:28 | INFO | evopinn.allen_cahn1d_nsga3_seed4 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'nsga3', 'seed': 4, 'group': 'allen_cahn1d_nsga3', 'run_name': 'allen_cahn1d_nsga3_seed4', 'n_evals': 64000, 'wall_time_s': 201.7471054550001, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'ea', 'taxonomy': 'MOO/EA', 'residuals/total': 0.0167952104966389, 'residuals/dyn_loss': 0.009514584206044674, 'residuals/initial_condition': 0.0071076899766922, 'residuals/boundary_loss': 0.0001729363139020279, 'best_fitness': 0.02495819912655861, 'best_fitness_0': 0.008122608065605164, 'best_fitness_1': 0.016799353063106537, 'best_fitness_2': 3.623799784691073e-05, 'n_params': 921, 'nadir_objectives': 2.927454635500908, 'nadir_objectives_0': 1.1958458423614502, 'nadir_objectives_1': 0.24788109958171844, 'nadir_objectives_2': 1.4837276935577393, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.0167952104966389, 'single_solution/objectives_0': 0.009514584206044674, 'single_solution/objectives_1': 0.0071076899766922, 'single_solution/objectives_2': 0.0001729363139020279, 'single_solution/residuals/total': 0.0167952104966389, 'single_solution/residuals/dyn_loss': 0.009514584206044674, 'single_solution/residuals/initial_condition': 0.0071076899766922, 'single_solution/residuals/boundary_loss': 0.0001729363139020279, 'pareto_size': 43.0, 'hypervolume': 1.0586308001939293, 'normalized_hypervolume': 0.9866955345723177, 'spacing': 0.019100784179422115, 'selected_objectives': 0.0167952104966389, 'selected_objectives_0': 0.009514584206044674, 'selected_objectives_1': 0.0071076899766922, 'selected_objectives_2': 0.0001729363139020279, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/ea/nsga3/nsga3_seed4', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/ea/nsga3/nsga3_seed4/run.log', 'log_subdir': 'allen_cahn1d/moo/ea/nsga3/nsga3_seed4'}
+wandb: uploading artifact allen_cahn1d_nsga3_seed4-artifacts
+wandb: uploading history steps 964-999, summary, console lines 10-12
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ▄██▂▂▃▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ██▁▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ▄▃▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train █▂▂▂▂▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size ▂▂▂▁▄███████████████████████████████████
+wandb:           mo_metrics/spacing ▅██▇▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.00017
+wandb:          boundary_loss/train 0.00017
+wandb:                dyn_loss/eval 0.00951
+wandb:               dyn_loss/train 0.00951
+wandb:             hypervolume/eval 1.05863
+wandb:            hypervolume/train 1.05887
+wandb:  initial_condition_loss/eval 0.00711
+wandb: initial_condition_loss/train 0.00711
+wandb:       mo_metrics/pareto_size 64
+wandb:           mo_metrics/spacing 0.0126
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run allen_cahn1d_nsga3_seed4 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/kq04hz9h
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 5 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_133801-kq04hz9h/logs
+  done: residual=0.0167952104966389 time=201.75s
+Running allen_cahn1d/moo/gd/adam/adam_seed3.yaml ...
+2026-07-11 13:41:30 | INFO | evopinn.allen_cahn1d_adam_moo_seed3 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_adam_moo name=allen_cahn1d_adam_moo_seed3 mode=online
+wandb: setting up run qctstn0p
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_134130-qctstn0p
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run allen_cahn1d_adam_moo_seed3
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/qctstn0p
+2026-07-11 13:41:32 | INFO | evopinn.allen_cahn1d_adam_moo_seed3 | Starting run allen_cahn1d_adam_moo_seed3 (group=allen_cahn1d_adam_moo, seed=3)
+2026-07-11 13:41:32 | INFO | evopinn.allen_cahn1d_adam_moo_seed3 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/adam/adam_seed3/run.log
+2026-07-11 13:41:32 | INFO | evopinn.allen_cahn1d_adam_moo_seed3 | Problem=allen_cahn1d optimizer=adam mode=moo
+2026-07-11 13:41:32 | INFO | evopinn.allen_cahn1d_adam_moo_seed3 | Built problem; collocation n=256
+2026-07-11 13:41:32 | INFO | evopinn.allen_cahn1d_adam_moo_seed3 | Parameter dimension d=921
+2026-07-11 13:41:32 | INFO | evopinn.allen_cahn1d_adam_moo_seed3 | Optimizer kwargs: {'learning_rate': 0.001, 'verbose': False, 'seed': 3}
+2026-07-11 13:41:32 | INFO | evopinn.allen_cahn1d_adam_moo_seed3 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 13:46:48 | INFO | evopinn.allen_cahn1d_adam_moo_seed3 | Optimization finished: n_evals=64000 wall_time_s=315.734 best_fitness=[0.005019291304051876, 0.006673405412584543, 0.0011039326200261712]
+wandb: Adding directory to artifact (/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/gd/adam/adam_seed3)... Done. 0.0s
+2026-07-11 13:46:51 | INFO | evopinn.allen_cahn1d_adam_moo_seed3 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'adam', 'seed': 3, 'group': 'allen_cahn1d_adam_moo', 'run_name': 'allen_cahn1d_adam_moo_seed3', 'n_evals': 64000, 'wall_time_s': 315.7342394909997, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.012728454545140266, 'residuals/dyn_loss': 0.004997747950255871, 'residuals/initial_condition': 0.006634077988564968, 'residuals/boundary_loss': 0.0010966286063194275, 'best_fitness': 0.01279662933666259, 'best_fitness_0': 0.005019291304051876, 'best_fitness_1': 0.006673405412584543, 'best_fitness_2': 0.0011039326200261712, 'n_params': 921, 'nadir_objectives': 3.916828751564026, 'nadir_objectives_0': 1.8317537307739258, 'nadir_objectives_1': 0.2856299877166748, 'nadir_objectives_2': 1.7994450330734253, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.01279662933666259, 'single_solution/objectives_0': 0.005019291304051876, 'single_solution/objectives_1': 0.006673405412584543, 'single_solution/objectives_2': 0.0011039326200261712, 'single_solution/residuals/total': 0.012728454545140266, 'single_solution/residuals/dyn_loss': 0.004997747950255871, 'single_solution/residuals/initial_condition': 0.006634077988564968, 'single_solution/residuals/boundary_loss': 0.0010966286063194275, 'pareto_size': 18.0, 'hypervolume': 3.3684399409824315, 'normalized_hypervolume': 0.9914546169967801, 'spacing': 0.2711371673206512, 'selected_objectives': 0.01279662933666259, 'selected_objectives_0': 0.005019291304051876, 'selected_objectives_1': 0.006673405412584543, 'selected_objectives_2': 0.0011039326200261712, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/gd/adam/adam_seed3', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/adam/adam_seed3/run.log', 'log_subdir': 'allen_cahn1d/moo/gd/adam/adam_seed3'}
+wandb: uploading artifact allen_cahn1d_adam_moo_seed3-artifacts
+wandb: uploading history steps 995-999, summary, console lines 7-9
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ▁▁█▇▆▅▄▃▃▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ▁▄▄▅██▇▇▇▇▄▄▃▃▂▂▂▂▂▂▂▂▁▁▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂▂▂▃▃▃▃▃▄▄▄▄▄▅▆▆▆▆▇██▁▁▁
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train ▃▃▂▆▇▇█▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size █▇▇▇▆▆▃▃▃▃▃▃▃▃▃▃▃▃▃▃▂▂▂▃▃▃▃▃▃▄▃▃▃▃▂▁▁▁▁▁
+wandb:           mo_metrics/spacing ▁▁▁▁▁▁▁▁▂▂▂▂▂▃▃▃▃▃▃▄▅▅▅▅▅▅▅▆▆███▁▁▁▁▁▁▁▁
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.0011
+wandb:          boundary_loss/train 0.0011
+wandb:                dyn_loss/eval 0.005
+wandb:               dyn_loss/train 0.00502
+wandb:             hypervolume/eval 3.36844
+wandb:            hypervolume/train 3.36844
+wandb:  initial_condition_loss/eval 0.00663
+wandb: initial_condition_loss/train 0.00667
+wandb:       mo_metrics/pareto_size 18
+wandb:           mo_metrics/spacing 0.27114
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run allen_cahn1d_adam_moo_seed3 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/qctstn0p
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 5 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_134130-qctstn0p/logs
+  done: residual=0.012728454545140266 time=315.73s
+Running allen_cahn1d/moo/gd/adam/adam_seed4.yaml ...
+2026-07-11 13:46:53 | INFO | evopinn.allen_cahn1d_adam_moo_seed4 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_adam_moo name=allen_cahn1d_adam_moo_seed4 mode=online
+wandb: setting up run bfn8fh6c
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_134654-bfn8fh6c
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run allen_cahn1d_adam_moo_seed4
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/bfn8fh6c
+2026-07-11 13:46:55 | INFO | evopinn.allen_cahn1d_adam_moo_seed4 | Starting run allen_cahn1d_adam_moo_seed4 (group=allen_cahn1d_adam_moo, seed=4)
+2026-07-11 13:46:55 | INFO | evopinn.allen_cahn1d_adam_moo_seed4 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/adam/adam_seed4/run.log
+2026-07-11 13:46:55 | INFO | evopinn.allen_cahn1d_adam_moo_seed4 | Problem=allen_cahn1d optimizer=adam mode=moo
+2026-07-11 13:46:55 | INFO | evopinn.allen_cahn1d_adam_moo_seed4 | Built problem; collocation n=256
+2026-07-11 13:46:56 | INFO | evopinn.allen_cahn1d_adam_moo_seed4 | Parameter dimension d=921
+2026-07-11 13:46:56 | INFO | evopinn.allen_cahn1d_adam_moo_seed4 | Optimizer kwargs: {'learning_rate': 0.001, 'verbose': False, 'seed': 4}
+2026-07-11 13:46:56 | INFO | evopinn.allen_cahn1d_adam_moo_seed4 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 13:52:19 | INFO | evopinn.allen_cahn1d_adam_moo_seed4 | Optimization finished: n_evals=64000 wall_time_s=323.723 best_fitness=[0.010608498938381672, 0.0011277664452791214, 0.00026893679751083255]
+wandb: Adding directory to artifact (/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/gd/adam/adam_seed4)... Done. 0.0s
+2026-07-11 13:52:22 | INFO | evopinn.allen_cahn1d_adam_moo_seed4 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'adam', 'seed': 4, 'group': 'allen_cahn1d_adam_moo', 'run_name': 'allen_cahn1d_adam_moo_seed4', 'n_evals': 64000, 'wall_time_s': 323.72310448400003, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.011981577816186473, 'residuals/dyn_loss': 0.010586510412395, 'residuals/initial_condition': 0.001126968883909285, 'residuals/boundary_loss': 0.00026809851988218725, 'best_fitness': 0.012005202181171626, 'best_fitness_0': 0.010608498938381672, 'best_fitness_1': 0.0011277664452791214, 'best_fitness_2': 0.00026893679751083255, 'n_params': 921, 'nadir_objectives': 2.927454635500908, 'nadir_objectives_0': 1.1958458423614502, 'nadir_objectives_1': 0.24788109958171844, 'nadir_objectives_2': 1.4837276935577393, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.012005202181171626, 'single_solution/objectives_0': 0.010608498938381672, 'single_solution/objectives_1': 0.0011277664452791214, 'single_solution/objectives_2': 0.00026893679751083255, 'single_solution/residuals/total': 0.011981577816186473, 'single_solution/residuals/dyn_loss': 0.010586510412395, 'single_solution/residuals/initial_condition': 0.001126968883909285, 'single_solution/residuals/boundary_loss': 0.00026809851988218725, 'pareto_size': 24.0, 'hypervolume': 3.67184989069178, 'normalized_hypervolume': 0.9931780654054374, 'spacing': 0.5026333521913267, 'selected_objectives': 0.012005202181171626, 'selected_objectives_0': 0.010608498938381672, 'selected_objectives_1': 0.0011277664452791214, 'selected_objectives_2': 0.00026893679751083255, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/gd/adam/adam_seed4', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/adam/adam_seed4/run.log', 'log_subdir': 'allen_cahn1d/moo/gd/adam/adam_seed4'}
+wandb: uploading artifact allen_cahn1d_adam_moo_seed4-artifacts
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train █▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ▁▂███▇▇▆▆▆▃▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ▁▂▃▅▂▃▃▃▃▃▄▅▅▆▆▇█████▇▇▆▆▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train █▃▂▂▂▂▂▂▂▂▂▂▂▁▁▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size ▆▆█▇█▇▇▇▇▇▆▆▄▃▄▄▄▄▄▃▄▃▃▃▄▃▃▃▃▃▃▃▂▂▂▂▂▂▂▁
+wandb:           mo_metrics/spacing ▁▁▂▅▂▂▂▂▂▂▂▂▂▂▂▃▃▄▅▇▇▇███▆▆▆▅▅▆▆▆▆▆▆▆▇▇█
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.00027
+wandb:          boundary_loss/train 0.00027
+wandb:                dyn_loss/eval 0.01059
+wandb:               dyn_loss/train 0.01061
+wandb:             hypervolume/eval 3.67185
+wandb:            hypervolume/train 3.67185
+wandb:  initial_condition_loss/eval 0.00113
+wandb: initial_condition_loss/train 0.00113
+wandb:       mo_metrics/pareto_size 24
+wandb:           mo_metrics/spacing 0.50263
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run allen_cahn1d_adam_moo_seed4 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/bfn8fh6c
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 5 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_134654-bfn8fh6c/logs
+  done: residual=0.011981577816186473 time=323.72s
+Running allen_cahn1d/moo/gd/lbfgs/lbfgs_seed3.yaml ...
+2026-07-11 13:52:24 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed3 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_lbfgs_moo name=allen_cahn1d_lbfgs_moo_seed3 mode=online
+wandb: setting up run omx5ii9g
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_135224-omx5ii9g
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run allen_cahn1d_lbfgs_moo_seed3
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/omx5ii9g
+2026-07-11 13:52:26 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed3 | Starting run allen_cahn1d_lbfgs_moo_seed3 (group=allen_cahn1d_lbfgs_moo, seed=3)
+2026-07-11 13:52:26 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed3 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/lbfgs/lbfgs_seed3/run.log
+2026-07-11 13:52:26 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed3 | Problem=allen_cahn1d optimizer=lbfgs mode=moo
+2026-07-11 13:52:26 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed3 | Built problem; collocation n=256
+2026-07-11 13:52:26 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed3 | Parameter dimension d=921
+2026-07-11 13:52:26 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed3 | Optimizer kwargs: {'learning_rate': 1.0, 'history_size': 10, 'verbose': False, 'seed': 3}
+2026-07-11 13:52:26 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed3 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 14:05:46 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed3 | Optimization finished: n_evals=64000 wall_time_s=799.684 best_fitness=[0.5698984861373901, 0.09930859506130219, 0.2269916832447052]
+wandb: Adding directory to artifact (/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/gd/lbfgs/lbfgs_seed3)... Done. 0.0s
+2026-07-11 14:05:48 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed3 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'lbfgs', 'seed': 3, 'group': 'allen_cahn1d_lbfgs_moo', 'run_name': 'allen_cahn1d_lbfgs_moo_seed3', 'n_evals': 64000, 'wall_time_s': 799.6842363250003, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.8961987644433975, 'residuals/dyn_loss': 0.5698984861373901, 'residuals/initial_condition': 0.09930859506130219, 'residuals/boundary_loss': 0.2269916832447052, 'best_fitness': 0.8961987644433975, 'best_fitness_0': 0.5698984861373901, 'best_fitness_1': 0.09930859506130219, 'best_fitness_2': 0.2269916832447052, 'n_params': 921, 'nadir_objectives': 3.917337656021118, 'nadir_objectives_0': 1.8317537307739258, 'nadir_objectives_1': 0.2856299877166748, 'nadir_objectives_2': 1.7999539375305176, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.8961987644433975, 'single_solution/objectives_0': 0.5698984861373901, 'single_solution/objectives_1': 0.09930859506130219, 'single_solution/objectives_2': 0.2269916832447052, 'single_solution/residuals/total': 0.8961987644433975, 'single_solution/residuals/dyn_loss': 0.5698984861373901, 'single_solution/residuals/initial_condition': 0.09930859506130219, 'single_solution/residuals/boundary_loss': 0.2269916832447052, 'pareto_size': 34.0, 'hypervolume': 2.41735642305315, 'normalized_hypervolume': 0.6313795575489171, 'spacing': 0.16642716504884622, 'selected_objectives': 0.8961987644433975, 'selected_objectives_0': 0.5698984861373901, 'selected_objectives_1': 0.09930859506130219, 'selected_objectives_2': 0.2269916832447052, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/gd/lbfgs/lbfgs_seed3', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/lbfgs/lbfgs_seed3/run.log', 'log_subdir': 'allen_cahn1d/moo/gd/lbfgs/lbfgs_seed3'}
+wandb: uploading artifact allen_cahn1d_lbfgs_moo_seed3-artifacts
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ▁▁██████████████████████████████████████
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:           mo_metrics/spacing ▁██▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.22699
+wandb:          boundary_loss/train 0.22699
+wandb:                dyn_loss/eval 0.5699
+wandb:               dyn_loss/train 0.5699
+wandb:             hypervolume/eval 2.41736
+wandb:            hypervolume/train 2.41736
+wandb:  initial_condition_loss/eval 0.09931
+wandb: initial_condition_loss/train 0.09931
+wandb:       mo_metrics/pareto_size 34
+wandb:           mo_metrics/spacing 0.16643
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run allen_cahn1d_lbfgs_moo_seed3 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/omx5ii9g
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 5 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_135224-omx5ii9g/logs
+  done: residual=0.8961987644433975 time=799.68s
+Running allen_cahn1d/moo/gd/lbfgs/lbfgs_seed4.yaml ...
+2026-07-11 14:05:50 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed4 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_lbfgs_moo name=allen_cahn1d_lbfgs_moo_seed4 mode=online
+wandb: setting up run xi5ku760
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_140550-xi5ku760
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run allen_cahn1d_lbfgs_moo_seed4
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/xi5ku760
+2026-07-11 14:05:52 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed4 | Starting run allen_cahn1d_lbfgs_moo_seed4 (group=allen_cahn1d_lbfgs_moo, seed=4)
+2026-07-11 14:05:52 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed4 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/lbfgs/lbfgs_seed4/run.log
+2026-07-11 14:05:52 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed4 | Problem=allen_cahn1d optimizer=lbfgs mode=moo
+2026-07-11 14:05:52 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed4 | Built problem; collocation n=256
+2026-07-11 14:05:52 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed4 | Parameter dimension d=921
+2026-07-11 14:05:52 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed4 | Optimizer kwargs: {'learning_rate': 1.0, 'history_size': 10, 'verbose': False, 'seed': 4}
+2026-07-11 14:05:52 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed4 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 14:19:10 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed4 | Optimization finished: n_evals=64000 wall_time_s=797.628 best_fitness=[0.44785356521606445, 0.1300334483385086, 0.2204083800315857]
+wandb: Adding directory to artifact (/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/gd/lbfgs/lbfgs_seed4)... Done. 0.0s
+2026-07-11 14:19:12 | INFO | evopinn.allen_cahn1d_lbfgs_moo_seed4 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'lbfgs', 'seed': 4, 'group': 'allen_cahn1d_lbfgs_moo', 'run_name': 'allen_cahn1d_lbfgs_moo_seed4', 'n_evals': 64000, 'wall_time_s': 797.6277530289995, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.7982953935861588, 'residuals/dyn_loss': 0.44785356521606445, 'residuals/initial_condition': 0.1300334483385086, 'residuals/boundary_loss': 0.2204083800315857, 'best_fitness': 0.7982953935861588, 'best_fitness_0': 0.44785356521606445, 'best_fitness_1': 0.1300334483385086, 'best_fitness_2': 0.2204083800315857, 'n_params': 921, 'nadir_objectives': 2.9277782887220383, 'nadir_objectives_0': 1.1958458423614502, 'nadir_objectives_1': 0.24788109958171844, 'nadir_objectives_2': 1.4840513467788696, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.7982953935861588, 'single_solution/objectives_0': 0.44785356521606445, 'single_solution/objectives_1': 0.1300334483385086, 'single_solution/objectives_2': 0.2204083800315857, 'single_solution/residuals/total': 0.7982953935861588, 'single_solution/residuals/dyn_loss': 0.44785356521606445, 'single_solution/residuals/initial_condition': 0.1300334483385086, 'single_solution/residuals/boundary_loss': 0.2204083800315857, 'pareto_size': 20.0, 'hypervolume': 2.007522382555824, 'normalized_hypervolume': 0.5319977621747796, 'spacing': 0.32712940776362, 'selected_objectives': 0.7982953935861588, 'selected_objectives_0': 0.44785356521606445, 'selected_objectives_1': 0.1300334483385086, 'selected_objectives_2': 0.2204083800315857, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/gd/lbfgs/lbfgs_seed4', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/lbfgs/lbfgs_seed4/run.log', 'log_subdir': 'allen_cahn1d/moo/gd/lbfgs/lbfgs_seed4'}
+wandb: uploading artifact allen_cahn1d_lbfgs_moo_seed4-artifacts
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ▁███████████████████████████████████████
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train █▁██████████████████████████████████████
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:           mo_metrics/spacing ▁███████████████████████████████████████
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.22041
+wandb:          boundary_loss/train 0.22041
+wandb:                dyn_loss/eval 0.44785
+wandb:               dyn_loss/train 0.44785
+wandb:             hypervolume/eval 2.00752
+wandb:            hypervolume/train 2.00752
+wandb:  initial_condition_loss/eval 0.13003
+wandb: initial_condition_loss/train 0.13003
+wandb:       mo_metrics/pareto_size 20
+wandb:           mo_metrics/spacing 0.32713
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run allen_cahn1d_lbfgs_moo_seed4 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/xi5ku760
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 5 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_140550-xi5ku760/logs
+  done: residual=0.7982953935861588 time=797.63s
+Running allen_cahn1d/moo/gd/sgd/sgd_seed3.yaml ...
+2026-07-11 14:19:14 | INFO | evopinn.allen_cahn1d_sgd_moo_seed3 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_sgd_moo name=allen_cahn1d_sgd_moo_seed3 mode=online
+wandb: setting up run 1geu985x
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_141914-1geu985x
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run allen_cahn1d_sgd_moo_seed3
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/1geu985x
+2026-07-11 14:19:16 | INFO | evopinn.allen_cahn1d_sgd_moo_seed3 | Starting run allen_cahn1d_sgd_moo_seed3 (group=allen_cahn1d_sgd_moo, seed=3)
+2026-07-11 14:19:16 | INFO | evopinn.allen_cahn1d_sgd_moo_seed3 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/sgd/sgd_seed3/run.log
+2026-07-11 14:19:16 | INFO | evopinn.allen_cahn1d_sgd_moo_seed3 | Problem=allen_cahn1d optimizer=sgd mode=moo
+2026-07-11 14:19:16 | INFO | evopinn.allen_cahn1d_sgd_moo_seed3 | Built problem; collocation n=256
+2026-07-11 14:19:16 | INFO | evopinn.allen_cahn1d_sgd_moo_seed3 | Parameter dimension d=921
+2026-07-11 14:19:16 | INFO | evopinn.allen_cahn1d_sgd_moo_seed3 | Optimizer kwargs: {'learning_rate': 0.01, 'verbose': False, 'seed': 3}
+2026-07-11 14:19:16 | INFO | evopinn.allen_cahn1d_sgd_moo_seed3 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 14:24:32 | INFO | evopinn.allen_cahn1d_sgd_moo_seed3 | Optimization finished: n_evals=64000 wall_time_s=315.658 best_fitness=[0.291243314743042, 0.11249597370624542, 0.05771969258785248]
+wandb: Adding directory to artifact (/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/gd/sgd/sgd_seed3)... Done. 0.0s
+2026-07-11 14:24:35 | INFO | evopinn.allen_cahn1d_sgd_moo_seed3 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'sgd', 'seed': 3, 'group': 'allen_cahn1d_sgd_moo', 'run_name': 'allen_cahn1d_sgd_moo_seed3', 'n_evals': 64000, 'wall_time_s': 315.6584708139999, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.4605437368154526, 'residuals/dyn_loss': 0.2903878092765808, 'residuals/initial_condition': 0.11252858489751816, 'residuals/boundary_loss': 0.05762734264135361, 'best_fitness': 0.4614589810371399, 'best_fitness_0': 0.291243314743042, 'best_fitness_1': 0.11249597370624542, 'best_fitness_2': 0.05771969258785248, 'n_params': 921, 'nadir_objectives': 3.917337656021118, 'nadir_objectives_0': 1.8317537307739258, 'nadir_objectives_1': 0.2856299877166748, 'nadir_objectives_2': 1.7999539375305176, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.4614589810371399, 'single_solution/objectives_0': 0.291243314743042, 'single_solution/objectives_1': 0.11249597370624542, 'single_solution/objectives_2': 0.05771969258785248, 'single_solution/residuals/total': 0.4605437368154526, 'single_solution/residuals/dyn_loss': 0.2903878092765808, 'single_solution/residuals/initial_condition': 0.11252858489751816, 'single_solution/residuals/boundary_loss': 0.05762734264135361, 'pareto_size': 49.0, 'hypervolume': 2.8411326990532384, 'normalized_hypervolume': 0.7169554194871961, 'spacing': 0.09794567018111762, 'selected_objectives': 0.4614589810371399, 'selected_objectives_0': 0.291243314743042, 'selected_objectives_1': 0.11249597370624542, 'selected_objectives_2': 0.05771969258785248, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/gd/sgd/sgd_seed3', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/sgd/sgd_seed3/run.log', 'log_subdir': 'allen_cahn1d/moo/gd/sgd/sgd_seed3'}
+wandb: uploading artifact allen_cahn1d_sgd_moo_seed3-artifacts
+wandb: uploading history steps 995-999, summary, console lines 7-9
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train █▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ▂▃▄▄▄▅▅▅▅▅▃▂▂▂▂▂▂▂▂▂▁▁▁▁▁▄▂▁██▇▇▆▆▆▆▅▅▄▅
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ▁▃█▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▇▇▆▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇████
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train ▁▁▁▆▇▆▆▆▆▆█████▆▇▇▇▇█████▆▇▇▇▁▁▁▁▁▁▂▂▂▃▁
+wandb:       mo_metrics/pareto_size ████████▇▇██████▇▇▇▅▆▆▅▆▅▅▅▅▂▂▁▁▁▁▁▂▃▂▁▁
+wandb:           mo_metrics/spacing ▃█▄▄▃▅▂▅▃▄▇████▁▃▃▄▄▃▃▂▂▂▅▃▃▄▄▃▄▃▃▂▂▃▄▅▅
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.05763
+wandb:          boundary_loss/train 0.05772
+wandb:                dyn_loss/eval 0.29039
+wandb:               dyn_loss/train 0.29124
+wandb:             hypervolume/eval 2.84113
+wandb:            hypervolume/train 2.84113
+wandb:  initial_condition_loss/eval 0.11253
+wandb: initial_condition_loss/train 0.1125
+wandb:       mo_metrics/pareto_size 49
+wandb:           mo_metrics/spacing 0.09795
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run allen_cahn1d_sgd_moo_seed3 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/1geu985x
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 5 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_141914-1geu985x/logs
+  done: residual=0.4605437368154526 time=315.66s
+Running allen_cahn1d/moo/gd/sgd/sgd_seed4.yaml ...
+2026-07-11 14:24:36 | INFO | evopinn.allen_cahn1d_sgd_moo_seed4 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_sgd_moo name=allen_cahn1d_sgd_moo_seed4 mode=online
+wandb: setting up run mevkduhm
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_142436-mevkduhm
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run allen_cahn1d_sgd_moo_seed4
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/mevkduhm
+2026-07-11 14:24:38 | INFO | evopinn.allen_cahn1d_sgd_moo_seed4 | Starting run allen_cahn1d_sgd_moo_seed4 (group=allen_cahn1d_sgd_moo, seed=4)
+2026-07-11 14:24:38 | INFO | evopinn.allen_cahn1d_sgd_moo_seed4 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/sgd/sgd_seed4/run.log
+2026-07-11 14:24:38 | INFO | evopinn.allen_cahn1d_sgd_moo_seed4 | Problem=allen_cahn1d optimizer=sgd mode=moo
+2026-07-11 14:24:38 | INFO | evopinn.allen_cahn1d_sgd_moo_seed4 | Built problem; collocation n=256
+2026-07-11 14:24:38 | INFO | evopinn.allen_cahn1d_sgd_moo_seed4 | Parameter dimension d=921
+2026-07-11 14:24:38 | INFO | evopinn.allen_cahn1d_sgd_moo_seed4 | Optimizer kwargs: {'learning_rate': 0.01, 'verbose': False, 'seed': 4}
+2026-07-11 14:24:38 | INFO | evopinn.allen_cahn1d_sgd_moo_seed4 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}
+2026-07-11 14:29:57 | INFO | evopinn.allen_cahn1d_sgd_moo_seed4 | Optimization finished: n_evals=64000 wall_time_s=318.575 best_fitness=[0.23431183397769928, 0.09885785728693008, 0.030772767961025238]
+wandb: Adding directory to artifact (/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/gd/sgd/sgd_seed4)... Done. 0.0s
+2026-07-11 14:30:00 | INFO | evopinn.allen_cahn1d_sgd_moo_seed4 | Final metrics: {'problem': 'allen_cahn1d', 'optimizer': 'sgd', 'seed': 4, 'group': 'allen_cahn1d_sgd_moo', 'run_name': 'allen_cahn1d_sgd_moo_seed4', 'n_evals': 64000, 'wall_time_s': 318.57519483299984, 'mode': 'moo', 'objective': 'moo', 'paradigm': 'gd', 'taxonomy': 'MOO/GD', 'residuals/total': 0.3629946857690811, 'residuals/dyn_loss': 0.23333007097244263, 'residuals/initial_condition': 0.09897643327713013, 'residuals/boundary_loss': 0.030688181519508362, 'best_fitness': 0.3639424592256546, 'best_fitness_0': 0.23431183397769928, 'best_fitness_1': 0.09885785728693008, 'best_fitness_2': 0.030772767961025238, 'n_params': 921, 'nadir_objectives': 2.9277782887220383, 'nadir_objectives_0': 1.1958458423614502, 'nadir_objectives_1': 0.24788109958171844, 'nadir_objectives_2': 1.4840513467788696, 'single_solution/selection': 'min_total', 'single_solution/objectives': 0.3639424592256546, 'single_solution/objectives_0': 0.23431183397769928, 'single_solution/objectives_1': 0.09885785728693008, 'single_solution/objectives_2': 0.030772767961025238, 'single_solution/residuals/total': 0.3629946857690811, 'single_solution/residuals/dyn_loss': 0.23333007097244263, 'single_solution/residuals/initial_condition': 0.09897643327713013, 'single_solution/residuals/boundary_loss': 0.030688181519508362, 'pareto_size': 52.0, 'hypervolume': 1.5582297751026828, 'normalized_hypervolume': 0.6558260196151087, 'spacing': 0.06713568709980097, 'selected_objectives': 0.3639424592256546, 'selected_objectives_0': 0.23431183397769928, 'selected_objectives_1': 0.09885785728693008, 'selected_objectives_2': 0.030772767961025238, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/allen_cahn1d/moo/gd/sgd/sgd_seed4', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/sgd/sgd_seed4/run.log', 'log_subdir': 'allen_cahn1d/moo/gd/sgd/sgd_seed4'}
+wandb: uploading artifact allen_cahn1d_sgd_moo_seed4-artifacts; updating run metadata
+wandb: uploading artifact allen_cahn1d_sgd_moo_seed4-artifacts
+wandb: uploading wandb-summary.json; uploading config.yaml; uploading output.log
+wandb: 
+wandb: Run history:
+wandb:           boundary_loss/eval ▁
+wandb:          boundary_loss/train ███▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂▂▂▂▁▁▁▁▁▁▁▁▂▂▂▂▁▁▁▁▁▁
+wandb:                dyn_loss/eval ▁
+wandb:               dyn_loss/train ▁▁▁▃▃▃▃▃▃▃▃▃▃▃▃▄▄███▃▂▂▂▂▁▁▄▂▂▁▁▆▆▆▅▅▅▅▄
+wandb:             hypervolume/eval ▁
+wandb:            hypervolume/train ███▇▇▇▇█▄▃▇▇▁▂▂▃▁▁▁▁▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂
+wandb:  initial_condition_loss/eval ▁
+wandb: initial_condition_loss/train ████▇▇▇▇▇▇▇▇▇▇▇▇▁▁▁▁▇▇███▆▇▇█▁▁▁▁▁▁▁▁▁▁▁
+wandb:       mo_metrics/pareto_size ▁▃▆██▇▇▇██▇▇▆▆▆▆▆▆▆▄▅▆▆▆▅▄▄▄▄▄▄▄▃▃▃▃▄▄▃▃
+wandb:           mo_metrics/spacing ▁▆▆█▆▃▅▄▇▇▇▇▇█▇▄▄▅▅▅▄▄▄▃▃▃▃▃▄▄▄▄▄▄▄▃▃▃▃▃
+wandb:                           +4 ...
+wandb: 
+wandb: Run summary:
+wandb:           boundary_loss/eval 0.03069
+wandb:          boundary_loss/train 0.03077
+wandb:                dyn_loss/eval 0.23333
+wandb:               dyn_loss/train 0.23431
+wandb:             hypervolume/eval 1.55823
+wandb:            hypervolume/train 1.55823
+wandb:  initial_condition_loss/eval 0.09898
+wandb: initial_condition_loss/train 0.09886
+wandb:       mo_metrics/pareto_size 52
+wandb:           mo_metrics/spacing 0.06714
+wandb:                           +4 ...
+wandb: 
+wandb: 🚀 View run allen_cahn1d_sgd_moo_seed4 at: https://wandb.ai/rasa_research/EvoPINNacle/runs/mevkduhm
+wandb: ⭐️ View project at: https://wandb.ai/rasa_research/EvoPINNacle
+wandb: Synced 5 W&B file(s), 0 media file(s), 11 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20260711_142436-mevkduhm/logs
+  done: residual=0.3629946857690811 time=318.58s
+Running allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed3.yaml ...
+2026-07-11 14:30:02 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed3 | Initializing wandb: project=EvoPINNacle entity=rasa_research group=allen_cahn1d_sgd_nesterov_moo name=allen_cahn1d_sgd_nesterov_moo_seed3 mode=online
+wandb: setting up run rlfi60zw
+wandb: Tracking run with wandb version 0.28.0
+wandb: Run data is saved locally in /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/wandb/run-20260711_143002-rlfi60zw
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run allen_cahn1d_sgd_nesterov_moo_seed3
+wandb: ⭐️ View project at https://wandb.ai/rasa_research/EvoPINNacle
+wandb: 🚀 View run at https://wandb.ai/rasa_research/EvoPINNacle/runs/rlfi60zw
+2026-07-11 14:30:03 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed3 | Starting run allen_cahn1d_sgd_nesterov_moo_seed3 (group=allen_cahn1d_sgd_nesterov_moo, seed=3)
+2026-07-11 14:30:03 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed3 | Log file: /mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/allen_cahn1d/moo/gd/sgd_nesterov/sgd_nesterov_seed3/run.log
+2026-07-11 14:30:03 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed3 | Problem=allen_cahn1d optimizer=sgd_nesterov mode=moo
+2026-07-11 14:30:03 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed3 | Built problem; collocation n=256
+2026-07-11 14:30:04 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed3 | Parameter dimension d=921
+2026-07-11 14:30:04 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed3 | Optimizer kwargs: {'learning_rate': 0.01, 'momentum': 0.9, 'verbose': False, 'seed': 3}
+2026-07-11 14:30:04 | INFO | evopinn.allen_cahn1d_sgd_nesterov_moo_seed3 | Budget: {'max_evals': 64000, 'max_steps': 1000, 'max_seconds': None, 'population_size': 64, 'n_steps': None, 'step_callback': None, 'mo_random_reference': None}

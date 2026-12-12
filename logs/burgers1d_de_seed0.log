@@ -1,0 +1,24 @@
+2026-07-08 18:18:58 | INFO | evopinn.burgers1d_de_seed0 | Initializing wandb: project=EvoPINN entity=rasa_research group=burgers1d_soo name=burgers1d_de_seed0 mode=online
+2026-07-08 18:19:00 | INFO | evopinn.burgers1d_de_seed0 | Starting run burgers1d_de_seed0 (group=burgers1d_soo, seed=0)
+2026-07-08 18:19:00 | INFO | evopinn.burgers1d_de_seed0 | Problem=burgers1d optimizer=de mode=soo
+2026-07-08 18:19:00 | INFO | evopinn.burgers1d_de_seed0 | Built problem with n_params pending; collocation n=256
+2026-07-08 18:19:00 | INFO | evopinn.burgers1d_de_seed0 | Parameter dimension d=921
+2026-07-08 18:19:00 | INFO | evopinn.burgers1d_de_seed0 | Budget: {'max_evals': 600, 'max_generations': 25, 'max_seconds': None, 'population_size': 24, 'n_iter': 150}
+2026-07-08 18:19:01 | INFO | evopinn.burgers1d_de_seed0 | Optimization finished: n_evals=600 wall_time_s=0.997 best_fitness=0.37750287206689537
+2026-07-08 18:19:03 | INFO | evopinn.burgers1d_de_seed0 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'de', 'seed': 0, 'group': 'burgers1d_soo', 'run_name': 'burgers1d_de_seed0', 'n_evals': 600, 'wall_time_s': 0.9973790000076406, 'mode': 'soo', 'residuals/total': 0.37750287206689537, 'residuals/dyn_loss': 0.052977575371311696, 'residuals/initial_condition': 0.26230675109229384, 'residuals/boundary_loss': 0.06221854560328984, 'best_fitness': 0.37750287206689537, 'n_params': 921, 'relative_l2': 0.8031082725247158, 'run_dir': 'C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\results\\burgers1d_de_seed0', 'log_path': 'C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\logs\\burgers1d_de_seed0.log'}
+2026-07-08 23:17:44 | INFO | evopinn.burgers1d_de_seed0 | Initializing wandb: project=EvoPINN entity=rasa_research group=burgers1d_soo name=burgers1d_de_seed0 mode=online
+2026-07-08 23:17:45 | INFO | evopinn.burgers1d_de_seed0 | Starting run burgers1d_de_seed0 (group=burgers1d_soo, seed=0)
+2026-07-08 23:17:45 | INFO | evopinn.burgers1d_de_seed0 | Problem=burgers1d optimizer=de mode=soo
+2026-07-08 23:17:45 | INFO | evopinn.burgers1d_de_seed0 | Built problem with n_params pending; collocation n=256
+2026-07-08 23:17:45 | INFO | evopinn.burgers1d_de_seed0 | Parameter dimension d=921
+2026-07-08 23:17:45 | INFO | evopinn.burgers1d_de_seed0 | Budget: {'max_evals': 3200, 'max_generations': 80, 'max_seconds': None, 'population_size': 40, 'n_iter': 1000}
+2026-07-08 23:17:47 | INFO | evopinn.burgers1d_de_seed0 | Optimization finished: n_evals=3200 wall_time_s=1.398 best_fitness=0.3235002525467506
+2026-07-08 23:17:48 | INFO | evopinn.burgers1d_de_seed0 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'de', 'seed': 0, 'group': 'burgers1d_soo', 'run_name': 'burgers1d_de_seed0', 'n_evals': 3200, 'wall_time_s': 1.3978333999984898, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'ea', 'taxonomy': 'SOO/EA', 'residuals/total': 0.3235002525467505, 'residuals/dyn_loss': 0.034186370501396175, 'residuals/initial_condition': 0.23489368592778587, 'residuals/boundary_loss': 0.054420196117568514, 'best_fitness': 0.3235002525467506, 'n_params': 921, 'relative_l2': 0.7680779954121255, 'run_dir': 'C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\results\\burgers1d_de_seed0', 'log_path': 'C:\\Users\\rasar\\Desktop\\Rasa\\EvoPINN\\logs\\burgers1d_de_seed0.log'}
+2026-07-09 10:57:54 | INFO | evopinn.burgers1d_de_seed0 | Initializing wandb: project=EvoPINN entity=rasa_research group=burgers1d_de name=burgers1d_de_seed0 mode=online
+2026-07-09 10:57:56 | INFO | evopinn.burgers1d_de_seed0 | Starting run burgers1d_de_seed0 (group=burgers1d_de, seed=0)
+2026-07-09 10:57:56 | INFO | evopinn.burgers1d_de_seed0 | Problem=burgers1d optimizer=de mode=soo
+2026-07-09 10:57:56 | INFO | evopinn.burgers1d_de_seed0 | Built problem with n_params pending; collocation n=256
+2026-07-09 10:57:56 | INFO | evopinn.burgers1d_de_seed0 | Parameter dimension d=921
+2026-07-09 10:57:56 | INFO | evopinn.burgers1d_de_seed0 | Budget: {'max_evals': 6400, 'max_steps': 100, 'max_seconds': None, 'population_size': 64, 'n_steps': 6400}
+2026-07-09 10:57:59 | INFO | evopinn.burgers1d_de_seed0 | Optimization finished: n_evals=6400 wall_time_s=2.333 best_fitness=0.2781752068464458
+2026-07-09 10:58:13 | INFO | evopinn.burgers1d_de_seed0 | Final metrics: {'problem': 'burgers1d', 'optimizer': 'de', 'seed': 0, 'group': 'burgers1d_de', 'run_name': 'burgers1d_de_seed0', 'n_evals': 6400, 'wall_time_s': 2.3333114550000573, 'mode': 'soo', 'objective': 'soo', 'paradigm': 'ea', 'taxonomy': 'SOO/EA', 'residuals/total': 0.27817520684644587, 'residuals/dyn_loss': 0.09887219396343497, 'residuals/initial_condition': 0.13157380848075959, 'residuals/boundary_loss': 0.04772920440225129, 'best_fitness': 0.2781752068464458, 'n_params': 921, 'relative_l2': 0.6750626756052516, 'run_dir': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/results/burgers1d/soo/ea/de/de_seed0', 'log_path': '/mnt/c/Users/rasar/Desktop/Rasa/EvoPINN/logs/burgers1d_de_seed0.log'}
