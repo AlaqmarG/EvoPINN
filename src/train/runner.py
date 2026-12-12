@@ -155,8 +155,6 @@ def run_experiment(
 
     wandb_defaults = {
         "enabled": True,
-        "project": "EvoPINN",
-        "entity": "rasa_research",
         "group": group,
         "name": run_name,
         "mode": wandb_mode or "online",
@@ -180,6 +178,11 @@ def run_experiment(
         wcfg.mode = wandb_mode
         if wandb_mode == "disabled":
             wcfg.enabled = False
+    if wcfg.enabled and wcfg.mode != "disabled" and not wcfg.project:
+        raise ValueError(
+            "No W&B project set: pass --wandb-project or set $WANDB_PROJECT "
+            "(or turn W&B off with --wandb-mode disabled)"
+        )
 
     resolved_config = {
         **config,

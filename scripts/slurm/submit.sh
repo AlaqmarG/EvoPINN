@@ -22,6 +22,10 @@ while [[ $# -gt 0 && $1 != -- ]]; do paths+=("$1"); shift; done
 [[ ${1:-} == -- ]] && shift
 [[ ${#paths[@]} -eq 0 ]] && paths=(configs)
 
+if [[ ${WANDB_MODE:-offline} != disabled && -z ${WANDB_PROJECT:-} ]]; then
+  echo "Set WANDB_PROJECT (and optionally WANDB_ENTITY), or WANDB_MODE=disabled."; exit 1
+fi
+
 mkdir -p logs/slurm/lists
 LIST=logs/slurm/lists/$(date +%Y%m%d-%H%M%S)_$$.txt
 find "${paths[@]}" -name '*.yaml' -not -path '*smoke*' | sort > "$LIST"

@@ -121,8 +121,6 @@ def main() -> None:
                         "optimizer": {"name": opt, "kwargs": ocfg["kwargs"]},
                         "wandb": {
                             "enabled": True,
-                            "project": "EvoPINN",
-                            "entity": "rasa_research",
                             "group": group,
                             "name": run_name,
                             "mode": "online",
@@ -159,8 +157,6 @@ def main() -> None:
                         "optimizer": {"name": opt, "kwargs": optimizer_kwargs(opt)},
                         "wandb": {
                             "enabled": True,
-                            "project": "EvoPINN",
-                            "entity": "rasa_research",
                             "group": group,
                             "name": run_name,
                             "mode": "online",
@@ -201,8 +197,6 @@ def main() -> None:
                 "optimizer": {"name": opt, "kwargs": kwargs},
                 "wandb": {
                     "enabled": True,
-                    "project": "EvoPINN",
-                    "entity": "rasa_research",
                     "group": group,
                     "name": run_name,
                     "mode": "online",

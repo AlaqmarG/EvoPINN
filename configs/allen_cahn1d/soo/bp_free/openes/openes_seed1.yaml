@@ -27,8 +27,6 @@ optimizer:
     use_antithetic_sampling: true
 wandb:
   enabled: true
-  project: EvoPINN
-  entity: rasa_research
   group: allen_cahn1d_openes
   name: allen_cahn1d_openes_seed1
   mode: online

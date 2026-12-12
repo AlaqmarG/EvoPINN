@@ -49,7 +49,6 @@ Each file sets:
 - `run_name` (e.g. `burgers1d_adam_seed0`) for W&B and logs
 - `result_subdir` — nested path under `results/`
 - `group` (e.g. `burgers1d_cmaes`) — one W&B group per problem × optimizer
-- `wandb.project: EvoPINN`, `wandb.entity: rasa_research`
 - `output_dir: results` (results root)
 
 ### Run one experiment
@@ -67,12 +66,14 @@ python -m scripts.run --config configs/burgers1d/soo/bp_free/cmaes/cmaes_seed0.y
     final front only. Load with `load_front_history(path)` or `load_final_front(run_dir)` from
     `src.metrics.front_history`.
   - `best_params.npy` (and `knee_params.npy` for MOO): flat weights of the selected network
-- W&B → [rasa_research/EvoPINN](https://wandb.ai/rasa_research/EvoPINN)
+- W&B → the project and entity you set (see below)
 
 ### W&B settings from the shell
 
-Project, entity and mode come from the config's `wandb:` section, unless overridden: a
-command-line flag beats an environment variable, which beats the config.
+There is no default project or entity: give the project (and optionally the entity; W&B
+otherwise uses your account's default) with a flag or an environment variable. A run with W&B
+on and no project stops at the start. A flag beats an environment variable, which beats a
+`wandb:` entry in the config.
 
 ```bash
 python -m scripts.run --config <file> --wandb-project MyProject --wandb-entity my-team --wandb-mode offline

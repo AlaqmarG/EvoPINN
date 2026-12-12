@@ -30,8 +30,6 @@ optimizer:
     max_velocity_rate: 0.5
 wandb:
   enabled: true
-  project: EvoPINN
-  entity: rasa_research
   group: allen_cahn1d_mopso
   name: allen_cahn1d_mopso_seed1
   mode: online

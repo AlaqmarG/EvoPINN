@@ -13,8 +13,10 @@ from typing import Any
 @dataclass
 class WandbConfig:
     enabled: bool = True
-    project: str = "EvoPINN"
-    entity: str = "rasa_research"
+    # No defaults: set in the config, with --wandb-project/--wandb-entity, or
+    # $WANDB_PROJECT/$WANDB_ENTITY. Without an entity, W&B uses the account's default.
+    project: str | None = None
+    entity: str | None = None
     group: str | None = None
     name: str | None = None
     mode: str = "online"  # online | offline | disabled
@@ -117,8 +119,8 @@ def wandb_config_from_dict(
     raw_tags = list(w.get("tags", defaults.get("tags") or []))
     return WandbConfig(
         enabled=bool(w.get("enabled", defaults.get("enabled", True))),
-        project=str(w.get("project", defaults.get("project", "EvoPINN"))),
-        entity=str(w.get("entity", defaults.get("entity", "rasa_research"))),
+        project=w.get("project") or defaults.get("project"),
+        entity=w.get("entity") or defaults.get("entity"),
         group=group,
         name=w.get("name") or defaults.get("name"),
         mode=str(w.get("mode", defaults.get("mode", "online"))),

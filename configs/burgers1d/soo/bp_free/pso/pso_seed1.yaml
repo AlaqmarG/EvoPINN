@@ -27,8 +27,6 @@ optimizer:
     social: 2.0
 wandb:
   enabled: true
-  project: EvoPINN
-  entity: rasa_research
   group: burgers1d_pso
   name: burgers1d_pso_seed1
   mode: online

@@ -24,8 +24,6 @@ optimizer:
     sigma_init: 0.1
 wandb:
   enabled: true
-  project: EvoPINN
-  entity: rasa_research
   group: burgers1d_cmaes
   name: smoke_burgers1d_cmaes_seed2
   mode: online

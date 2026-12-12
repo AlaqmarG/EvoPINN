@@ -30,8 +30,6 @@ optimizer:
     mutation_eta: 20.0
 wandb:
   enabled: true
-  project: EvoPINN
-  entity: rasa_research
   group: allen_cahn1d_nsga3
   name: allen_cahn1d_nsga3_seed1
   mode: online

@@ -28,8 +28,6 @@ optimizer:
     num_diff: 1
 wandb:
   enabled: true
-  project: EvoPINN
-  entity: rasa_research
   group: allen_cahn1d_de
   name: allen_cahn1d_de_seed0
   mode: online

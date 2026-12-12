@@ -29,8 +29,6 @@ optimizer:
     mutation_eta: 20.0
 wandb:
   enabled: true
-  project: EvoPINN
-  entity: rasa_research
   group: burgers1d_nsga2
   name: burgers1d_nsga2_seed2
   mode: online

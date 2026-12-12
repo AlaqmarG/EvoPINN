@@ -29,7 +29,7 @@ def test_resolve_wandb_group_never_empty():
 
 
 def test_wandb_config_from_dict_always_sets_group():
-    cfg = {"wandb": {"project": "EvoPINN"}}
+    cfg = {"wandb": {"project": "MyProject"}}
     wcfg = wandb_config_from_dict(
         cfg,
         defaults={},
@@ -47,7 +47,7 @@ def test_filter_wandb_tags_strips_seed_tags():
 def test_wandb_config_from_dict_strips_seed_tags():
     cfg = {
         "wandb": {
-            "project": "EvoPINN",
+            "project": "MyProject",
             "tags": ["burgers1d", "nsga2", "moo", "seed1"],
         }
     }
@@ -82,3 +82,19 @@ def test_shell_overrides_wandb_project_entity_and_mode(tmp_path, monkeypatch):
     used = yaml.safe_load(next(tmp_path.rglob("config.yaml")).read_text())["wandb"]
     assert (used["project"], used["entity"], used["mode"]) == ("from-env", "from-arg", "disabled")
     assert used["enabled"] is False
+
+
+def test_run_without_wandb_project_stops_unless_wandb_is_off(tmp_path, monkeypatch):
+    import pytest
+    import yaml
+
+    from src.train.runner import run_experiment
+
+    cfg = yaml.safe_load(open("configs/smoke/burgers1d/soo/bp/adam/adam_seed2.yaml"))
+    cfg["output_dir"] = str(tmp_path)
+    for var in ("WANDB_PROJECT", "WANDB_ENTITY", "WANDB_MODE"):
+        monkeypatch.delenv(var, raising=False)
+
+    with pytest.raises(ValueError, match="No W&B project"):
+        run_experiment(cfg, wandb_mode="offline")
+    run_experiment(cfg, wandb_mode="disabled")  # no project needed

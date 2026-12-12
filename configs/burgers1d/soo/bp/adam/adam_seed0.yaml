@@ -25,8 +25,6 @@ optimizer:
     verbose: false
 wandb:
   enabled: true
-  project: EvoPINN
-  entity: rasa_research
   group: burgers1d_adam
   name: burgers1d_adam_seed0
   mode: online
