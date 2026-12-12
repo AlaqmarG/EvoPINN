@@ -75,9 +75,18 @@ def _apply_single_solution_row(row: dict[str, Any], m: dict[str, Any]) -> None:
     row["relative_l2"] = ss.get("relative_l2", m.get("relative_l2"))
 
 
+def _moo_mask(df: pd.DataFrame, is_moo) -> pd.Series:
+    """Rows of MOO runs (MOO/EA, or MOO/GD gradient optimizers with mode == "moo")."""
+    modes = df["mode"] if "mode" in df.columns else pd.Series([None] * len(df), index=df.index)
+    return pd.Series(
+        [is_moo(str(o), mode=None if pd.isna(m) else str(m)) for o, m in zip(df["optimizer"], modes)],
+        index=df.index,
+    )
+
+
 def _enrich_knee_single_solution(df: pd.DataFrame, results_dir: Path, is_moo) -> pd.DataFrame:
     out = df.copy()
-    moo_mask = out["optimizer"].astype(str).map(lambda o: is_moo(o))
+    moo_mask = _moo_mask(out, is_moo)
     if not moo_mask.any():
         return out
     sys.path.insert(0, str(_repo_root() / "src"))
@@ -179,7 +188,7 @@ def _objective_front_from_row(row: pd.Series) -> np.ndarray | None:
 def _load_pareto_fronts(df: pd.DataFrame, results_dir: Path, is_moo) -> dict[str, np.ndarray]:
     """Load saved Pareto objective matrices keyed by run name."""
     pareto_by_run: dict[str, np.ndarray] = {}
-    moo_mask = df["optimizer"].astype(str).map(lambda o: is_moo(o))
+    moo_mask = _moo_mask(df, is_moo)
     for _, row in df[moo_mask].iterrows():
         run_dir = Path(str(row.get("run_dir") or results_dir / str(row["run"])))
         f_path = run_dir / "pareto_F.npy"
@@ -203,7 +212,7 @@ def _enrich_front_metrics(
     out = df.copy()
     pareto_by_run = _load_pareto_fronts(out, results_dir, is_moo)
 
-    moo_mask = out["optimizer"].astype(str).map(lambda o: is_moo(o))
+    moo_mask = _moo_mask(out, is_moo)
     ref_by_problem: dict[str, np.ndarray] = {}
     ref_point_by_problem: dict[str, np.ndarray] = {}
     for problem, sub in out[moo_mask].groupby("problem"):
@@ -289,13 +298,26 @@ def _problem_name(problem: str) -> str:
     return _tex_escape(problem_display_name(problem))
 
 
+def _agg_keys(df: pd.DataFrame) -> list[str]:
+    """Aggregate per taxonomy too, so SOO/GD and MOO/GD runs of one optimizer stay apart."""
+    return ["problem", "taxonomy", "optimizer"] if "taxonomy" in df.columns else ["problem", "optimizer"]
+
+
+def _method_label(row: pd.Series) -> str:
+    """Table label; MOO/GD rows get a "(MOO)" suffix to tell them from SOO/GD."""
+    label = _method_name(row["optimizer"])
+    if str(row.get("taxonomy", "")) == "MOO/GD":
+        label += " (MOO)"
+    return label
+
+
 def _aggregate_single_solution(df: pd.DataFrame) -> pd.DataFrame:
     from scripts.comparison_table import sort_aggregated_by_taxonomy
 
     if df.empty:
         return df
     agg = (
-        df.groupby(["problem", "optimizer"], as_index=False)
+        df.groupby(_agg_keys(df), as_index=False)
         .agg(
             n_seeds=("seed", "count"),
             mean_n_evals=("n_evals", "mean"),
@@ -317,7 +339,7 @@ def _aggregate_multi_solution(df: pd.DataFrame) -> pd.DataFrame:
     out = df.copy()
     out["pareto_size"] = out["pareto_size"].where(out["objective"] == "moo", 1.0)
     agg = (
-        out.groupby(["problem", "optimizer"], as_index=False)
+        out.groupby(_agg_keys(out), as_index=False)
         .agg(
             n_seeds=("seed", "count"),
             mean_pareto_size=("pareto_size", "mean"),
@@ -397,7 +419,7 @@ def write_latex_report(df: pd.DataFrame, reports_dir: Path, title: str) -> Path:
             lines.append(r"\midrule")
             for _, r in sub.iterrows():
                 lines.append(
-                    f"{_method_name(r['optimizer'])} & {int(r['n_seeds'])} & "
+                    f"{_method_label(r)} & {int(r['n_seeds'])} & "
                     f"{_fmt(r['mean_n_evals'], 0)} & "
                     f"{_fmt(r['mean_residual_total'])} & {_fmt(r['mean_relative_l2'])} & "
                     f"{_fmt(r['mean_dyn_loss'])} & {_fmt(r['mean_ic_loss'])} & "
@@ -432,7 +454,7 @@ def write_latex_report(df: pd.DataFrame, reports_dir: Path, title: str) -> Path:
             lines.append(r"\midrule")
             for _, r in sub.iterrows():
                 lines.append(
-                    f"{_method_name(r['optimizer'])} & {int(r['n_seeds'])} & "
+                    f"{_method_label(r)} & {int(r['n_seeds'])} & "
                     f"{_fmt(r['mean_pareto_size'], 1)} & {_fmt(r['mean_hypervolume'])} & "
                     f"{_fmt(r['mean_normalized_hypervolume'])} & "
                     f"{_fmt(r['mean_igd'])} & {_fmt(r['mean_spacing'])} & "

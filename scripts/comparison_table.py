@@ -9,6 +9,9 @@ PROBLEM_ORDER: tuple[str, ...] = ("burgers1d", "allen_cahn1d")
 
 OPTIMIZER_ORDER: tuple[str, ...] = (
     "adam",
+    "sgd",
+    "sgd_nesterov",
+    "lbfgs",
     "ngd",
     "ssbfgs",
     "cmaes",
@@ -24,6 +27,7 @@ OPTIMIZER_ORDER: tuple[str, ...] = (
 
 OBJECTIVE_ORDER: tuple[str, ...] = ("soo", "moo")
 PARADIGM_ORDER: tuple[str, ...] = ("gd", "ea")
+TAXONOMY_ORDER: tuple[str, ...] = ("SOO/GD", "SOO/EA", "MOO/GD", "MOO/EA")
 
 COMPARISON_COLUMN_ORDER: tuple[str, ...] = (
     "problem",
@@ -62,17 +66,21 @@ def _rank(values: tuple[str, ...], key: str) -> int:
 
 
 def dedupe_comparison_runs(df: pd.DataFrame) -> pd.DataFrame:
-    """Keep one row per (problem, optimizer, seed); prefer non-archive result dirs."""
+    """Keep one row per (problem, optimizer, mode, seed); prefer non-archive result dirs.
+
+    ``mode`` separates gradient optimizers run as SOO/GD from their MOO/GD variants.
+    """
     if df.empty:
         return df
     out = df.copy()
     out["_archive"] = out["run_dir"].astype(str).str.replace("\\", "/").str.contains("/archive/")
+    out["_mode"] = out["mode"].fillna("soo").astype(str) if "mode" in out.columns else "soo"
     out = out.sort_values(
-        ["problem", "optimizer", "seed", "_archive"],
-        ascending=[True, True, True, True],
+        ["problem", "optimizer", "_mode", "seed", "_archive"],
+        ascending=[True, True, True, True, True],
     )
-    out = out.drop_duplicates(subset=["problem", "optimizer", "seed"], keep="first")
-    return out.drop(columns=["_archive"])
+    out = out.drop_duplicates(subset=["problem", "optimizer", "_mode", "seed"], keep="first")
+    return out.drop(columns=["_archive", "_mode"])
 
 
 def sort_aggregated_by_taxonomy(df: pd.DataFrame) -> pd.DataFrame:
@@ -81,10 +89,15 @@ def sort_aggregated_by_taxonomy(df: pd.DataFrame) -> pd.DataFrame:
         return df
     out = df.copy()
     out["_problem_rank"] = out["problem"].astype(str).map(lambda p: _rank(PROBLEM_ORDER, p))
-    out["_optimizer_rank"] = out["optimizer"].astype(str).map(lambda o: _rank(OPTIMIZER_ORDER, o))
-    return out.sort_values(["_problem_rank", "_optimizer_rank"], kind="stable").drop(
-        columns=["_problem_rank", "_optimizer_rank"],
+    out["_taxonomy_rank"] = (
+        out["taxonomy"].astype(str).map(lambda t: _rank(TAXONOMY_ORDER, t))
+        if "taxonomy" in out.columns
+        else 0
     )
+    out["_optimizer_rank"] = out["optimizer"].astype(str).map(lambda o: _rank(OPTIMIZER_ORDER, o))
+    return out.sort_values(
+        ["_problem_rank", "_taxonomy_rank", "_optimizer_rank"], kind="stable"
+    ).drop(columns=["_problem_rank", "_taxonomy_rank", "_optimizer_rank"])
 
 
 def categorize_comparison_df(df: pd.DataFrame) -> pd.DataFrame:

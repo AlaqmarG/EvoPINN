@@ -219,7 +219,7 @@ def run_experiment(
         opt_kwargs = dict(cfg_opt.get("kwargs", {}))
         opt_kwargs.setdefault("seed", seed)
 
-    mode = "moo" if (is_moo(opt_name) or config.get("mode") == "moo") else str(config.get("mode", "soo"))
+    mode = "moo" if (is_moo(opt_name, mode=config.get("mode")) or config.get("mode") == "moo") else str(config.get("mode", "soo"))
     run_name = config.get("run_name") or _default_run_name(problem_name, opt_name, seed)
     group = config.get("group") or _default_group(problem_name, opt_name)
 
@@ -284,7 +284,7 @@ def run_experiment(
         elog.info("Built problem; collocation n=%s", pcfg.n_domain)
 
         fitness = PINNFitness.from_problem(problem, freeze_batch=True)
-        moo = is_moo(opt_name) or mode == "moo"
+        moo = is_moo(opt_name, mode=mode) or mode == "moo"
         if moo:
             eval_fitness: Any = fitness
         else:
@@ -299,7 +299,7 @@ def run_experiment(
         elog.info("Parameter dimension d=%s", n_params)
         opt_kwargs_logged = {k: v for k, v in opt_kwargs.items() if k != "name"}
         elog.info("Optimizer kwargs: %s", opt_kwargs_logged)
-        optimizer = create_optimizer(opt_name, **opt_kwargs_logged)
+        optimizer = create_optimizer(opt_name, mode=mode, **opt_kwargs_logged)
 
         elog.info("Budget: %s", asdict(budget))
         budget.mo_random_reference = np.asarray(random_ref_obj, dtype=float)

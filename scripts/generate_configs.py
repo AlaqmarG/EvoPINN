@@ -15,6 +15,7 @@ DEFAULT_SEEDS = (0, 1, 2)
 
 SOO_GD = ("adam", "ngd", "ssbfgs")
 SOO_EA = ("cmaes", "openes", "de", "ga", "ga_sbxpm", "pso")
+MOO_GD = ("adam", "sgd", "sgd_nesterov", "lbfgs")  # parallel weighted-sum scalarization
 MOO_EA = ("nsga2", "nsga3", "mopso")
 
 
@@ -44,7 +45,9 @@ def main() -> None:
     }
 
     soo_opts = {opt: {"kwargs": optimizer_kwargs(opt)} for opt in (*SOO_GD, *SOO_EA)}
-    moo_opts = {opt: {"kwargs": optimizer_kwargs(opt)} for opt in MOO_EA}
+    # (optimizer, paradigm); MOO/GD names get a "_moo" suffix in run names to stay
+    # distinct from the SOO/GD runs of the same optimizer.
+    moo_specs = [(opt, "gd") for opt in MOO_GD] + [(opt, "ea") for opt in MOO_EA]
 
     MAX_EVALS = 64_000
     POP_SIZE = 64
@@ -123,16 +126,17 @@ def main() -> None:
                             "group": group,
                             "name": run_name,
                             "mode": "online",
-                            "tags": [pname, opt, "soo", paradigm],
+                            "tags": [pname, opt, "soo", paradigm, f"seed{seed}"],
                         },
                     },
                 )
 
-        for opt, ocfg in moo_opts.items():
+        for opt, par in moo_specs:
+            suffix = "_moo" if par == "gd" else ""
             for seed in seeds:
-                run_name = f"{pname}_{opt}_seed{seed}"
-                rel_path = f"{pname}/moo/ea/{opt}/{opt}_seed{seed}.yaml"
-                group = f"{pname}_{opt}"
+                run_name = f"{pname}_{opt}{suffix}_seed{seed}"
+                rel_path = f"{pname}/moo/{par}/{opt}/{opt}_seed{seed}.yaml"
+                group = f"{pname}_{opt}{suffix}"
                 write_cfg(
                     rel_path,
                     {
@@ -153,7 +157,7 @@ def main() -> None:
                             "extra": pcfg["extra"],
                         },
                         "budget": budget_moo,
-                        "optimizer": {"name": opt, "kwargs": ocfg["kwargs"]},
+                        "optimizer": {"name": opt, "kwargs": optimizer_kwargs(opt)},
                         "wandb": {
                             "enabled": True,
                             "project": "EvoPINN",
@@ -161,7 +165,7 @@ def main() -> None:
                             "group": group,
                             "name": run_name,
                             "mode": "online",
-                            "tags": [pname, opt, "moo", "ea"],
+                            "tags": [pname, opt, "moo", par, f"seed{seed}"],
                         },
                     },
                 )
@@ -204,7 +208,7 @@ def main() -> None:
                     "group": group,
                     "name": run_name,
                     "mode": "online",
-                    "tags": ["smoke", "burgers1d", opt, mode, paradigm],
+                    "tags": ["smoke", "burgers1d", opt, mode, paradigm, f"seed{smoke_seed}"],
                 },
             },
         )

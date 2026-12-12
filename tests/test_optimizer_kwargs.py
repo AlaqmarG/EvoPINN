@@ -10,9 +10,9 @@ from evopinn.optimizers.soo.ea._optax_factory import build_optax_optimizer
 
 
 def test_defaults_cover_all_registered_optimizers():
-    from evopinn.optimizers import MOO_REGISTRY, SOO_REGISTRY
+    from evopinn.optimizers import MOO_GD_REGISTRY, MOO_REGISTRY, SOO_REGISTRY
 
-    registered = set(SOO_REGISTRY) | set(MOO_REGISTRY)
+    registered = set(SOO_REGISTRY) | set(MOO_REGISTRY) | set(MOO_GD_REGISTRY)
     assert registered == set(DEFAULT_OPTIMIZER_KWARGS)
 
 

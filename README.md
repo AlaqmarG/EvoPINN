@@ -6,7 +6,7 @@ JAX-first framework for training **physics-informed neural networks (PINNs)** wi
    - **GD** — gradient-based (Adam, NGD, ssBFGS)
    - **EA** — evolutionary (CMA-ES, Open-ES, DE, GA, PSO)
 2. **MOO** (multi-objective)
-   - **GD** — multi-gradient aggregation (reserved; e.g. MGDA)
+   - **GD** — parallel weighted-sum scalarization: a population of networks, each trained with Adam, SGD, SGD+Nesterov or L-BFGS on its own weighting of the loss terms (`mode: moo`; vectorized with `jax.vmap`)
    - **EA** — evolutionary MOO (NSGA-II, NSGA-III, MOPSO-CD)
 
 PDE problems and losses are defined with [jinns](https://mia_jinns.gitlab.io/jinns/index.html). Evolutionary / MOO trainers optimize a flattened neural-parameter vector through a black-box fitness API.
@@ -73,7 +73,7 @@ Report: `reports/YYYY-MM-DD/HH-MM-SS/report.tex` (with comparison CSVs in the sa
 | `src/evopinn/fitness/` | Unified `PINNFitness` (vector losses or weighted scalarization) |
 | `src/evopinn/optimizers/soo/gd/` | SOO/GD trainers (Adam, NGD, ssBFGS) |
 | `src/evopinn/optimizers/soo/ea/` | SOO/EA trainers (CMA-ES, Open-ES, DE, GA, PSO) |
-| `src/evopinn/optimizers/moo/gd/` | MOO/GD trainers (reserved, e.g. MGDA) |
+| `src/evopinn/optimizers/moo/gd/` | MOO/GD trainers (parallel weighted-sum scalarization) |
 | `src/evopinn/optimizers/moo/ea/` | MOO/EA trainers (NSGA-II, NSGA-III, MOPSO) |
 | `configs/` | YAML configs by problem / mode / paradigm |
 | `results/` | Run artifacts mirroring the config tree |

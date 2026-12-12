@@ -11,7 +11,8 @@ Paradigm = Literal["gd", "ea"]
 
 SOO_GD = frozenset({"adam", "ngd", "ssbfgs"})
 SOO_EA = frozenset({"cmaes", "openes", "de", "ga", "ga_sbxpm", "pso"})
-MOO_GD = frozenset()  # e.g. MGDA, PCGrad — reserved for future work
+# Parallel weighted-sum scalarization; the same names are SOO/GD unless mode="moo".
+MOO_GD = frozenset({"adam", "sgd", "sgd_nesterov", "lbfgs"})
 MOO_EA = frozenset({"nsga2", "nsga3", "mopso"})
 
 ALL_OPTIMIZERS = SOO_GD | SOO_EA | MOO_GD | MOO_EA
@@ -55,11 +56,16 @@ def problem_display_name(problem: str) -> str:
 def objective_type(optimizer: str, *, mode: str | None = None) -> Objective:
     """Return ``soo`` or ``moo`` for an optimizer name."""
     key = optimizer.lower().strip()
-    if key in MOO_EA | MOO_GD:
+    if key in MOO_EA:
         return "moo"
-    if key in SOO_GD | SOO_EA:
+    if key in SOO_EA:
         return "soo"
-    if mode in ("moo",):
+    # Gradient optimizers can run in either mode; an explicit mode decides.
+    if mode in ("moo", "soo"):
+        return mode
+    if key in SOO_GD:
+        return "soo"
+    if key in MOO_GD:
         return "moo"
     return "soo"
 

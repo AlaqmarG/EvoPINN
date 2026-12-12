@@ -17,6 +17,10 @@ DEFAULT_OPTIMIZER_KWARGS: dict[str, dict[str, Any]] = {
     "adam": {"learning_rate": 0.001, "verbose": False},
 
     "ngd": {"verbose": False},
+    # MOO/GD inner optimizers (adam above is shared with SOO/GD).
+    "sgd": {"learning_rate": 0.01, "verbose": False},
+    "sgd_nesterov": {"learning_rate": 0.01, "momentum": 0.9, "verbose": False},
+    "lbfgs": {"learning_rate": 1.0, "history_size": 10, "verbose": False},
 
     "ssbfgs": {"verbose": False},
 

@@ -9,6 +9,12 @@ from evopinn.optimizers.base import Budget, Optimizer, RunResult
 from evopinn.optimizers.moo.ea.mopso import MOPSOOptimizer
 from evopinn.optimizers.moo.ea.nsga2 import NSGA2Optimizer
 from evopinn.optimizers.moo.ea.nsga3 import NSGA3Optimizer
+from evopinn.optimizers.moo.gd import (
+    AdamMOOOptimizer,
+    LBFGSMOOOptimizer,
+    SGDMOOOptimizer,
+    SGDNesterovMOOOptimizer,
+)
 from evopinn.optimizers.soo.ea.cmaes import CMAESOptimizer
 from evopinn.optimizers.soo.ea.de import DEOptimizer
 from evopinn.optimizers.soo.ea.ga import GAOptimizer
@@ -48,6 +54,14 @@ MOO_REGISTRY: dict[str, type] = {
     "mopso": MOPSOOptimizer,
 }
 
+# Gradient optimizers run as parallel weighted-sum MOO when the config has ``mode: moo``.
+MOO_GD_REGISTRY: dict[str, type] = {
+    "adam": AdamMOOOptimizer,
+    "sgd": SGDMOOOptimizer,
+    "sgd_nesterov": SGDNesterovMOOOptimizer,
+    "lbfgs": LBFGSMOOOptimizer,
+}
+
 
 def _filter_kwargs(cls: type, kwargs: dict[str, Any]) -> dict[str, Any]:
     sig = inspect.signature(cls)
@@ -74,9 +88,13 @@ def _normalize_optimizer_kwargs(name: str, kwargs: dict[str, Any]) -> dict[str, 
     return out
 
 
-def create_optimizer(name: str, **kwargs: Any) -> Any:
+def create_optimizer(name: str, *, mode: str | None = None, **kwargs: Any) -> Any:
+    """Build an optimizer; ``mode="moo"`` selects the MOO/GD variant of a gradient optimizer."""
     key = name.lower().strip()
     kwargs = _normalize_optimizer_kwargs(key, kwargs)
+    if (mode or "").lower().strip() == "moo" and key in MOO_GD_REGISTRY:
+        cls = MOO_GD_REGISTRY[key]
+        return cls(**_filter_kwargs(cls, kwargs))
     if key in SOO_REGISTRY:
         cls = SOO_REGISTRY[key]
         if key in ("ngd", "ssbfgs"):
@@ -85,16 +103,21 @@ def create_optimizer(name: str, **kwargs: Any) -> Any:
     if key in MOO_REGISTRY:
         cls = MOO_REGISTRY[key]
         return cls(**_filter_kwargs(cls, kwargs))
-    known = sorted(set(SOO_REGISTRY) | set(MOO_REGISTRY))
+    known = sorted(set(SOO_REGISTRY) | set(MOO_REGISTRY) | set(MOO_GD_REGISTRY))
     raise KeyError(f"Unknown optimizer {name!r}. Known: {known}")
 
 
-def is_moo(name: str) -> bool:
-    return name.lower().strip() in MOO_REGISTRY
+def is_moo(name: str, *, mode: str | None = None) -> bool:
+    """True for MOO/EA optimizers, and for MOO/GD gradient optimizers when ``mode="moo"``."""
+    key = name.lower().strip()
+    if (mode or "").lower().strip() == "moo" and key in MOO_GD_REGISTRY:
+        return True
+    return key in MOO_REGISTRY
 
 
 __all__ = [
     "Budget",
+    "MOO_GD_REGISTRY",
     "MOO_REGISTRY",
     "MOO_EA",
     "MOO_GD",
