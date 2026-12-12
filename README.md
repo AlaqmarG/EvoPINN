@@ -19,7 +19,7 @@ install the dependencies and run everything from the repo root.
 ```bash
 python -m venv .venv
 source .venv/bin/activate          # Windows: .\.venv\Scripts\activate
-pip install -r requirements-dev.txt   # requirements.txt + pytest, ruff
+pip install -r requirements.txt
 pytest -q
 ```
 

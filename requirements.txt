@@ -1,7 +1,8 @@
-# Runtime dependencies. Lower bounds only: on Alliance clusters the wheelhouse
-# decides the exact builds, and scripts/slurm/setup_env.sh records them in
-# requirements-<cluster>.lock. Tested locally with the versions in comments.
-# jax first, so later packages reuse the wheelhouse jax/jaxlib build.
+# Dependencies: runtime first, then tests and linting. Lower bounds only: on
+# Alliance clusters the wheelhouse decides the exact builds, and
+# scripts/slurm/setup_env.sh records them in requirements-<cluster>.lock.
+# Versions tested locally are in the comments. jax comes first so later
+# packages reuse the wheelhouse jax/jaxlib build.
 jax>=0.8.1          # 0.12.1
 jaxlib>=0.8.1       # 0.12.1
 equinox>=0.13.2     # 0.13.8
@@ -15,3 +16,6 @@ matplotlib>=3.8     # 3.11.2
 pyyaml>=6.0         # 6.0.4
 tqdm>=4.66          # 4.70.1
 wandb>=0.18.0       # 0.31.3
+# Development: tests and linting
+pytest>=8.0         # 9.2.0
+ruff>=0.6           # 0.17.7
