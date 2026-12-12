@@ -68,10 +68,12 @@ python -m scripts.run --config configs/burgers1d/soo/bp_free/cmaes/cmaes_seed0.y
 - Logs → `logs/<problem>/<mode>/<paradigm>/<method>/<method>_seed<N>/run.log` (mirrors `results/`)
 - Results → `results/<problem>/<mode>/<paradigm>/<method>/<method>_seed<N>/`
   - `metrics.json`, `config.yaml` (the config as run), plots
-  - `pareto_F.npy` / `pareto_X.npy`: final front losses $(\mathcal{L}_{pde}, \mathcal{L}_{ic}, \mathcal{L}_{bc})$ and weights (one row for SOO)
-  - `pareto_history.npz`: fronts during training, every `front_snapshots.every_evals` evaluations
-    (default: a tenth of the budget) plus the final front; set `front_snapshots.weights: false` to skip
-    the weights. Load with `src.metrics.front_history.load_front_history(path)`.
+  - `pareto_history.npz`: Pareto fronts, losses $(\mathcal{L}_{pde}, \mathcal{L}_{ic}, \mathcal{L}_{bc})$
+    and weights, every `front_snapshots.every_evals` evaluations (default: a tenth of the budget)
+    plus the final front (one row for SOO). `front_snapshots.weights: false` keeps weights for the
+    final front only. Load with `load_front_history(path)` or `load_final_front(run_dir)` from
+    `src.metrics.front_history`.
+  - `best_theta.npy` (and `knee_theta.npy` for MOO): weights of the selected network
 - W&B → [rasa_research/EvoPINN](https://wandb.ai/rasa_research/EvoPINN)
 
 ### Comparison suite + LaTeX report

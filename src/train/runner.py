@@ -12,7 +12,7 @@ import jax.numpy as jnp
 import numpy as np
 import yaml
 
-from src.metrics.front_history import front_recorder_from_config
+from src.metrics.front_history import HISTORY_FILE, front_recorder_from_config
 from src.metrics.knee_solution import evaluate_knee_solution
 from src.metrics.pareto import (
     mo_front_metrics,
@@ -127,7 +127,7 @@ def _plot_objective_space_artifacts(
 ) -> None:
     """Write combined Pareto / objective-space figures when data is available.
 
-    Figures only: ``pareto_F.npy`` is saved by the runner (the final solution(s)).
+    Figures only: the runner saves the fronts (``pareto_history.npz``).
     """
     trajectory = result.extras.get("objective_trajectory") or []
     step_indices = result.extras.get("objective_trajectory_steps") or []
@@ -382,8 +382,6 @@ def run_experiment(
             mo_metrics = mo_front_metrics(F, random_ref_obj)
             metrics.update(mo_metrics)
             metrics["selected_objectives"] = metrics_knee["objectives"]
-            np.save(run_dir / "pareto_F.npy", F)
-            np.save(run_dir / "pareto_X.npy", X)
             np.save(run_dir / "knee_theta.npy", np.asarray(X[knee_idx]))
             final_X = X
         else:
@@ -401,14 +399,13 @@ def run_experiment(
             mo_metrics = mo_front_metrics(F, random_ref_obj)
             metrics.update(mo_metrics)
             metrics["selected_objectives"] = F[0].tolist()
-            np.save(run_dir / "pareto_F.npy", F)
             final_X = np.asarray(result.best_theta)[None, :]
 
-        # Pareto-front snapshots during training plus the final front (= pareto_F.npy).
+        # Fronts during training plus the final front (one row for SOO), with weights.
         budget.front_recorder.finalize(
             step=int(result.extras.get("steps") or 0), evals=int(result.n_evals), F=F, X=final_X
         )
-        budget.front_recorder.save(run_dir / "pareto_history.npz")
+        budget.front_recorder.save(run_dir / HISTORY_FILE)
 
         _plot_objective_space_artifacts(
             run_dir=run_dir,

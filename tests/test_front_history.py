@@ -58,3 +58,29 @@ def test_moo_bp_run_records_snapshots_by_evaluations(tmp_path):
     assert [(s[0], s[1]) for s in snaps] == [(0, 0), (4, 16), (8, 32)]
     for _, _, F, X in snaps:
         assert F.shape[1] == 3 and X.shape == (len(F), x0.size)
+
+
+def test_final_front_keeps_weights_when_weights_are_off(tmp_path):
+    from src.metrics.front_history import HISTORY_FILE, load_final_front
+
+    rec = FrontRecorder(every_evals=1, save_weights=False)
+    F = np.array([[1.0, 2.0, 3.0], [3.0, 2.0, 1.0]])
+    X = np.array([[0.0, 1.0], [2.0, 3.0]])
+    rec.record(step=0, evals=0, F=F, X=X)
+    rec.finalize(step=1, evals=1, F=F[:1], X=X[:1])
+    rec.save(tmp_path / HISTORY_FILE)
+
+    snaps = load_front_history(tmp_path / HISTORY_FILE)
+    assert snaps[0]["X"] is None
+    final_F, final_X = load_final_front(tmp_path)
+    np.testing.assert_array_equal(final_F, F[:1])
+    np.testing.assert_array_equal(final_X, X[:1])
+
+
+def test_load_final_front_reads_old_result_folders(tmp_path):
+    from src.metrics.front_history import load_final_front
+
+    assert load_final_front(tmp_path) is None
+    np.save(tmp_path / "pareto_F.npy", np.ones((2, 3)))
+    F, X = load_final_front(tmp_path)
+    assert F.shape == (2, 3) and X is None

@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from src.metrics.front_history import load_final_front
 from src.utils.paths import run_config_path
 
 
@@ -19,11 +20,11 @@ def recompute_knee_from_run(run_dir: Path) -> dict[str, Any] | None:
 
     from src.metrics.knee_solution import evaluate_knee_solution
 
-    f_path = run_dir / "pareto_F.npy"
-    x_path = run_dir / "pareto_X.npy"
+    front = load_final_front(run_dir)
     cfg_path = run_config_path(run_dir)
-    if not (f_path.exists() and x_path.exists() and cfg_path is not None):
+    if front is None or front[1] is None or cfg_path is None:
         return None
+    F, X = front
 
     jax.config.update("jax_enable_x64", True)
     cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
@@ -39,8 +40,8 @@ def recompute_knee_from_run(run_dir: Path) -> dict[str, Any] | None:
     return evaluate_knee_solution(
         problem,
         fitness,
-        np.load(x_path),
-        np.load(f_path),
+        X,
+        F,
     )
 
 
@@ -169,9 +170,9 @@ def _load_pareto_fronts(df: pd.DataFrame, results_dir: Path, is_moo) -> dict[str
     moo_mask = _moo_mask(df, is_moo)
     for _, row in df[moo_mask].iterrows():
         run_dir = Path(str(row.get("run_dir") or results_dir / str(row["run"])))
-        f_path = run_dir / "pareto_F.npy"
-        if f_path.exists():
-            pareto_by_run[str(row["run"])] = np.load(f_path)
+        front = load_final_front(run_dir)
+        if front is not None:
+            pareto_by_run[str(row["run"])] = front[0]
     return pareto_by_run
 
 

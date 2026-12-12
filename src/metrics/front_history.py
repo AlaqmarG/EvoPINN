@@ -11,10 +11,14 @@ to which snapshot):
 
 - ``step`` (S,), ``evals`` (S,): when each snapshot was taken
 - ``F`` (R, n_obj): non-dominated objective vectors (L_pde, L_ic, L_bc)
-- ``X`` (R, d): the matching flat network weights (absent if weights are off)
 - ``snapshot`` (R,): snapshot index of each row
+- ``has_weights`` (S,): whether a snapshot's weights were saved
+- ``X``: flat network weights of the rows of the snapshots with ``has_weights``,
+  in order. The final snapshot always has them; with ``weights: false`` it is the
+  only one.
 
-Front ``k``: ``F[snapshot == k]``; the last snapshot equals ``pareto_F.npy``.
+The last snapshot is the run's final front (one row for SOO runs). Use
+``load_front_history`` or ``load_final_front`` rather than the raw arrays.
 """
 
 from __future__ import annotations
@@ -28,6 +32,7 @@ import numpy as np
 from src.metrics.pareto import nondominated_mask
 
 DEFAULT_SNAPSHOTS = 10
+HISTORY_FILE = "pareto_history.npz"
 
 
 @dataclass
@@ -48,19 +53,23 @@ class FrontRecorder:
         while self._next_evals <= int(evals):
             self._next_evals += max(1, int(self.every_evals))
 
-    def finalize(self, *, step: int, evals: int, F: Any, X: Any = None) -> None:
-        """Add the final front, replacing a snapshot taken at the same evaluation count."""
+    def finalize(self, *, step: int, evals: int, F: Any, X: Any) -> None:
+        """Add the final front with its weights (always kept), replacing a snapshot
+        taken at the same evaluation count."""
         if self.snapshots and self.snapshots[-1][1] == int(evals):
             self.snapshots.pop()
-        self._append(step, evals, F, X)
+        self._append(step, evals, F, X, keep_weights=True)
 
-    def _append(self, step: int, evals: int, F: Any, X: Any) -> None:
+    def _append(
+        self, step: int, evals: int, F: Any, X: Any, *, keep_weights: bool | None = None
+    ) -> None:
         F = np.asarray(F, dtype=float)
         if F.ndim == 1:
             F = F.reshape(1, -1)
         mask = nondominated_mask(F)
         X_keep = None
-        if self.save_weights and X is not None:
+        keep = self.save_weights if keep_weights is None else keep_weights
+        if keep and X is not None:
             X = np.asarray(X, dtype=float)
             X_keep = (X.reshape(1, -1) if X.ndim == 1 else X)[mask]
         self.snapshots.append((int(step), int(evals), F[mask], X_keep))
@@ -76,8 +85,10 @@ class FrontRecorder:
                 [np.full(len(s[2]), k, dtype=np.int64) for k, s in enumerate(self.snapshots)]
             ),
         }
-        if self.save_weights and all(s[3] is not None for s in self.snapshots):
-            arrays["X"] = np.concatenate([s[3] for s in self.snapshots], axis=0)
+        has_weights = [s[3] is not None for s in self.snapshots]
+        arrays["has_weights"] = np.asarray(has_weights, dtype=bool)
+        if any(has_weights):
+            arrays["X"] = np.concatenate([s[3] for s in self.snapshots if s[3] is not None], axis=0)
         np.savez_compressed(path, **arrays)
 
 
@@ -102,15 +113,32 @@ def record_front_snapshot(budget: Any, *, step: int, evals: int, F: Any, X: Any 
 def load_front_history(path: str | Path) -> list[dict[str, Any]]:
     """Snapshots as a list of ``{step, evals, F, X}`` dicts (X is None if not saved)."""
     data = np.load(path)
+    has_weights = data["has_weights"] if "has_weights" in data else None
     out = []
+    x_start = 0
     for k, (step, evals) in enumerate(zip(data["step"], data["evals"])):
         rows = data["snapshot"] == k
-        out.append(
-            {
-                "step": int(step),
-                "evals": int(evals),
-                "F": data["F"][rows],
-                "X": data["X"][rows] if "X" in data else None,
-            }
-        )
+        n = int(rows.sum())
+        X = None
+        if "X" in data and (has_weights is None or bool(has_weights[k])):
+            X = data["X"][rows] if has_weights is None else data["X"][x_start : x_start + n]
+            x_start += n
+        out.append({"step": int(step), "evals": int(evals), "F": data["F"][rows], "X": X})
     return out
+
+
+def load_final_front(run_dir: str | Path) -> tuple[np.ndarray, np.ndarray | None] | None:
+    """Final front ``(F, X)`` of a run, or None if it has no saved front.
+
+    Reads ``pareto_history.npz``; older result folders used ``pareto_F.npy`` and
+    ``pareto_X.npy``.
+    """
+    run_dir = Path(run_dir)
+    history = run_dir / HISTORY_FILE
+    if history.exists():
+        final = load_front_history(history)[-1]
+        return final["F"], final["X"]
+    f_path, x_path = run_dir / "pareto_F.npy", run_dir / "pareto_X.npy"
+    if f_path.exists():
+        return np.load(f_path), (np.load(x_path) if x_path.exists() else None)
+    return None
