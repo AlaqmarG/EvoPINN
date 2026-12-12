@@ -15,7 +15,10 @@ $T$ = `budget.max_steps`:
 - **SOO/GD** trains one network on the unweighted sum of the loss terms for $N \cdot T$ steps
   (`budget.n_steps`).
 - **MOO/GD** trains $N$ networks from the same initialization for $T$ steps, each on its own
-  weighting of the loss terms.
+  weighting of the loss terms. With $M$ loss terms, the first $M$ networks get the corners
+  ($M$ on one term, 0 on the others); the rest get Dirichlet(1, …, 1) draws (seeded by the run
+  seed). All weightings sum to $M$, so the centre weighting is $(1, …, 1)$: the SOO loss, at
+  the same scale.
 
 Both use $N \cdot T$ gradient evaluations (`budget.max_evals`) and the same update rule, so
 the difference between them comes only from the population and its weightings.

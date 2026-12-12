@@ -90,12 +90,14 @@ def test_moo_gd_writes_pareto_figures(tmp_path: Path) -> None:
     assert (tmp_path / "pareto_trajectory.png").stat().st_size > 0
 
 
-def test_scalar_weights_on_simplex_with_corners_first() -> None:
+def test_scalar_weights_sum_to_n_objectives_with_corners_first() -> None:
     w = sample_scalar_weights(10, 3, seed=0)
     assert w.shape == (10, 3)
-    np.testing.assert_allclose(w.sum(axis=1), 1.0)
-    np.testing.assert_allclose(w[:3], np.eye(3))
+    # Same scale as SOO's unweighted sum, whose weights (1, 1, 1) also sum to 3.
+    np.testing.assert_allclose(w.sum(axis=1), 3.0)
+    np.testing.assert_allclose(w[:3], 3.0 * np.eye(3))
     assert np.all(w >= 0)
+    np.testing.assert_array_equal(w, sample_scalar_weights(10, 3, seed=0))
 
 
 def test_mode_selects_soo_or_moo_variant() -> None:
