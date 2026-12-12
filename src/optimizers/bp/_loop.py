@@ -23,6 +23,7 @@ import jax.numpy as jnp
 import numpy as np
 import optax
 
+from src.metrics.front_history import front_snapshot_due, record_front_snapshot
 from src.metrics.pareto import mo_front_metrics, nondominated_front, pick_min_total
 from src.optimizers.base import Budget, RunResult
 from src.optimizers.bp.weights import sample_scalar_weights
@@ -101,10 +102,15 @@ def run_weighted_gd(
     random_ref = getattr(budget, "mo_random_reference", None)
     t0 = time.perf_counter()
 
-    for _ in range(n_steps):
+    for t in range(n_steps):
         # ``objs`` are the members' objectives at the parameters before this update.
+        thetas_before = thetas
         thetas, states, objs = step(thetas, states, w_arr)
         F_step = np.asarray(objs, dtype=float)
+        if front_snapshot_due(budget, n_members * t):
+            record_front_snapshot(
+                budget, step=t, evals=n_members * t, F=F_step, X=np.asarray(thetas_before)
+            )
         front = nondominated_front(F_step) if moo else F_step
         if moo:
             fronts_per_step.append(front)

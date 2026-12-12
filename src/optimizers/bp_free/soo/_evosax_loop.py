@@ -9,6 +9,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
+from src.metrics.front_history import front_snapshot_due, record_front_snapshot
 from src.optimizers.base import Budget, RunResult
 from src.utils.viz.loss_history import (
     emit_training_step,
@@ -19,6 +20,7 @@ from src.utils.viz.objective_space import (
     DEFAULT_TRAJECTORY_STRIDE,
     build_trajectory,
     nondominated_population_objectives,
+    population_objectives,
 )
 
 
@@ -29,6 +31,19 @@ def _track_population_objectives(
 ) -> None:
     if hasattr(fitness_fn, "loss_vector"):
         fronts_per_step.append(nondominated_population_objectives(fitness_fn, population))
+
+
+def _snapshot_population(
+    budget: Budget, fitness_fn: Any, population: jnp.ndarray, *, step: int, evals: int
+) -> None:
+    if hasattr(fitness_fn, "loss_vector") and front_snapshot_due(budget, evals):
+        record_front_snapshot(
+            budget,
+            step=step,
+            evals=evals,
+            F=population_objectives(fitness_fn, population),
+            X=np.asarray(population),
+        )
 
 
 def _objective_extras(
@@ -103,7 +118,7 @@ def run_distribution_based(
 
     eval_fn = jax.jit(jax.vmap(fitness_fn))
 
-    for _ in range(n_gen):
+    for gen in range(n_gen):
         key, key_ask, key_tell = jax.random.split(key, 3)
         population, state = es.ask(key_ask, state, params)
         fitness = eval_fn(population)
@@ -113,6 +128,7 @@ def run_distribution_based(
         record_best_in_population(history, fitness_fn, population, fitness)
         emit_training_step(budget, history)
         _track_population_objectives(fitness_fn, population, fronts_per_step)
+        _snapshot_population(budget, fitness_fn, population, step=gen + 1, evals=n_evals)
         if budget.max_evals is not None and n_evals >= budget.max_evals:
             break
         if budget.max_seconds is not None and (time.perf_counter() - t0) >= budget.max_seconds:
@@ -175,8 +191,9 @@ def run_population_based(
     record_best_in_population(history, fitness_fn, population, fitness)
     emit_training_step(budget, history)
     _track_population_objectives(fitness_fn, population, fronts_per_step)
+    _snapshot_population(budget, fitness_fn, population, step=0, evals=n_evals)
 
-    for _ in range(n_gen):
+    for gen in range(n_gen):
         key, key_ask, key_tell = jax.random.split(key, 3)
         population, state = es.ask(key_ask, state, params)
         fitness = eval_fn(population)
@@ -186,6 +203,7 @@ def run_population_based(
         record_best_in_population(history, fitness_fn, population, fitness)
         emit_training_step(budget, history)
         _track_population_objectives(fitness_fn, population, fronts_per_step)
+        _snapshot_population(budget, fitness_fn, population, step=gen + 1, evals=n_evals)
         if budget.max_evals is not None and n_evals >= budget.max_evals:
             break
         if budget.max_seconds is not None and (time.perf_counter() - t0) >= budget.max_seconds:

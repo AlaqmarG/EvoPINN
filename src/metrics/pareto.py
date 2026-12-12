@@ -9,6 +9,20 @@ import jax.numpy as jnp
 import numpy as np
 
 
+def nondominated_mask(F: np.ndarray) -> np.ndarray:
+    """Boolean mask of the rows of ``F`` that no other row dominates (minimization)."""
+    F = np.asarray(F, dtype=float)
+    if F.ndim == 1:
+        F = F.reshape(1, -1)
+    keep = np.ones(len(F), dtype=bool)
+    for i, p in enumerate(F):
+        for j, q in enumerate(F):
+            if i != j and np.all(q <= p) and np.any(q < p):
+                keep[i] = False
+                break
+    return keep
+
+
 def nondominated_front(F: np.ndarray) -> np.ndarray:
     """Return non-dominated points from objective matrix ``F``."""
     F = np.asarray(F, dtype=float)
@@ -16,20 +30,7 @@ def nondominated_front(F: np.ndarray) -> np.ndarray:
         return F.reshape(0, F.shape[1] if F.ndim == 2 else 0)
     if F.ndim == 1:
         return F.reshape(1, -1)
-    keep: list[np.ndarray] = []
-    for i, p in enumerate(F):
-        dominated = False
-        for j, q in enumerate(F):
-            if i == j:
-                continue
-            if np.all(q <= p) and np.any(q < p):
-                dominated = True
-                break
-        if not dominated:
-            keep.append(p)
-    if not keep:
-        return F[:0]
-    return np.asarray(keep, dtype=float)
+    return F[nondominated_mask(F)]
 
 
 def build_reference_front(fronts: list[np.ndarray]) -> np.ndarray:

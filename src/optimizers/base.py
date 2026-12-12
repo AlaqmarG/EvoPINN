@@ -21,6 +21,8 @@ class Budget:
     n_steps: int | None = None  # SOO/BP steps (one network)
     step_callback: StepCallback | None = field(default=None, repr=False, compare=False)
     mo_random_reference: np.ndarray | None = field(default=None, repr=False, compare=False)
+    # Pareto-front snapshots during training (src.metrics.front_history.FrontRecorder).
+    front_recorder: Any = field(default=None, repr=False, compare=False)
 
     def resolved_steps(self) -> int:
         if self.max_steps is not None:

@@ -29,6 +29,7 @@ class _PymooTrainingCallback(Callback):
         self._nondominated_population_objectives = nondominated_population_objectives
 
     def notify(self, algorithm) -> None:
+        from src.metrics.front_history import front_snapshot_due, record_front_snapshot
         from src.utils.viz.loss_history import (
             append_objectives_to_history,
             append_terms_to_history,
@@ -40,9 +41,15 @@ class _PymooTrainingCallback(Callback):
         if pop_f is None:
             return
         pop_f = np.asarray(pop_f, dtype=float)
+        # Generations completed (the initial population is generation 0).
+        gen, evals = int(algorithm.n_gen) - 1, int(algorithm.evaluator.n_eval)
         if self.moo:
             if pop_f.ndim == 1:
                 pop_f = pop_f.reshape(1, -1)
+            if front_snapshot_due(self.budget, evals):
+                record_front_snapshot(
+                    self.budget, step=gen, evals=evals, F=pop_f, X=pop.get("X")
+                )
             front = self._nondominated_from_objectives(pop_f)
             self.fronts_per_step.append(front)
             scores = pop_f.sum(axis=1)
@@ -62,6 +69,16 @@ class _PymooTrainingCallback(Callback):
             pop_x = np.asarray(pop.get("X"), dtype=float)
             if pop_x.ndim == 1:
                 pop_x = pop_x.reshape(1, -1)
+            if self.fitness is not None and front_snapshot_due(self.budget, evals):
+                from src.utils.viz.objective_space import population_objectives
+
+                record_front_snapshot(
+                    self.budget,
+                    step=gen,
+                    evals=evals,
+                    F=population_objectives(self.fitness, pop_x),
+                    X=pop_x,
+                )
             self.fronts_per_step.append(
                 self._nondominated_population_objectives(self.fitness, pop_x)
             )

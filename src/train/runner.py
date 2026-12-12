@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import asdict
+from dataclasses import asdict, fields
 from pathlib import Path
 from typing import Any
 
@@ -12,6 +12,7 @@ import jax.numpy as jnp
 import numpy as np
 import yaml
 
+from src.metrics.front_history import front_recorder_from_config
 from src.metrics.knee_solution import evaluate_knee_solution
 from src.metrics.pareto import (
     mo_front_metrics,
@@ -124,7 +125,10 @@ def _plot_objective_space_artifacts(
     result: RunResult,
     highlight_idx: int | None = None,
 ) -> None:
-    """Write combined Pareto / objective-space figures when data is available."""
+    """Write combined Pareto / objective-space figures when data is available.
+
+    Figures only: ``pareto_F.npy`` is saved by the runner (the final solution(s)).
+    """
     trajectory = result.extras.get("objective_trajectory") or []
     step_indices = result.extras.get("objective_trajectory_steps") or []
 
@@ -161,7 +165,6 @@ def _plot_objective_space_artifacts(
             highlight_idx=hi,
             title=_title("Population front"),
         )
-        np.save(run_dir / "pareto_F.npy", F)
         if trajectory:
             plot_objective_trajectory(
                 trajectory,
@@ -184,7 +187,6 @@ def _plot_objective_space_artifacts(
         highlight_idx=0,
         title=_title("Objective point"),
     )
-    np.save(run_dir / "pareto_F.npy", F_hist[-1:])
     plot_objective_trajectory(
         traj,
         run_dir / "pareto_trajectory.png",
@@ -310,6 +312,9 @@ def run_experiment(
         elog.info("Budget: %s", asdict(budget))
         budget.mo_random_reference = np.asarray(random_ref_obj, dtype=float)
         budget.step_callback = lambda step, metrics: elog.log_train_step(step, metrics)
+        budget.front_recorder = front_recorder_from_config(
+            config, budget.max_evals or budget.resolved_grad_steps()
+        )
         if opt_name in ("ngd", "ssbfgs") and hasattr(optimizer, "minimize_problem"):
             key, subkey = jax.random.split(key)
             result: RunResult = optimizer.minimize_problem(problem, budget, subkey)
@@ -380,6 +385,7 @@ def run_experiment(
             np.save(run_dir / "pareto_F.npy", F)
             np.save(run_dir / "pareto_X.npy", X)
             np.save(run_dir / "knee_theta.npy", np.asarray(X[knee_idx]))
+            final_X = X
         else:
             # SOO: treat the single solution as a 1-point front in (L_pde, L_ic, L_bc).
             F = np.asarray(
@@ -396,6 +402,13 @@ def run_experiment(
             metrics.update(mo_metrics)
             metrics["selected_objectives"] = F[0].tolist()
             np.save(run_dir / "pareto_F.npy", F)
+            final_X = np.asarray(result.best_theta)[None, :]
+
+        # Pareto-front snapshots during training plus the final front (= pareto_F.npy).
+        budget.front_recorder.finalize(
+            step=int(result.extras.get("steps") or 0), evals=int(result.n_evals), F=F, X=final_X
+        )
+        budget.front_recorder.save(run_dir / "pareto_history.npz")
 
         _plot_objective_space_artifacts(
             run_dir=run_dir,
@@ -433,9 +446,9 @@ def run_experiment(
             json.dump(metrics, f, indent=2)
 
         budget_dict = {
-            k: v
-            for k, v in asdict(budget).items()
-            if k not in ("step_callback", "mo_random_reference")
+            f.name: getattr(budget, f.name)
+            for f in fields(budget)
+            if f.name not in ("step_callback", "mo_random_reference", "front_recorder")
         }
         # The config this run actually used: the YAML plus defaults, overrides and paths.
         with open(run_dir / "config.yaml", "w", encoding="utf-8") as f:
