@@ -9,10 +9,16 @@ JAX-first framework for training **physics-informed neural networks (PINNs)** wi
    - **GD** — the same four gradient optimizers, run as parallel weighted-sum scalarization: a population of networks, each on its own weighting of the loss terms (`mode: moo`; vectorized with `jax.vmap`)
    - **EA** — evolutionary MOO (NSGA-II, NSGA-III, MOPSO-CD)
 
-SOO/GD and MOO/GD share one training loop: SOO trains one network on the unweighted sum
-of the loss terms; MOO trains 64 networks on sampled weightings. Both get the same number
-of gradient evaluations, so the difference between them comes only from the population
-and its weightings.
+SOO/GD and MOO/GD share one training loop. With $N$ = `budget.population_size` and
+$T$ = `budget.max_steps`:
+
+- **SOO/GD** trains one network on the unweighted sum of the loss terms for $N \cdot T$ steps
+  (`budget.n_steps`).
+- **MOO/GD** trains $N$ networks from the same initialization for $T$ steps, each on its own
+  weighting of the loss terms.
+
+Both use $N \cdot T$ gradient evaluations (`budget.max_evals`) and the same update rule, so
+the difference between them comes only from the population and its weightings.
 
 PDE problems and losses are defined with [jinns](https://mia_jinns.gitlab.io/jinns/index.html). Evolutionary / MOO trainers optimize a flattened neural-parameter vector through a black-box fitness API.
 
