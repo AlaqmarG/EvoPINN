@@ -263,6 +263,8 @@ def run_experiment(
 
     resolved_config = {
         **config,
+        # Record the W&B mode actually used (a --wandb-mode override wins).
+        "wandb": {**(config.get("wandb") or {}), "mode": wcfg.mode, "enabled": wcfg.enabled},
         "optimizer_resolved": opt_name,
         "run_name": run_name,
         "group": group,
@@ -435,7 +437,8 @@ def run_experiment(
             for k, v in asdict(budget).items()
             if k not in ("step_callback", "mo_random_reference")
         }
-        with open(run_dir / "config_resolved.yaml", "w", encoding="utf-8") as f:
+        # The config this run actually used: the YAML plus defaults, overrides and paths.
+        with open(run_dir / "config.yaml", "w", encoding="utf-8") as f:
             yaml.safe_dump(
                 {
                     **resolved_config,

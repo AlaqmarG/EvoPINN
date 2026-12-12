@@ -10,6 +10,7 @@ from pathlib import Path
 import yaml
 
 from src.utils.configs import discover_configs, find_result_dir, resolve_config_path
+from src.utils.paths import run_config_path
 from src.utils.report.collect import collect_metrics
 from src.utils.report.latex import write_latex_report
 
@@ -81,10 +82,10 @@ def main(argv: list[str] | None = None) -> int:
         if not args.missing_only:
             return True
         cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
-        resolved_path = run_dir / "config_resolved.yaml"
-        if not resolved_path.exists():
+        used_path = run_config_path(run_dir)
+        if used_path is None:
             return True
-        old = yaml.safe_load(resolved_path.read_text(encoding="utf-8"))
+        old = yaml.safe_load(used_path.read_text(encoding="utf-8"))
         return old.get("budget") != cfg.get("budget")
 
     if args.configs:

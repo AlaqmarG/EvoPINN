@@ -10,6 +10,8 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from src.utils.paths import run_config_path
+
 
 def recompute_knee_from_run(run_dir: Path) -> dict[str, Any] | None:
     """Rebuild knee single-solution metrics from saved Pareto artifacts."""
@@ -19,8 +21,8 @@ def recompute_knee_from_run(run_dir: Path) -> dict[str, Any] | None:
 
     f_path = run_dir / "pareto_F.npy"
     x_path = run_dir / "pareto_X.npy"
-    cfg_path = run_dir / "config_resolved.yaml"
-    if not (f_path.exists() and x_path.exists() and cfg_path.exists()):
+    cfg_path = run_config_path(run_dir)
+    if not (f_path.exists() and x_path.exists() and cfg_path is not None):
         return None
 
     jax.config.update("jax_enable_x64", True)
