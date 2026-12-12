@@ -69,6 +69,19 @@ python -m scripts.run --config configs/burgers1d/soo/bp_free/cmaes/cmaes_seed0.y
   - `best_params.npy` (and `knee_params.npy` for MOO): flat weights of the selected network
 - W&B → [rasa_research/EvoPINN](https://wandb.ai/rasa_research/EvoPINN)
 
+### W&B settings from the shell
+
+Project, entity and mode come from the config's `wandb:` section, unless overridden: a
+command-line flag beats an environment variable, which beats the config.
+
+```bash
+python -m scripts.run --config <file> --wandb-project MyProject --wandb-entity my-team --wandb-mode offline
+WANDB_PROJECT=MyProject WANDB_ENTITY=my-team WANDB_MODE=disabled python -m scripts.run --config <file>
+```
+
+`--wandb-mode`/`WANDB_MODE`: `online`, `offline` (saved locally, upload later with `wandb sync`) or
+`disabled` (no W&B at all). The same variables work with `run_batch` and the Slurm scripts.
+
 ### Run several configs locally
 
 ```bash
@@ -97,7 +110,9 @@ scripts/slurm/submit.sh def-<account> configs/burgers1d/soo -- --time=6:00:00
 - Environment settings: `PY_MODULE` (`python/3.12`), `ENV_DIR` (`~/envs/evopinn`), `CUDA_MODULE`
   (empty; set it if the cluster's `jaxlib` needs a CUDA module), `WANDB_MODE` (`offline`).
 - Each job log (`logs/slurm/`) prints `jax.devices()`, so you can confirm the GPU is used.
-- Compute nodes may have no internet, so W&B runs offline. Upload from a login node afterwards:
+- W&B: set `WANDB_PROJECT`, `WANDB_ENTITY` or `WANDB_MODE` before `submit.sh`, e.g.
+  `WANDB_MODE=disabled scripts/slurm/submit.sh def-<account> configs/burgers1d`.
+- Compute nodes may have no internet, so W&B runs offline by default. Upload from a login node afterwards:
   `wandb sync wandb/offline-run-*`.
 
 ## Layout

@@ -31,7 +31,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--configs-dir", type=str, default="configs")
     parser.add_argument("--results-dir", type=str, default="results")
     parser.add_argument("--log-dir", type=str, default="logs", help="Batch summary logs (runs log to their results folder)")
-    parser.add_argument("--wandb-mode", type=str, default="online")
+    parser.add_argument("--wandb-mode", type=str, default=None, help="or $WANDB_MODE (default online)")
+    parser.add_argument("--wandb-project", type=str, default=None, help="or $WANDB_PROJECT")
+    parser.add_argument("--wandb-entity", type=str, default=None, help="or $WANDB_ENTITY")
     parser.add_argument(
         "--pattern",
         type=str,
@@ -139,6 +141,8 @@ def main(argv: list[str] | None = None) -> int:
                     cfg_path,
                     output_dir=results_dir,
                     wandb_mode=args.wandb_mode,
+                    wandb_project=args.wandb_project,
+                    wandb_entity=args.wandb_entity,
                 )
                 blog.write(json.dumps(metrics, indent=2) + "\n")
                 print(

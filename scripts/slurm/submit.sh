@@ -8,13 +8,13 @@
 #   scripts/slurm/submit.sh def-myprof
 #   scripts/slurm/submit.sh def-myprof configs/burgers1d/soo -- --time=6:00:00
 #
-# Settings (environment variables): MAX_PARALLEL (default 20), WANDB_MODE
-# (default offline), PY_MODULE, ENV_DIR, CUDA_MODULE (see run_array.sbatch).
+# Settings (environment variables): MAX_PARALLEL (default 20), WANDB_MODE (default
+# offline), WANDB_PROJECT, WANDB_ENTITY, PY_MODULE, ENV_DIR, CUDA_MODULE.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 if [[ $# -lt 1 || $1 == -* ]]; then
-  sed -n '2,13p' "$0"; exit 1
+  sed -n '2,12p' "$0"; exit 1
 fi
 ACCOUNT=$1; shift
 paths=()

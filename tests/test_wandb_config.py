@@ -65,3 +65,20 @@ def test_sanitize_wandb_config_removes_seed_fields():
     assert "seed" not in out
     assert "seed" not in out["optimizer"]["kwargs"]
     assert out["wandb"]["tags"] == ["adam"]
+
+
+def test_shell_overrides_wandb_project_entity_and_mode(tmp_path, monkeypatch):
+    import yaml
+
+    from src.train.runner import run_experiment
+
+    cfg = yaml.safe_load(open("configs/smoke/burgers1d/soo/bp/adam/adam_seed2.yaml"))
+    cfg["output_dir"] = str(tmp_path)
+    monkeypatch.setenv("WANDB_MODE", "disabled")
+    monkeypatch.setenv("WANDB_PROJECT", "from-env")
+    monkeypatch.setenv("WANDB_ENTITY", "env-entity")
+
+    run_experiment(cfg, wandb_entity="from-arg")  # an argument beats the environment
+    used = yaml.safe_load(next(tmp_path.rglob("config.yaml")).read_text())["wandb"]
+    assert (used["project"], used["entity"], used["mode"]) == ("from-env", "from-arg", "disabled")
+    assert used["enabled"] is False

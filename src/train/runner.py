@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import asdict, fields
 from pathlib import Path
 from typing import Any
@@ -50,7 +51,11 @@ def cli_run(argv: list[str] | None = None) -> int:
     parser.add_argument("--config", type=str, required=True)
     parser.add_argument("--optimizer", type=str, default=None)
     parser.add_argument("--output-dir", type=str, default=None)
-    parser.add_argument("--wandb-mode", type=str, default=None, help="online|offline|disabled")
+    parser.add_argument(
+        "--wandb-mode", type=str, default=None, help="online|offline|disabled (or $WANDB_MODE)"
+    )
+    parser.add_argument("--wandb-project", type=str, default=None, help="or $WANDB_PROJECT")
+    parser.add_argument("--wandb-entity", type=str, default=None, help="or $WANDB_ENTITY")
     parser.add_argument("--seed", type=int, default=None, help="Override config seed")
     args = parser.parse_args(argv)
     metrics = run_experiment(
@@ -58,6 +63,8 @@ def cli_run(argv: list[str] | None = None) -> int:
         optimizer_name=args.optimizer,
         output_dir=args.output_dir,
         wandb_mode=args.wandb_mode,
+        wandb_project=args.wandb_project,
+        wandb_entity=args.wandb_entity,
         seed_override=args.seed,
     )
     print(json.dumps(metrics, indent=2))
@@ -113,9 +120,12 @@ def run_experiment(
     optimizer_name: str | None = None,
     output_dir: str | Path | None = None,
     wandb_mode: str | None = None,
+    wandb_project: str | None = None,
+    wandb_entity: str | None = None,
     seed_override: int | None = None,
 ) -> dict[str, Any]:
     """Run one training experiment and write artifacts + logs."""
+    wandb_mode = wandb_mode or os.environ.get("WANDB_MODE") or None
     config_path = None if isinstance(config, dict) else str(config)
     if not isinstance(config, dict):
         config = load_config(config)
@@ -161,6 +171,9 @@ def run_experiment(
         optimizer_name=opt_name,
         run_name=run_name,
     )
+    # Shell overrides: argument, then $WANDB_PROJECT / $WANDB_ENTITY, then the config.
+    wcfg.project = wandb_project or os.environ.get("WANDB_PROJECT") or wcfg.project
+    wcfg.entity = wandb_entity or os.environ.get("WANDB_ENTITY") or wcfg.entity
     wcfg.group = wcfg.group or group
     group = wcfg.group
     if wandb_mode is not None:
@@ -171,7 +184,13 @@ def run_experiment(
     resolved_config = {
         **config,
         # Record the W&B mode actually used (a --wandb-mode override wins).
-        "wandb": {**(config.get("wandb") or {}), "mode": wcfg.mode, "enabled": wcfg.enabled},
+        "wandb": {
+            **(config.get("wandb") or {}),
+            "project": wcfg.project,
+            "entity": wcfg.entity,
+            "mode": wcfg.mode,
+            "enabled": wcfg.enabled,
+        },
         "optimizer_resolved": opt_name,
         "run_name": run_name,
         "group": group,
