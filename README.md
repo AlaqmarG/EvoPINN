@@ -1,20 +1,23 @@
 # EvoPINN
 
-JAX-first framework for training **physics-informed neural networks (PINNs)** with optimizers grouped as:
+Training **physics-informed neural networks (PINNs)** with JAX using optimizers:
 
 1. **SOO** (single-objective)
-   - **GD** — gradient-based: Adam, SGD, SGD+Nesterov, L-BFGS; plus NGD and ssBFGS (jinns) as SOO-only PINN baselines
-   - **EA** — evolutionary (CMA-ES, Open-ES, DE, GA, PSO)
+   - **BP** (backprop-based): Adam, SGD, SGD+Nesterov, L-BFGS; plus NGD and ssBFGS (jinns) as SOO-only PINN baselines
+   - **BP-free** (backprop-free): CMA-ES, Open-ES, DE, GA, PSO
 2. **MOO** (multi-objective)
-   - **GD** — the same four gradient optimizers, run as parallel weighted-sum scalarization: a population of networks, each on its own weighting of the loss terms (`mode: moo`; vectorized with `jax.vmap`)
-   - **EA** — evolutionary MOO (NSGA-II, NSGA-III, MOPSO-CD)
+   - **BP**: the same four backprop optimizers, run as parallel weighted-sum scalarization: a population of networks, each on its own weighting of the loss terms (`mode: moo`; vectorized with `jax.vmap`)
+   - **BP-free**: NSGA-II, NSGA-III, MOPSO-CD
 
-SOO/GD and MOO/GD share one training loop. With $N$ = `budget.population_size` and
+**BP** methods update the weights with gradients obtained by backpropagation; **BP-free**
+methods use loss values only.
+
+SOO/BP and MOO/BP share one training loop. With $N$ = `budget.population_size` and
 $T$ = `budget.max_steps`:
 
-- **SOO/GD** trains one network on the unweighted sum of the loss terms for $N \cdot T$ steps
+- **SOO/BP** trains one network on the unweighted sum of the loss terms for $N \cdot T$ steps
   (`budget.n_steps`).
-- **MOO/GD** trains $N$ networks from the same initialization for $T$ steps, each on its own
+- **MOO/BP** trains $N$ networks from the same initialization for $T$ steps, each on its own
   weighting of the loss terms. With $M$ loss terms, the first $M$ networks get the corners
   ($M$ on one term, 0 on the others); the rest get Dirichlet(1, …, 1) draws (seeded by the run
   seed). All weightings sum to $M$, so the centre weighting is $(1, …, 1)$: the SOO loss, at
@@ -23,12 +26,9 @@ $T$ = `budget.max_steps`:
 Both use $N \cdot T$ gradient evaluations (`budget.max_evals`) and the same update rule, so
 the difference between them comes only from the population and its weightings.
 
-PDE problems and losses are defined with [jinns](https://mia_jinns.gitlab.io/jinns/index.html). Evolutionary / MOO trainers optimize a flattened neural-parameter vector through a black-box fitness API.
+PDE problems and losses are defined with [jinns](https://mia_jinns.gitlab.io/jinns/index.html). BP-free methods optimize the flattened weight vector through a black-box objective API.
 
 ## Setup
-
-Requires **Python ≥ 3.11**. This is research code, not an installable package:
-install the dependencies and run everything from the repo root.
 
 ```bash
 python -m venv .venv
@@ -46,8 +46,9 @@ python scripts/generate_configs.py
 ```
 
 Configs are organized as `configs/<problem>/<mode>/<paradigm>/<method>/<method>_seed<N>.yaml`
-(e.g. `configs/burgers1d/soo/gd/adam/adam_seed0.yaml`). Smoke tests live under `configs/smoke/`.
-Results mirror the same layout under `results/` (e.g. `results/burgers1d/soo/gd/adam/adam_seed0/`).
+(`<mode>`: `soo` or `moo`; `<paradigm>`: `bp` or `bp_free`)
+(e.g. `configs/burgers1d/soo/bp/adam/adam_seed0.yaml`). Smoke tests live under `configs/smoke/`.
+Results mirror the same layout under `results/` (e.g. `results/burgers1d/soo/bp/adam/adam_seed0/`).
 Each file sets:
 
 - `seed` for reproducibility
@@ -60,8 +61,8 @@ Each file sets:
 ### Run one experiment
 
 ```bash
-python -m scripts.run --config configs/burgers1d/soo/gd/adam/adam_seed0.yaml
-python -m scripts.run --config configs/burgers1d/soo/ea/cmaes/cmaes_seed0.yaml --seed 0
+python -m scripts.run --config configs/burgers1d/soo/bp/adam/adam_seed0.yaml
+python -m scripts.run --config configs/burgers1d/soo/bp_free/cmaes/cmaes_seed0.yaml --seed 0
 ```
 
 - Logs → `logs/<problem>/<mode>/<paradigm>/<method>/<method>_seed<N>/run.log` (mirrors `results/`)
@@ -109,10 +110,9 @@ scripts/slurm/submit.sh def-<account> configs/burgers1d/soo -- --time=6:00:00
 | `src/problems/` | jinns-backed PDE definitions (Burgers, Allen–Cahn) |
 | `src/networks/` | PINN MLP construction and parameter flattening |
 | `src/objectives/` | `PINNObjectives`: flat weights → loss terms (vector or weighted sum) |
-| `src/optimizers/gd/` | Adam, SGD, SGD+Nesterov, L-BFGS: one weighted-sum loop for SOO/GD and MOO/GD |
-| `src/optimizers/soo/gd/` | SOO-only gradient baselines from jinns (NGD, ssBFGS) |
-| `src/optimizers/soo/ea/` | SOO/EA trainers (CMA-ES, Open-ES, DE, GA, PSO) |
-| `src/optimizers/moo/ea/` | MOO/EA trainers (NSGA-II, NSGA-III, MOPSO) |
+| `src/optimizers/bp/` | Adam, SGD, SGD+Nesterov, L-BFGS (one weighted-sum loop for SOO/BP and MOO/BP); NGD, ssBFGS (SOO only, jinns) |
+| `src/optimizers/bp_free/soo/` | SOO/BP-free: CMA-ES, Open-ES, DE, GA, PSO (evosax) |
+| `src/optimizers/bp_free/moo/` | MOO/BP-free: NSGA-II, NSGA-III, MOPSO-CD (pymoo) |
 | `src/metrics/` | Pareto front and solution-error metrics |
 | `src/train/` | Single-run driver and W&B logging |
 | `src/utils/` | Run/result paths and config discovery |

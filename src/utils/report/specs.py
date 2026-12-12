@@ -46,7 +46,7 @@ EXPERIMENT_BUDGET = {
     "max_evals": 64_000,
     "max_steps": 1_000,
     "population_size": 64,
-    "gd_steps": 64_000,
+    "soo_bp_steps": 64_000,
 }
 
 # LaTeX symbols for PINN losses (Rel.\ L_2 error metric keeps plain L_2).
@@ -98,9 +98,9 @@ def problem_setup_section(df: pd.DataFrame) -> list[str]:
             n_params_note = f" (observed $d={int(observed[0])}$ in metrics)"
     lines.append(
         rf"This yields \textbf{{{d} trainable parameters}}{n_params_note}. "
-        r"Evolutionary methods optimize the flattened weight vector "
-        r"$\theta \in \mathbb{R}^d$; gradient methods update $\theta$ by "
-        r"automatic differentiation and first-order optimizers."
+        r"Backprop-free (BP-free) methods optimize the flattened weight vector "
+        r"$\theta \in \mathbb{R}^d$ from loss values only; backprop-based (BP) "
+        r"methods update $\theta$ with gradients obtained by backpropagation."
     )
 
     lines.append(r"\subsection{Collocation and data}")
@@ -130,14 +130,17 @@ def problem_setup_section(df: pd.DataFrame) -> list[str]:
     lines.append(r"\subsection{Optimization budget and methods}")
     lines.append(
         rf"Fair comparison uses up to \textbf{{{b['max_evals']}}} function evaluations. "
-        rf"Gradient SOO (Adam, NGD, ssBFGS): \textbf{{{b['gd_steps']}}} steps. "
-        rf"EA/MOO: \textbf{{{b['max_steps']}}} generations/steps with population "
-        rf"\textbf{{{b['population_size']}}}. Methods compared: SOO/GD (Adam, NGD, "
-        r"ssBFGS), SOO/EA (CMA-ES, Open-ES, DE, GA, PSO), MOO/EA (NSGA-II, "
-        r"NSGA-III, MOPSO-CD). Each setting is run with seeds $0,1,2$."
+        rf"SOO/BP trains one network for \textbf{{{b['soo_bp_steps']}}} steps. "
+        rf"Population methods (SOO/BP-free, MOO/BP, MOO/BP-free) run "
+        rf"\textbf{{{b['max_steps']}}} steps with population "
+        rf"\textbf{{{b['population_size']}}}. Methods compared: SOO/BP (Adam, SGD, "
+        r"SGD+Nesterov, L-BFGS; NGD and ssBFGS as SOO-only baselines), SOO/BP-free "
+        r"(CMA-ES, Open-ES, DE, GA, PSO), MOO/BP (the same Adam, SGD, SGD+Nesterov and "
+        r"L-BFGS on sampled loss weightings), MOO/BP-free (NSGA-II, NSGA-III). "
+        r"Each setting is run with seeds $0,1,2$."
     )
     lines.append(
-        r"Evolutionary MOO runs use decision bounds $[-2,2]^d$; SOO EA uses the "
+        r"MOO/BP-free runs use decision bounds $[-2,2]^d$; SOO/BP-free uses the "
         r"same search box where applicable."
     )
     return lines
@@ -176,16 +179,17 @@ def training_objectives_section() -> list[str]:
 
     lines.append(r"\subsection{What optimizers minimize during training}")
     lines.append(
-        rf"\textbf{{SOO}} methods minimize one scalar over $\theta$. Gradient trainers "
-        rf"(Adam, NGD, ssBFGS) minimize ${L_TOTAL}$ by gradient descent. "
-        rf"Evolutionary SOO (CMA-ES, Open-ES, DE, GA, PSO) minimize the same sum "
-        rf"${L_SUM}$ on a fixed batch via the flattened vector~$\theta$."
+        rf"\textbf{{SOO}} methods minimize one scalar over $\theta$: "
+        rf"${L_TOTAL} = {L_SUM}$ on a fixed batch. SOO/BP methods use backpropagated "
+        rf"gradients; SOO/BP-free methods (CMA-ES, Open-ES, DE, GA, PSO) use loss "
+        rf"values only."
     )
     lines.append("")
     lines.append(
-        rf"\textbf{{MOO}} methods (NSGA-II, NSGA-III, MOPSO-CD) treat the vector "
-        rf"$\mathbf{{f}}(\theta) = {L_VECTOR}$ as three competing objectives and return "
-        r"a Pareto set (no scalarization during search)."
+        rf"\textbf{{MOO}} methods treat $\mathbf{{f}}(\theta) = {L_VECTOR}$ as three "
+        r"competing objectives and return a Pareto set. MOO/BP-free methods (NSGA-II, "
+        r"NSGA-III) search without scalarization; MOO/BP trains a population of "
+        r"networks, each on its own weighting of the three terms."
     )
 
     lines.append(r"\subsection{What the comparison tables report}")

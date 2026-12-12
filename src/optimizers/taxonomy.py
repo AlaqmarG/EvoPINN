@@ -1,4 +1,8 @@
-"""Optimizer taxonomy: SOO/MOO objective × GD/EA paradigm."""
+"""Optimizer taxonomy: SOO/MOO objective × backprop-based (BP) / backprop-free paradigm.
+
+- **BP**: updates use gradients obtained by backpropagation (Adam, SGD, L-BFGS, NGD, ...).
+- **BP-free**: updates use loss values only (evolutionary and other zeroth-order methods).
+"""
 
 from __future__ import annotations
 
@@ -7,17 +11,27 @@ from typing import Literal
 import pandas as pd
 
 Objective = Literal["soo", "moo"]
-Paradigm = Literal["gd", "ea"]
+Paradigm = Literal["bp", "bp_free"]
 
-# Gradient optimizers shared by SOO/GD and MOO/GD (one weighted-sum loop); the
+# Backprop optimizers shared by SOO/BP and MOO/BP (one weighted-sum loop); the
 # config's ``mode`` decides. NGD and ssBFGS (jinns) are SOO-only baselines.
-SHARED_GD = frozenset({"adam", "sgd", "sgd_nesterov", "lbfgs"})
-SOO_GD = SHARED_GD | {"ngd", "ssbfgs"}
-SOO_EA = frozenset({"cmaes", "openes", "de", "ga", "ga_sbxpm", "pso"})
-MOO_GD = SHARED_GD
-MOO_EA = frozenset({"nsga2", "nsga3", "mopso"})
+SHARED_BP = frozenset({"adam", "sgd", "sgd_nesterov", "lbfgs"})
+SOO_BP = SHARED_BP | {"ngd", "ssbfgs"}
+SOO_BP_FREE = frozenset({"cmaes", "openes", "de", "ga", "ga_sbxpm", "pso"})
+MOO_BP = SHARED_BP
+MOO_BP_FREE = frozenset({"nsga2", "nsga3", "mopso"})
 
-ALL_OPTIMIZERS = SOO_GD | SOO_EA | MOO_GD | MOO_EA
+ALL_OPTIMIZERS = SOO_BP | SOO_BP_FREE | MOO_BP | MOO_BP_FREE
+
+PARADIGM_LABELS: dict[str, str] = {"bp": "BP", "bp_free": "BP-free"}
+
+# Labels written by older runs and reports (GD/EA naming).
+LEGACY_TAXONOMY_LABELS: dict[str, str] = {
+    "SOO/GD": "SOO/BP",
+    "SOO/EA": "SOO/BP-free",
+    "MOO/GD": "MOO/BP",
+    "MOO/EA": "MOO/BP-free",
+}
 
 OPTIMIZER_DISPLAY_NAMES: dict[str, str] = {
     "adam": "Adam",
@@ -58,40 +72,45 @@ def problem_display_name(problem: str) -> str:
 def objective_type(optimizer: str, *, mode: str | None = None) -> Objective:
     """Return ``soo`` or ``moo`` for an optimizer name."""
     key = optimizer.lower().strip()
-    if key in MOO_EA:
+    if key in MOO_BP_FREE:
         return "moo"
-    if key in SOO_EA:
+    if key in SOO_BP_FREE:
         return "soo"
     # Gradient optimizers can run in either mode; an explicit mode decides.
     if mode in ("moo", "soo"):
         return mode
-    if key in SOO_GD:
+    if key in SOO_BP:
         return "soo"
-    if key in MOO_GD:
+    if key in MOO_BP:
         return "moo"
     return "soo"
 
 
 def paradigm(optimizer: str, *, mode: str | None = None) -> Paradigm:
-    """Return ``gd`` (gradient-based) or ``ea`` (evolutionary algorithm)."""
+    """Return ``bp`` (backprop-based) or ``bp_free`` (backprop-free)."""
     key = optimizer.lower().strip()
-    if key in SOO_GD | MOO_GD:
-        return "gd"
-    if key in SOO_EA | MOO_EA:
-        return "ea"
-    # Legacy metrics used mode="gradient" for GD single-objective runs.
+    if key in SOO_BP | MOO_BP:
+        return "bp"
+    if key in SOO_BP_FREE | MOO_BP_FREE:
+        return "bp_free"
+    # Legacy metrics used mode="gradient" for backprop single-objective runs.
     if mode == "gradient":
-        return "gd"
+        return "bp"
     if mode == "moo":
-        return "ea"
-    return "gd"
+        return "bp_free"
+    return "bp"
 
 
 def taxonomy_label(optimizer: str, *, mode: str | None = None) -> str:
-    """Human-readable class, e.g. ``SOO/GD`` or ``MOO/EA``."""
+    """Human-readable class: ``SOO/BP``, ``SOO/BP-free``, ``MOO/BP`` or ``MOO/BP-free``."""
     obj = objective_type(optimizer, mode=mode).upper()
-    par = paradigm(optimizer, mode=mode).upper()
+    par = PARADIGM_LABELS[paradigm(optimizer, mode=mode)]
     return f"{obj}/{par}"
+
+
+def canonical_taxonomy_label(label: str) -> str:
+    """Map an old ``SOO/GD``-style label to the current one; other labels pass through."""
+    return LEGACY_TAXONOMY_LABELS.get(str(label), str(label))
 
 
 def annotate_dataframe(df: pd.DataFrame) -> pd.DataFrame:

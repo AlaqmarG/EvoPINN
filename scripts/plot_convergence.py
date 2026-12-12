@@ -25,7 +25,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-TAXONOMY_ORDER = ["SOO/GD", "SOO/EA", "MOO/GD", "MOO/EA"]
+TAXONOMY_ORDER = ["SOO/BP", "SOO/BP-free", "MOO/BP", "MOO/BP-free"]
 PROBLEM_TITLES = {"burgers1d": "Burgers 1D", "allen_cahn1d": "Allen-Cahn 1D"}
 
 
@@ -48,15 +48,17 @@ def _load_taxonomy():
     return mod
 
 
-optimizer_display_name = _load_taxonomy().optimizer_display_name
+_taxonomy = _load_taxonomy()
+optimizer_display_name = _taxonomy.optimizer_display_name
+canonical_taxonomy_label = _taxonomy.canonical_taxonomy_label
 
-# MOO/GD runs were logged to a separate W&B project.
+# The first MOO/BP runs were logged to a separate W&B project.
 WANDB_PROJECTS = ("rasa_research/EvoPINN", "rasa_research/EvoPINNacle")
 # Optimizers whose results are considered invalid and must not be plotted.
 EXCLUDED_OPTIMIZERS = {"mopso"}
 # Kept in the report tables but not drawn (diverged or stopped early in most runs).
 HIDDEN_IN_PLOTS = {"ssbfgs"}
-GD_OPTIMIZERS = {"adam", "sgd", "sgd_nesterov", "lbfgs", "ngd", "ssbfgs"}
+BP_OPTIMIZERS = {"adam", "sgd", "sgd_nesterov", "lbfgs", "ngd", "ssbfgs"}
 CACHE_NAME = "convergence_history.csv"
 N_GRID = 400
 def _hold_last(v: np.ndarray) -> np.ndarray:
@@ -66,7 +68,7 @@ def _hold_last(v: np.ndarray) -> np.ndarray:
 
 METRICS = {
     # cache column: (W&B key, per-step transform). Values are as logged: the current
-    # iterate for GD, the best member of the current generation for EA.
+    # iterate for BP, the best member of the current generation for BP-free.
     "total_loss": ("total_loss/train", _hold_last),
     "nhv": ("norm_hypervolume/train", _hold_last),
 }
@@ -76,7 +78,7 @@ LOSS_TERM_KEYS = ("dyn_loss/train", "initial_condition_loss/train", "boundary_lo
 
 
 def _single_point_nhv(h: pd.DataFrame, nadir_json) -> np.ndarray | None:
-    """NHV of the logged solution, for runs that did not log it (SOO/EA).
+    """NHV of the logged solution, for runs that did not log it (SOO/BP-free).
 
     For a single point f = (L_pde, L_ic, L_bc), ``normalized_hypervolume`` reduces to
     prod_i max(0, 1 - f_i / nadir_i) with the run's nadir from ``comparison_table.csv``.
@@ -104,9 +106,9 @@ def _run_meta(r, meta: pd.DataFrame, seeds: set[int]) -> dict | None:
         seed = int(r.name.rsplit("_seed", 1)[-1])
     if cfg.get("mode") != "soo":
         return None
-    if (opt in GD_OPTIMIZERS and problem and seed in seeds and not r.name.endswith(f"_moo_seed{seed}")
+    if (opt in BP_OPTIMIZERS and problem and seed in seeds and not r.name.endswith(f"_moo_seed{seed}")
             and r.name == f"{problem}_{opt}_seed{seed}"):
-        return {"problem": problem, "taxonomy": "SOO/GD", "optimizer": opt, "seed": seed}
+        return {"problem": problem, "taxonomy": "SOO/BP", "optimizer": opt, "seed": seed}
     return None
 
 
@@ -115,6 +117,7 @@ def fetch_history(report: Path) -> pd.DataFrame:
     import wandb
 
     table = pd.read_csv(report / "comparison_table.csv")
+    table["taxonomy"] = table["taxonomy"].map(canonical_taxonomy_label)
     meta = table.drop_duplicates("run").set_index("run")
     seeds = {int(s) for s in table["seed"]}
     api = wandb.Api(timeout=120)
@@ -143,8 +146,8 @@ def fetch_history(report: Path) -> pd.DataFrame:
             nhv = _single_point_nhv(h, meta.loc[name].get("nadir_objectives"))
             if nhv is not None:
                 h[nhv_key] = nhv
-        # Evaluations per logged step: 1 for single-iterate GD, population size for
-        # population methods (EA and MOO/GD). Derived from the run's own totals.
+        # Evaluations per logged step: 1 for single-network BP, population size for
+        # population methods (BP-free and MOO/BP). Derived from the run's own totals.
         max_evals = (r.config.get("budget") or {}).get("max_evals") or h["_step"].max()
         per_step = max(1, round(max_evals / h["_step"].max()))
         evals = h["_step"].to_numpy(dtype=float) * per_step
@@ -186,7 +189,7 @@ def _seed_band(g: pd.DataFrame, col: str, grid: np.ndarray):
     if not curves:
         return None
     c = np.vstack(curves)
-    with warnings.catch_warnings():  # grid points before an EA run's first generation
+    with warnings.catch_warnings():  # grid points before a BP-free run's first generation
         warnings.simplefilter("ignore", RuntimeWarning)
         return np.nanmean(c, 0), np.nanmin(c, 0), np.nanmax(c, 0)
 
@@ -251,6 +254,7 @@ def main() -> None:
     report = args.report or latest_report(args.reports_root)
     cache = report / CACHE_NAME
     df = pd.read_csv(cache) if cache.exists() and not args.refresh else fetch_history(report)
+    df["taxonomy"] = df["taxonomy"].map(canonical_taxonomy_label)
     df = df[~df["optimizer"].isin(EXCLUDED_OPTIMIZERS | HIDDEN_IN_PLOTS)]
     print(plot_convergence(df, "total_loss", "Avg. loss", True, report))
     print(plot_convergence(df, "nhv", "Avg. NHV", False, report))

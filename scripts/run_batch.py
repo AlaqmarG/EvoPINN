@@ -97,26 +97,26 @@ def main(argv: list[str] | None = None) -> int:
     elif args.pattern:
         config_paths = sorted(configs_dir.rglob(args.pattern))
     else:
-        # Curated comparison set: gradient + representative EA + MOO on both PDEs
+        # Curated comparison set: BP, representative BP-free, and MOO on both PDEs
         names = [
-            "burgers1d/soo/gd/adam/adam_seed0.yaml",
-            "burgers1d/soo/gd/ngd/ngd_seed0.yaml",
-            "burgers1d/soo/gd/ssbfgs/ssbfgs_seed0.yaml",
-            "burgers1d/soo/ea/cmaes/cmaes_seed0.yaml",
-            "burgers1d/soo/ea/openes/openes_seed0.yaml",
-            "burgers1d/soo/ea/de/de_seed0.yaml",
-            "burgers1d/soo/ea/ga/ga_seed0.yaml",
-            "burgers1d/soo/ea/ga_sbxpm/ga_sbxpm_seed0.yaml",
-            "burgers1d/soo/ea/pso/pso_seed0.yaml",
-            "burgers1d/moo/ea/nsga2/nsga2_seed0.yaml",
-            "burgers1d/moo/ea/nsga3/nsga3_seed0.yaml",
-            "burgers1d/moo/ea/mopso/mopso_seed0.yaml",
-            "allen_cahn1d/soo/gd/adam/adam_seed0.yaml",
-            "allen_cahn1d/soo/gd/ngd/ngd_seed0.yaml",
-            "allen_cahn1d/soo/ea/cmaes/cmaes_seed0.yaml",
-            "allen_cahn1d/soo/ea/openes/openes_seed0.yaml",
-            "allen_cahn1d/moo/ea/nsga2/nsga2_seed0.yaml",
-            "allen_cahn1d/moo/ea/mopso/mopso_seed0.yaml",
+            "burgers1d/soo/bp/adam/adam_seed0.yaml",
+            "burgers1d/soo/bp/ngd/ngd_seed0.yaml",
+            "burgers1d/soo/bp/ssbfgs/ssbfgs_seed0.yaml",
+            "burgers1d/soo/bp_free/cmaes/cmaes_seed0.yaml",
+            "burgers1d/soo/bp_free/openes/openes_seed0.yaml",
+            "burgers1d/soo/bp_free/de/de_seed0.yaml",
+            "burgers1d/soo/bp_free/ga/ga_seed0.yaml",
+            "burgers1d/soo/bp_free/ga_sbxpm/ga_sbxpm_seed0.yaml",
+            "burgers1d/soo/bp_free/pso/pso_seed0.yaml",
+            "burgers1d/moo/bp_free/nsga2/nsga2_seed0.yaml",
+            "burgers1d/moo/bp_free/nsga3/nsga3_seed0.yaml",
+            "burgers1d/moo/bp_free/mopso/mopso_seed0.yaml",
+            "allen_cahn1d/soo/bp/adam/adam_seed0.yaml",
+            "allen_cahn1d/soo/bp/ngd/ngd_seed0.yaml",
+            "allen_cahn1d/soo/bp_free/cmaes/cmaes_seed0.yaml",
+            "allen_cahn1d/soo/bp_free/openes/openes_seed0.yaml",
+            "allen_cahn1d/moo/bp_free/nsga2/nsga2_seed0.yaml",
+            "allen_cahn1d/moo/bp_free/mopso/mopso_seed0.yaml",
         ]
         config_paths = [configs_dir / n for n in names]
 

@@ -9,8 +9,8 @@ jax.config.update("jax_enable_x64", True)
 
 from src.objectives import PINNObjectives
 from src.optimizers.base import Budget
-from src.optimizers.gd import AdamOptimizer
-from src.optimizers.soo.ea.cmaes import CMAESOptimizer
+from src.optimizers.bp import AdamOptimizer
+from src.optimizers.bp_free.soo.cmaes import CMAESOptimizer
 from src.problems.base import ProblemConfig, build_problem
 
 

@@ -15,10 +15,10 @@ class Budget:
     """Shared training budget for fair comparisons."""
 
     max_evals: int | None = None
-    max_steps: int | None = None  # EA/MOO evolution steps
+    max_steps: int | None = None  # steps of population methods (BP-free, MOO/BP)
     max_seconds: float | None = None
     population_size: int = 64
-    n_steps: int | None = None  # GD optimizer steps
+    n_steps: int | None = None  # SOO/BP steps (one network)
     step_callback: StepCallback | None = field(default=None, repr=False, compare=False)
     mo_random_reference: np.ndarray | None = field(default=None, repr=False, compare=False)
 

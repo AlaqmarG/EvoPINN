@@ -6,27 +6,27 @@ import inspect
 from typing import Any
 
 from src.optimizers.base import Budget, Optimizer, RunResult
-from src.optimizers.gd import (
+from src.optimizers.bp import (
     AdamOptimizer,
     LBFGSOptimizer,
     SGDNesterovOptimizer,
     SGDOptimizer,
 )
-from src.optimizers.moo.ea.mopso import MOPSOOptimizer
-from src.optimizers.moo.ea.nsga2 import NSGA2Optimizer
-from src.optimizers.moo.ea.nsga3 import NSGA3Optimizer
-from src.optimizers.soo.ea.cmaes import CMAESOptimizer
-from src.optimizers.soo.ea.de import DEOptimizer
-from src.optimizers.soo.ea.ga import GAOptimizer
-from src.optimizers.soo.ea.ga_sbxpm import GASBXPMOptimizer
-from src.optimizers.soo.ea.openes import OpenESOptimizer
-from src.optimizers.soo.ea.pso import PSOOptimizer
-from src.optimizers.soo.gd.second_order import SecondOrderOptimizer
+from src.optimizers.bp.second_order import SecondOrderOptimizer
+from src.optimizers.bp_free.moo.mopso import MOPSOOptimizer
+from src.optimizers.bp_free.moo.nsga2 import NSGA2Optimizer
+from src.optimizers.bp_free.moo.nsga3 import NSGA3Optimizer
+from src.optimizers.bp_free.soo.cmaes import CMAESOptimizer
+from src.optimizers.bp_free.soo.de import DEOptimizer
+from src.optimizers.bp_free.soo.ga import GAOptimizer
+from src.optimizers.bp_free.soo.ga_sbxpm import GASBXPMOptimizer
+from src.optimizers.bp_free.soo.openes import OpenESOptimizer
+from src.optimizers.bp_free.soo.pso import PSOOptimizer
 from src.optimizers.taxonomy import (
-    MOO_EA,
-    MOO_GD,
-    SOO_EA,
-    SOO_GD,
+    MOO_BP,
+    MOO_BP_FREE,
+    SOO_BP,
+    SOO_BP_FREE,
     annotate_dataframe,
     objective_type,
     optimizer_display_name,
@@ -36,7 +36,7 @@ from src.optimizers.taxonomy import (
 )
 
 # Gradient optimizers that run in either mode (``mode: soo`` or ``mode: moo``).
-GD_REGISTRY: dict[str, type] = {
+BP_REGISTRY: dict[str, type] = {
     "adam": AdamOptimizer,
     "sgd": SGDOptimizer,
     "sgd_nesterov": SGDNesterovOptimizer,
@@ -88,11 +88,11 @@ def _normalize_optimizer_kwargs(name: str, kwargs: dict[str, Any]) -> dict[str, 
 
 
 def create_optimizer(name: str, *, mode: str | None = None, **kwargs: Any) -> Any:
-    """Build an optimizer; for gradient optimizers ``mode`` picks SOO/GD or MOO/GD."""
+    """Build an optimizer; for gradient optimizers ``mode`` picks SOO/BP or MOO/BP."""
     key = name.lower().strip()
     kwargs = _normalize_optimizer_kwargs(key, kwargs)
-    if key in GD_REGISTRY:
-        cls = GD_REGISTRY[key]
+    if key in BP_REGISTRY:
+        cls = BP_REGISTRY[key]
         gd_mode = "moo" if (mode or "").lower().strip() == "moo" else "soo"
         return cls(**{**_filter_kwargs(cls, kwargs), "mode": gd_mode})
     if key in SOO_REGISTRY:
@@ -103,29 +103,29 @@ def create_optimizer(name: str, *, mode: str | None = None, **kwargs: Any) -> An
     if key in MOO_REGISTRY:
         cls = MOO_REGISTRY[key]
         return cls(**_filter_kwargs(cls, kwargs))
-    known = sorted(set(GD_REGISTRY) | set(SOO_REGISTRY) | set(MOO_REGISTRY))
+    known = sorted(set(BP_REGISTRY) | set(SOO_REGISTRY) | set(MOO_REGISTRY))
     raise KeyError(f"Unknown optimizer {name!r}. Known: {known}")
 
 
 def is_moo(name: str, *, mode: str | None = None) -> bool:
-    """True for MOO/EA optimizers, and for MOO/GD gradient optimizers when ``mode="moo"``."""
+    """True for MOO/BP-free optimizers, and for MOO/BP gradient optimizers when ``mode="moo"``."""
     key = name.lower().strip()
-    if (mode or "").lower().strip() == "moo" and key in GD_REGISTRY:
+    if (mode or "").lower().strip() == "moo" and key in BP_REGISTRY:
         return True
     return key in MOO_REGISTRY
 
 
 __all__ = [
     "Budget",
-    "GD_REGISTRY",
+    "BP_REGISTRY",
     "MOO_REGISTRY",
-    "MOO_EA",
-    "MOO_GD",
+    "MOO_BP_FREE",
+    "MOO_BP",
     "Optimizer",
     "RunResult",
     "SOO_REGISTRY",
-    "SOO_EA",
-    "SOO_GD",
+    "SOO_BP_FREE",
+    "SOO_BP",
     "annotate_dataframe",
     "create_optimizer",
     "is_moo",

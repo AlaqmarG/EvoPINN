@@ -5,14 +5,14 @@ from __future__ import annotations
 import pytest
 
 from src.optimizers import create_optimizer
+from src.optimizers.bp_free.soo._optax_factory import build_optax_optimizer
 from src.optimizers.defaults import DEFAULT_OPTIMIZER_KWARGS, optimizer_kwargs
-from src.optimizers.soo.ea._optax_factory import build_optax_optimizer
 
 
 def test_defaults_cover_all_registered_optimizers():
-    from src.optimizers import GD_REGISTRY, MOO_REGISTRY, SOO_REGISTRY
+    from src.optimizers import BP_REGISTRY, MOO_REGISTRY, SOO_REGISTRY
 
-    registered = set(SOO_REGISTRY) | set(MOO_REGISTRY) | set(GD_REGISTRY)
+    registered = set(SOO_REGISTRY) | set(MOO_REGISTRY) | set(BP_REGISTRY)
     assert registered == set(DEFAULT_OPTIMIZER_KWARGS)
 
 

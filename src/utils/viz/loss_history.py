@@ -75,7 +75,7 @@ def append_objectives_to_history(history: dict[str, list], objectives: np.ndarra
 
 
 def emit_history(budget: Any, history: dict[str, list]) -> None:
-    """Emit every row in ``history`` through ``budget.step_callback`` (GD post-solve)."""
+    """Emit every row in ``history`` through ``budget.step_callback`` (jinns NGD/ssBFGS post-solve)."""
     cb = getattr(budget, "step_callback", None)
     if cb is None or not history.get("total_loss"):
         return

@@ -26,8 +26,8 @@ OPTIMIZER_ORDER: tuple[str, ...] = (
 )
 
 OBJECTIVE_ORDER: tuple[str, ...] = ("soo", "moo")
-PARADIGM_ORDER: tuple[str, ...] = ("gd", "ea")
-TAXONOMY_ORDER: tuple[str, ...] = ("SOO/GD", "SOO/EA", "MOO/GD", "MOO/EA")
+PARADIGM_ORDER: tuple[str, ...] = ("bp", "bp_free")
+TAXONOMY_ORDER: tuple[str, ...] = ("SOO/BP", "SOO/BP-free", "MOO/BP", "MOO/BP-free")
 
 COMPARISON_COLUMN_ORDER: tuple[str, ...] = (
     "problem",
@@ -68,7 +68,7 @@ def _rank(values: tuple[str, ...], key: str) -> int:
 def dedupe_comparison_runs(df: pd.DataFrame) -> pd.DataFrame:
     """Keep one row per (problem, optimizer, mode, seed); prefer non-archive result dirs.
 
-    ``mode`` separates gradient optimizers run as SOO/GD from their MOO/GD variants.
+    ``mode`` separates gradient optimizers run as SOO/BP from their MOO/BP variants.
     """
     if df.empty:
         return df

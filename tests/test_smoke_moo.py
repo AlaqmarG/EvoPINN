@@ -11,7 +11,7 @@ import jax.numpy as jnp
 
 from src.objectives import PINNObjectives
 from src.optimizers.base import Budget
-from src.optimizers.moo.ea.nsga2 import NSGA2Optimizer
+from src.optimizers.bp_free.moo.nsga2 import NSGA2Optimizer
 from src.problems.base import ProblemConfig, build_problem
 
 

@@ -54,7 +54,7 @@ def _apply_single_solution_row(row: dict[str, Any], m: dict[str, Any]) -> None:
 
 
 def _moo_mask(df: pd.DataFrame, is_moo) -> pd.Series:
-    """Rows of MOO runs (MOO/EA, or MOO/GD gradient optimizers with mode == "moo")."""
+    """Rows of MOO runs (MOO/BP-free, or MOO/BP gradient optimizers with mode == "moo")."""
     modes = df["mode"] if "mode" in df.columns else pd.Series([None] * len(df), index=df.index)
     return pd.Series(
         [is_moo(str(o), mode=None if pd.isna(m) else str(m)) for o, m in zip(df["optimizer"], modes)],

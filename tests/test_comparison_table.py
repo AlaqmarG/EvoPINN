@@ -14,13 +14,13 @@ def test_dedupe_prefers_non_archive() -> None:
                 "problem": "burgers1d",
                 "optimizer": "nsga2",
                 "seed": 0,
-                "run_dir": "results/archive/burgers1d/moo/ea/nsga2/nsga2_seed0",
+                "run_dir": "results/archive/burgers1d/moo/bp_free/nsga2/nsga2_seed0",
             },
             {
                 "problem": "burgers1d",
                 "optimizer": "nsga2",
                 "seed": 0,
-                "run_dir": "results/burgers1d/moo/ea/nsga2/nsga2_seed0",
+                "run_dir": "results/burgers1d/moo/bp_free/nsga2/nsga2_seed0",
             },
         ]
     )
@@ -34,7 +34,7 @@ def test_categorize_sorts_by_taxonomy() -> None:
         [
             {
                 "run": "b_nsga2",
-                "run_dir": "results/burgers1d/moo/ea/nsga2/nsga2_seed0",
+                "run_dir": "results/burgers1d/moo/bp_free/nsga2/nsga2_seed0",
                 "problem": "burgers1d",
                 "optimizer": "nsga2",
                 "seed": 0,
@@ -43,7 +43,7 @@ def test_categorize_sorts_by_taxonomy() -> None:
             },
             {
                 "run": "b_adam",
-                "run_dir": "results/burgers1d/soo/gd/adam/adam_seed0",
+                "run_dir": "results/burgers1d/soo/bp/adam/adam_seed0",
                 "problem": "burgers1d",
                 "optimizer": "adam",
                 "seed": 0,
@@ -55,5 +55,5 @@ def test_categorize_sorts_by_taxonomy() -> None:
     out = categorize_comparison_df(df)
     assert list(out["optimizer"]) == ["adam", "nsga2"]
     assert list(out.columns[:5]) == ["problem", "objective", "paradigm", "taxonomy", "optimizer"]
-    assert out.iloc[0]["taxonomy"] == "SOO/GD"
-    assert out.iloc[1]["taxonomy"] == "MOO/EA"
+    assert out.iloc[0]["taxonomy"] == "SOO/BP"
+    assert out.iloc[1]["taxonomy"] == "MOO/BP-free"

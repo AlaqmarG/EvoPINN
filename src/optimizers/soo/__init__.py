@@ -1,1 +1,0 @@
-"""Single-objective optimizers (SOO)."""

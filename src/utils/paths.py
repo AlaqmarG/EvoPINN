@@ -7,7 +7,7 @@ from typing import Any
 
 
 def result_subdir_from_rel_path(rel_path: str | Path) -> str:
-    """``burgers1d/soo/gd/adam/adam_seed0.yaml`` → ``burgers1d/soo/gd/adam/adam_seed0``."""
+    """``burgers1d/soo/bp/adam/adam_seed0.yaml`` → ``burgers1d/soo/bp/adam/adam_seed0``."""
     return Path(rel_path).with_suffix("").as_posix()
 
 

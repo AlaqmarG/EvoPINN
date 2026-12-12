@@ -1,0 +1,45 @@
+seed: 1
+mode: soo
+run_name: burgers1d_ga_sbxpm_seed1
+group: burgers1d_ga_sbxpm
+output_dir: results
+log_dir: logs
+problem:
+  name: burgers1d
+  width: 20
+  depth: 3
+  n_domain: 256
+  n_boundary: 128
+  n_initial: 128
+  tmax: 1.0
+  extra:
+    nu: 0.003183098861837907
+budget:
+  n_steps: 64000
+  max_steps: 1000
+  population_size: 64
+  max_evals: 64000
+optimizer:
+  name: ga_sbxpm
+  kwargs:
+    sigma_init: 0.1
+    xl: -2.0
+    xu: 2.0
+    crossover_prob: 0.9
+    crossover_eta: 15.0
+    mutation_prob: 0.9
+    mutation_eta: 20.0
+wandb:
+  enabled: true
+  project: EvoPINN
+  entity: rasa_research
+  group: burgers1d_ga_sbxpm
+  name: burgers1d_ga_sbxpm_seed1
+  mode: online
+  tags:
+  - burgers1d
+  - ga_sbxpm
+  - soo
+  - bp_free
+  - seed1
+result_subdir: burgers1d/soo/bp_free/ga_sbxpm/ga_sbxpm_seed1

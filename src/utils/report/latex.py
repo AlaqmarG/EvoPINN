@@ -45,14 +45,14 @@ def _problem_name(problem: str) -> str:
 
 
 def _agg_keys(df: pd.DataFrame) -> list[str]:
-    """Aggregate per taxonomy too, so SOO/GD and MOO/GD runs of one optimizer stay apart."""
+    """Aggregate per taxonomy too, so SOO/BP and MOO/BP runs of one optimizer stay apart."""
     return ["problem", "taxonomy", "optimizer"] if "taxonomy" in df.columns else ["problem", "optimizer"]
 
 
 def _method_label(row: pd.Series) -> str:
-    """Table label; MOO/GD rows get a "(MOO)" suffix to tell them from SOO/GD."""
+    """Table label; MOO/BP rows get a "(MOO)" suffix to tell them from SOO/BP."""
     label = _method_name(row["optimizer"])
-    if str(row.get("taxonomy", "")) == "MOO/GD":
+    if str(row.get("taxonomy", "")) == "MOO/BP":
         label += " (MOO)"
     return label
 
@@ -126,8 +126,8 @@ def write_latex_report(df: pd.DataFrame, reports_dir: Path, title: str) -> Path:
     lines.append(
         "This report compares all PINN training methods in two views: a "
         "\\textbf{single-solution comparison} (one representative solution per method; "
-        "MOEAs use the Pareto member with minimum $\\mathcal{L}_{\\mathrm{total}}$) and a "
-        "\\textbf{multi-solution comparison} (Pareto-front quality metrics for MOEAs; "
+        "MOO methods use the Pareto member with minimum $\\mathcal{L}_{\\mathrm{total}}$) and a "
+        "\\textbf{multi-solution comparison} (Pareto-front quality metrics for MOO methods; "
         "SOO methods appear with $|P|=1$ and non-applicable front scores). "
         "Table entries are means over independent random seeds per method."
     )
