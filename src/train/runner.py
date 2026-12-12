@@ -320,7 +320,7 @@ def run_experiment(
         metrics_knee: dict[str, Any] | None = None
         if (moo or result.mode == "moo") and "pareto_F" in result.extras:
             F = np.asarray(result.extras["pareto_F"])
-            X = np.asarray(result.extras["pareto_X"])
+            X = np.asarray(result.extras["pareto_params"])
             knee_idx = int(pick_min_total(F))
             metrics_knee = evaluate_knee_solution(problem, fitness, X, F)
             params = _apply_theta(problem, fitness, X[knee_idx])
@@ -369,13 +369,13 @@ def run_experiment(
 
         if (moo or result.mode == "moo") and "pareto_F" in result.extras:
             F = np.asarray(result.extras["pareto_F"])
-            X = np.asarray(result.extras["pareto_X"])
+            X = np.asarray(result.extras["pareto_params"])
             metrics["single_solution"] = metrics_knee
             mo_metrics = mo_front_metrics(F, random_ref_obj)
             metrics.update(mo_metrics)
             metrics["selected_objectives"] = metrics_knee["objectives"]
             np.save(run_dir / "knee_params.npy", np.asarray(X[knee_idx]))
-            final_X = X
+            final_params = X
         else:
             # SOO: treat the single solution as a 1-point front in (L_pde, L_ic, L_bc).
             F = np.asarray(
@@ -391,11 +391,11 @@ def run_experiment(
             mo_metrics = mo_front_metrics(F, random_ref_obj)
             metrics.update(mo_metrics)
             metrics["selected_objectives"] = F[0].tolist()
-            final_X = np.asarray(result.best_theta)[None, :]
+            final_params = np.asarray(result.best_theta)[None, :]
 
         # Fronts during training plus the final front (one row for SOO), with weights.
         budget.front_recorder.finalize(
-            step=int(result.extras.get("steps") or 0), evals=int(result.n_evals), F=F, X=final_X
+            step=int(result.extras.get("steps") or 0), evals=int(result.n_evals), F=F, params=final_params
         )
         budget.front_recorder.save(run_dir / HISTORY_FILE)
 

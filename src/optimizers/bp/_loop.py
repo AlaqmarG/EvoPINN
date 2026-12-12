@@ -109,7 +109,7 @@ def run_weighted_gd(
         F_step = np.asarray(objs, dtype=float)
         if front_snapshot_due(budget, n_members * t):
             record_front_snapshot(
-                budget, step=t, evals=n_members * t, F=F_step, X=np.asarray(thetas_before)
+                budget, step=t, evals=n_members * t, F=F_step, params=np.asarray(thetas_before)
             )
         front = nondominated_front(F_step) if moo else F_step
         if moo:
@@ -140,12 +140,12 @@ def run_weighted_gd(
         )
 
     pareto_F = nondominated_front(F)
-    pareto_X = thetas_np[_match_rows(F, pareto_F)]
+    pareto_params = thetas_np[_match_rows(F, pareto_F)]
     best_idx = pick_min_total(pareto_F)
     trajectory, step_indices = build_trajectory(fronts_per_step, stride=DEFAULT_TRAJECTORY_STRIDE)
 
     return RunResult(
-        best_theta=np.asarray(pareto_X[best_idx]),
+        best_theta=np.asarray(pareto_params[best_idx]),
         best_fitness=np.asarray(pareto_F[best_idx]),
         history=history,
         n_evals=int(n_members * max(n_steps, 1)),
@@ -153,7 +153,7 @@ def run_weighted_gd(
         optimizer_name=name,
         mode="moo",
         extras={
-            "pareto_X": pareto_X,
+            "pareto_params": pareto_params,
             "pareto_F": pareto_F,
             "population_F": F,
             "population_size": n_members,

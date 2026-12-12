@@ -42,7 +42,7 @@ def _snapshot_population(
             step=step,
             evals=evals,
             F=population_objectives(fitness_fn, population),
-            X=np.asarray(population),
+            params=np.asarray(population),
         )
 
 

@@ -23,15 +23,15 @@ def test_recorder_snapshots_at_eval_multiples_and_keeps_front(tmp_path):
     F = np.array([[1.0, 1.0, 1.0], [2.0, 2.0, 2.0], [0.5, 3.0, 1.0]])  # row 1 is dominated
     X = np.arange(6, dtype=float).reshape(3, 2)
     for step, evals in enumerate([0, 4, 8, 12, 16, 20]):
-        rec.record(step=step, evals=evals, F=F, X=X)
+        rec.record(step=step, evals=evals, F=F, params=X)
     assert [s[1] for s in rec.snapshots] == [0, 12, 20]
-    rec.finalize(step=5, evals=20, F=F[:1], X=X[:1])  # replaces the snapshot at 20 evals
+    rec.finalize(step=5, evals=20, F=F[:1], params=X[:1])  # replaces the snapshot at 20 evals
     rec.save(tmp_path / "h.npz")
 
     snaps = load_front_history(tmp_path / "h.npz")
     assert [s["evals"] for s in snaps] == [0, 12, 20]
     np.testing.assert_array_equal(snaps[0]["F"], F[[0, 2]])
-    np.testing.assert_array_equal(snaps[0]["X"], X[[0, 2]])
+    np.testing.assert_array_equal(snaps[0]["params"], X[[0, 2]])
     np.testing.assert_array_equal(snaps[-1]["F"], F[:1])
 
 
@@ -66,15 +66,15 @@ def test_final_front_keeps_weights_when_weights_are_off(tmp_path):
     rec = FrontRecorder(every_evals=1, save_weights=False)
     F = np.array([[1.0, 2.0, 3.0], [3.0, 2.0, 1.0]])
     X = np.array([[0.0, 1.0], [2.0, 3.0]])
-    rec.record(step=0, evals=0, F=F, X=X)
-    rec.finalize(step=1, evals=1, F=F[:1], X=X[:1])
+    rec.record(step=0, evals=0, F=F, params=X)
+    rec.finalize(step=1, evals=1, F=F[:1], params=X[:1])
     rec.save(tmp_path / HISTORY_FILE)
 
     snaps = load_front_history(tmp_path / HISTORY_FILE)
-    assert snaps[0]["X"] is None
-    final_F, final_X = load_final_front(tmp_path)
+    assert snaps[0]["params"] is None
+    final_F, final_params = load_final_front(tmp_path)
     np.testing.assert_array_equal(final_F, F[:1])
-    np.testing.assert_array_equal(final_X, X[:1])
+    np.testing.assert_array_equal(final_params, X[:1])
 
 
 def test_load_final_front_reads_old_result_folders(tmp_path):

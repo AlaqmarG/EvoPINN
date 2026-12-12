@@ -59,7 +59,7 @@ def test_moo_bp_runs_and_returns_front(name: str) -> None:
     assert result.n_evals == 18
     assert len(result.history["total_loss"]) == 3
     F = np.asarray(result.extras["pareto_F"])
-    X = np.asarray(result.extras["pareto_X"])
+    X = np.asarray(result.extras["pareto_params"])
     assert F.ndim == 2 and F.shape[1] == 3 and len(F) >= 1
     assert X.shape == (len(F), x0.size)
     assert np.all(np.isfinite(F))

@@ -48,7 +48,7 @@ class _PymooTrainingCallback(Callback):
                 pop_f = pop_f.reshape(1, -1)
             if front_snapshot_due(self.budget, evals):
                 record_front_snapshot(
-                    self.budget, step=gen, evals=evals, F=pop_f, X=pop.get("X")
+                    self.budget, step=gen, evals=evals, F=pop_f, params=pop.get("X")
                 )
             front = self._nondominated_from_objectives(pop_f)
             self.fronts_per_step.append(front)
@@ -77,7 +77,7 @@ class _PymooTrainingCallback(Callback):
                     step=gen,
                     evals=evals,
                     F=population_objectives(self.fitness, pop_x),
-                    X=pop_x,
+                    params=pop_x,
                 )
             self.fronts_per_step.append(
                 self._nondominated_population_objectives(self.fitness, pop_x)
@@ -211,7 +211,7 @@ def run_pymoo(
         optimizer_name=name,
         mode="moo",
         extras={
-            "pareto_X": X,
+            "pareto_params": X,
             "pareto_F": F,
             "population_size": pop_size,
             "steps": n_gen,

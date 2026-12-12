@@ -17,7 +17,6 @@ from src.utils.viz.loss_history import emit_history
 
 def _ssbfgs_extra_args():
     """Extra Optax kwargs required by jinns ssBFGS / ssBroyden."""
-    import jinns
     from jinns.solver._utils import GetJinnsVariableName
 
     def callback_value_fn(params, batch, loss):

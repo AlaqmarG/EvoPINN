@@ -15,12 +15,12 @@ from src.metrics.solution_error import relative_l2_error
 def evaluate_knee_solution(
     problem: Any,
     fitness: Any,
-    pareto_X: np.ndarray,
+    pareto_params: np.ndarray,
     pareto_F: np.ndarray,
 ) -> dict[str, Any]:
     """Pick the minimum-$L_\\mathrm{total}$ point on ``pareto_F`` and evaluate residuals / $L_2$."""
     F = np.asarray(pareto_F, dtype=float)
-    X = np.asarray(pareto_X, dtype=float)
+    X = np.asarray(pareto_params, dtype=float)
     if F.ndim == 1:
         F = F.reshape(1, -1)
         X = X.reshape(1, -1)
