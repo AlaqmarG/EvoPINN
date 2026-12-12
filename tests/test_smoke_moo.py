@@ -7,7 +7,6 @@ import numpy as np
 
 jax.config.update("jax_enable_x64", True)
 
-import jax.numpy as jnp
 
 from src.objectives import PINNObjectives
 from src.optimizers.base import Budget

@@ -10,27 +10,13 @@ import jax.numpy as jnp
 import numpy as np
 
 from src.metrics.front_history import front_snapshot_due, record_front_snapshot
+from src.objectives import population_objectives
 from src.optimizers.base import Budget, RunResult
-from src.utils.viz.loss_history import (
+from src.train.history import (
     emit_training_step,
     empty_loss_history,
     record_best_in_population,
 )
-from src.utils.viz.objective_space import (
-    DEFAULT_TRAJECTORY_STRIDE,
-    build_trajectory,
-    nondominated_population_objectives,
-    population_objectives,
-)
-
-
-def _track_population_objectives(
-    fitness_fn: Any,
-    population: jnp.ndarray,
-    fronts_per_step: list[np.ndarray],
-) -> None:
-    if hasattr(fitness_fn, "loss_vector"):
-        fronts_per_step.append(nondominated_population_objectives(fitness_fn, population))
 
 
 def _snapshot_population(
@@ -44,24 +30,6 @@ def _snapshot_population(
             F=population_objectives(fitness_fn, population),
             params=np.asarray(population),
         )
-
-
-def _objective_extras(
-    fitness_fn: Any,
-    population: jnp.ndarray,
-    fronts_per_step: list[np.ndarray],
-    *,
-    stride: int = DEFAULT_TRAJECTORY_STRIDE,
-) -> dict[str, Any]:
-    if not hasattr(fitness_fn, "loss_vector") or not fronts_per_step:
-        return {}
-    trajectory, step_indices = build_trajectory(fronts_per_step, stride=stride)
-    final_front = nondominated_population_objectives(fitness_fn, population)
-    return {
-        "population_F": final_front,
-        "objective_trajectory": trajectory,
-        "objective_trajectory_steps": step_indices,
-    }
 
 
 def _best_from_state(es: Any, state: Any) -> tuple[jnp.ndarray, float]:
@@ -112,7 +80,6 @@ def run_distribution_based(
     n_gen = budget.resolved_steps()
     pop_size = budget.population_size
     history: dict[str, list] = empty_loss_history()
-    fronts_per_step: list[np.ndarray] = []
     n_evals = 0
     t0 = time.perf_counter()
 
@@ -127,7 +94,6 @@ def run_distribution_based(
         n_evals += int(population.shape[0])
         record_best_in_population(history, fitness_fn, population, fitness)
         emit_training_step(budget, history)
-        _track_population_objectives(fitness_fn, population, fronts_per_step)
         _snapshot_population(budget, fitness_fn, population, step=gen + 1, evals=n_evals)
         if budget.max_evals is not None and n_evals >= budget.max_evals:
             break
@@ -150,7 +116,6 @@ def run_distribution_based(
         extras={
             "population_size": pop_size,
             "steps": n_gen,
-            **_objective_extras(fitness_fn, population, fronts_per_step),
         },
     )
 
@@ -185,12 +150,10 @@ def run_population_based(
 
     n_gen = budget.resolved_steps()
     history: dict[str, list] = empty_loss_history()
-    fronts_per_step: list[np.ndarray] = []
     n_evals = int(pop_size)
     t0 = time.perf_counter()
     record_best_in_population(history, fitness_fn, population, fitness)
     emit_training_step(budget, history)
-    _track_population_objectives(fitness_fn, population, fronts_per_step)
     _snapshot_population(budget, fitness_fn, population, step=0, evals=n_evals)
 
     for gen in range(n_gen):
@@ -202,7 +165,6 @@ def run_population_based(
         n_evals += int(population.shape[0])
         record_best_in_population(history, fitness_fn, population, fitness)
         emit_training_step(budget, history)
-        _track_population_objectives(fitness_fn, population, fronts_per_step)
         _snapshot_population(budget, fitness_fn, population, step=gen + 1, evals=n_evals)
         if budget.max_evals is not None and n_evals >= budget.max_evals:
             break
@@ -225,6 +187,5 @@ def run_population_based(
         extras={
             "population_size": pop_size,
             "steps": n_gen,
-            **_objective_extras(fitness_fn, population, fronts_per_step),
         },
     )

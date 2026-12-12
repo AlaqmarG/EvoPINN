@@ -27,8 +27,7 @@ from src.metrics.front_history import front_snapshot_due, record_front_snapshot
 from src.metrics.pareto import mo_front_metrics, nondominated_front, pick_min_total
 from src.optimizers.base import Budget, RunResult
 from src.optimizers.bp.weights import sample_scalar_weights
-from src.utils.viz.loss_history import emit_training_step, empty_loss_history
-from src.utils.viz.objective_space import DEFAULT_TRAJECTORY_STRIDE, build_trajectory
+from src.train.history import emit_training_step, empty_loss_history
 
 
 def _match_rows(F: np.ndarray, front: np.ndarray) -> np.ndarray:
@@ -98,7 +97,6 @@ def run_weighted_gd(
     w_arr = jnp.asarray(weights, dtype=jnp.float64)
 
     history = empty_loss_history()
-    fronts_per_step: list[np.ndarray] = []
     random_ref = getattr(budget, "mo_random_reference", None)
     t0 = time.perf_counter()
 
@@ -112,8 +110,6 @@ def run_weighted_gd(
                 budget, step=t, evals=n_members * t, F=F_step, params=np.asarray(thetas_before)
             )
         front = nondominated_front(F_step) if moo else F_step
-        if moo:
-            fronts_per_step.append(front)
         best = F_step[pick_min_total(F_step)]
         history["dyn_loss"].append(float(best[0]))
         history["initial_condition"].append(float(best[1]))
@@ -142,7 +138,6 @@ def run_weighted_gd(
     pareto_F = nondominated_front(F)
     pareto_params = thetas_np[_match_rows(F, pareto_F)]
     best_idx = pick_min_total(pareto_F)
-    trajectory, step_indices = build_trajectory(fronts_per_step, stride=DEFAULT_TRAJECTORY_STRIDE)
 
     return RunResult(
         best_theta=np.asarray(pareto_params[best_idx]),
@@ -159,7 +154,5 @@ def run_weighted_gd(
             "population_size": n_members,
             "steps": n_steps,
             "scalar_weights": weights,
-            "objective_trajectory": trajectory,
-            "objective_trajectory_steps": step_indices,
         },
     )

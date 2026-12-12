@@ -155,3 +155,9 @@ class PINNObjectives:
             return float(_scalar(jnp.asarray(x)))
 
         return fn
+
+
+def population_objectives(objectives: Any, population: Any) -> np.ndarray:
+    """``(n_pop, n_obj)`` loss vectors of a population of flat weight vectors."""
+    eval_vec = jax.jit(jax.vmap(objectives.loss_vector))
+    return np.asarray(eval_vec(jnp.asarray(population)), dtype=float)

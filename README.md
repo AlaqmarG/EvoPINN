@@ -66,7 +66,7 @@ python -m scripts.run --config configs/burgers1d/soo/bp_free/cmaes/cmaes_seed0.y
 ```
 
 - Results → `results/<problem>/<mode>/<paradigm>/<method>/<method>_seed<N>/`
-  - `run.log` (text log), `metrics.json`, `config.yaml` (the config as run), plots
+  - `run.log` (text log), `metrics.json`, `config.yaml` (the config as run), `solution.png` (the trained u(t, x))
   - `pareto_history.npz`: Pareto fronts, losses $(\mathcal{L}_{pde}, \mathcal{L}_{ic}, \mathcal{L}_{bc})$
     and weights, every `front_snapshots.every_evals` evaluations (default: a tenth of the budget)
     plus the final front (one row for SOO). `front_snapshots.weights: false` keeps weights for the
@@ -123,7 +123,7 @@ scripts/slurm/submit.sh def-<account> configs/burgers1d/soo -- --time=6:00:00
 | `src/train/` | Single-run driver and W&B logging |
 | `src/utils/` | Run/result paths and config discovery |
 | `src/utils/report/` | Collect run metrics, build tables, write the LaTeX report |
-| `src/utils/viz/` | Loss curves, objective-space and solution plots |
+| `src/utils/viz/` | Solution-field plot of the trained network (the only per-run figure) |
 | `configs/` | YAML configs by problem / mode / paradigm |
 | `results/` | Run artifacts mirroring the config tree |
 | `logs/` | Slurm job output (`logs/slurm/`) and batch summaries (`logs/batch/`); each run's `run.log` is in its results folder |

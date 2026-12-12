@@ -1,46 +1,12 @@
-"""Tests for standardized loss-curve plotting."""
+"""Tests for per-step loss history and its streaming to the logger."""
 
 from __future__ import annotations
 
-from pathlib import Path
-
-import matplotlib
-
-matplotlib.use("Agg")
-
-from src.utils.viz.loss_curves import plot_loss_curves
-from src.utils.viz.loss_history import (
+from src.train.history import (
     append_objectives_to_history,
     emit_training_step,
     empty_loss_history,
 )
-
-
-def test_plot_loss_curves_uses_math_labels_and_axes(tmp_path: Path) -> None:
-    history = empty_loss_history()
-    append_objectives_to_history(history, [0.5, 0.3, 0.2])
-    append_objectives_to_history(history, [0.4, 0.25, 0.15])
-
-    out = plot_loss_curves(history, tmp_path / "loss.png", title="test")
-    assert out.exists()
-
-    import matplotlib.pyplot as plt
-
-    fig = plt.gcf()
-    if not fig.axes:
-        fig = plt.figure()
-        img = plt.imread(out)
-        _ = img
-    plt.close("all")
-
-    # Re-open saved figure metadata via reading the history keys used
-    assert all(len(history[k]) == 2 for k in history)
-    assert set(history.keys()) == {
-        "dyn_loss",
-        "initial_condition",
-        "boundary_loss",
-        "total_loss",
-    }
 
 
 def test_emit_training_step_forwards_extra_metrics() -> None:

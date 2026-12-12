@@ -1,4 +1,4 @@
-"""Shared loss-curve history keys and helpers."""
+"""Per-step loss history of a run, and streaming each step to the logger."""
 
 from __future__ import annotations
 
@@ -8,14 +8,6 @@ import jax.numpy as jnp
 import numpy as np
 
 LOSS_HISTORY_KEYS = ("dyn_loss", "initial_condition", "boundary_loss", "total_loss")
-
-LOSS_PLOT_LABELS = {
-    "dyn_loss": r"$\mathcal{L}_{\mathrm{pde}}$",
-    "initial_condition": r"$\mathcal{L}_{\mathrm{ic}}$",
-    "boundary_loss": r"$\mathcal{L}_{\mathrm{bc}}$",
-    "total_loss": r"$\mathcal{L}_{\mathrm{total}}$",
-}
-
 
 def empty_loss_history() -> dict[str, list]:
     return {k: [] for k in LOSS_HISTORY_KEYS}

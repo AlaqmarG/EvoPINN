@@ -12,7 +12,7 @@ import numpy as np
 from src.networks.params import flatten_params
 from src.optimizers.base import Budget, RunResult
 from src.problems.base import ProblemBundle
-from src.utils.viz.loss_history import emit_history
+from src.train.history import emit_history
 
 
 def _ssbfgs_extra_args():

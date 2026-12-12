@@ -14,23 +14,18 @@ class _PymooTrainingCallback(Callback):
 
     def __init__(self, budget: Any, *, fitness: Any | None = None, moo: bool = True) -> None:
         super().__init__()
-        from src.utils.viz.loss_history import empty_loss_history
-        from src.utils.viz.objective_space import (
-            nondominated_from_objectives,
-            nondominated_population_objectives,
-        )
+        from src.metrics.pareto import nondominated_front
+        from src.train.history import empty_loss_history
 
         self.budget = budget
         self.fitness = fitness
         self.moo = moo
         self.history = empty_loss_history()
-        self.fronts_per_step: list[np.ndarray] = []
-        self._nondominated_from_objectives = nondominated_from_objectives
-        self._nondominated_population_objectives = nondominated_population_objectives
+        self._nondominated_front = nondominated_front
 
     def notify(self, algorithm) -> None:
         from src.metrics.front_history import front_snapshot_due, record_front_snapshot
-        from src.utils.viz.loss_history import (
+        from src.train.history import (
             append_objectives_to_history,
             append_terms_to_history,
             emit_training_step,
@@ -50,8 +45,7 @@ class _PymooTrainingCallback(Callback):
                 record_front_snapshot(
                     self.budget, step=gen, evals=evals, F=pop_f, params=pop.get("X")
                 )
-            front = self._nondominated_from_objectives(pop_f)
-            self.fronts_per_step.append(front)
+            front = self._nondominated_front(pop_f)
             scores = pop_f.sum(axis=1)
             append_objectives_to_history(self.history, pop_f[int(np.argmin(scores))])
             mo_extra: dict[str, float] | None = None
@@ -70,7 +64,7 @@ class _PymooTrainingCallback(Callback):
             if pop_x.ndim == 1:
                 pop_x = pop_x.reshape(1, -1)
             if self.fitness is not None and front_snapshot_due(self.budget, evals):
-                from src.utils.viz.objective_space import population_objectives
+                from src.objectives import population_objectives
 
                 record_front_snapshot(
                     self.budget,
@@ -79,9 +73,6 @@ class _PymooTrainingCallback(Callback):
                     F=population_objectives(self.fitness, pop_x),
                     params=pop_x,
                 )
-            self.fronts_per_step.append(
-                self._nondominated_population_objectives(self.fitness, pop_x)
-            )
             best_idx = int(np.argmin(pop_f))
             if self.fitness is not None and hasattr(self.fitness, "evaluate_terms"):
                 append_terms_to_history(
@@ -141,10 +132,6 @@ def run_pymoo(
     from pymoo.optimize import minimize
 
     from src.optimizers.base import RunResult
-    from src.utils.viz.objective_space import (
-        DEFAULT_TRAJECTORY_STRIDE,
-        build_trajectory,
-    )
 
     n_var = int(np.asarray(x0).size)
     n_obj = int(np.asarray(fitness(np.asarray(x0))).size)
@@ -174,7 +161,7 @@ def run_pymoo(
         ("n_gen", n_gen),
         seed=seed,
         verbose=False,
-        save_history=True,
+        save_history=False,
         callback=train_cb,
     )
     wall = time.perf_counter() - t0
@@ -197,9 +184,7 @@ def run_pymoo(
     best_fitness = F[best_idx]
 
     history = train_cb.history
-    fronts_per_step = train_cb.fronts_per_step
 
-    trajectory, step_indices = build_trajectory(fronts_per_step, stride=DEFAULT_TRAJECTORY_STRIDE)
 
     n_evals = pop_size * n_gen
     return RunResult(
@@ -215,8 +200,6 @@ def run_pymoo(
             "pareto_F": F,
             "population_size": pop_size,
             "steps": n_gen,
-            "objective_trajectory": trajectory,
-            "objective_trajectory_steps": step_indices,
         },
     )
 
@@ -240,11 +223,6 @@ def run_pymoo_soo(
     from pymoo.optimize import minimize
 
     from src.optimizers.base import RunResult
-    from src.utils.viz.objective_space import (
-        DEFAULT_TRAJECTORY_STRIDE,
-        build_trajectory,
-        nondominated_population_objectives,
-    )
 
     n_var = int(np.asarray(x0).size)
     eval_np = fitness.as_numpy_fn()
@@ -282,7 +260,7 @@ def run_pymoo_soo(
         ("n_gen", n_gen),
         seed=seed,
         verbose=False,
-        save_history=True,
+        save_history=False,
         callback=train_cb,
     )
     wall = time.perf_counter() - t0
@@ -296,16 +274,6 @@ def run_pymoo_soo(
     best_fitness = float(F[best_idx])
 
     history = train_cb.history
-    fronts_per_step = train_cb.fronts_per_step
-
-    trajectory, step_indices = build_trajectory(fronts_per_step, stride=DEFAULT_TRAJECTORY_STRIDE)
-    if res.history:
-        final_population = np.asarray(res.history[-1].pop.get("X"), dtype=float)
-    else:
-        final_population = X
-    if final_population.ndim == 1:
-        final_population = final_population.reshape(1, -1)
-    population_F = nondominated_population_objectives(fitness, final_population)
 
     n_evals = pop_size * (n_gen + 1)
     return RunResult(
@@ -319,8 +287,5 @@ def run_pymoo_soo(
         extras={
             "population_size": pop_size,
             "steps": n_gen,
-            "population_F": population_F,
-            "objective_trajectory": trajectory,
-            "objective_trajectory_steps": step_indices,
         },
     )

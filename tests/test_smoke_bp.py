@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import jax
 import matplotlib
 import numpy as np
@@ -20,7 +18,6 @@ from src.optimizers.bp import AdamOptimizer
 from src.optimizers.bp.weights import sample_scalar_weights
 from src.optimizers.taxonomy import objective_type, taxonomy_label
 from src.problems.base import ProblemConfig, build_problem
-from src.train.runner import _plot_objective_space_artifacts
 from src.utils.report.tables import dedupe_comparison_runs
 
 
@@ -76,18 +73,6 @@ def test_moo_bp_members_diverge_and_improve() -> None:
     assert np.unique(np.round(F_pop, 12), axis=0).shape[0] > 1
     start_total = float(np.asarray(fit.loss_vector(x0)).sum())
     assert result.history["total_loss"][-1] < start_total
-
-
-def test_moo_bp_writes_pareto_figures(tmp_path: Path) -> None:
-    fit, x0 = _small_fitness(6)
-    result = create_optimizer("adam", mode="moo", seed=6).minimize(
-        fit, x0, Budget(max_steps=2, population_size=4, max_evals=8)
-    )
-    _plot_objective_space_artifacts(
-        run_dir=tmp_path, problem_name="burgers1d", opt_name="adam", result=result, highlight_idx=0
-    )
-    assert (tmp_path / "pareto.png").stat().st_size > 0
-    assert (tmp_path / "pareto_trajectory.png").stat().st_size > 0
 
 
 def test_scalar_weights_sum_to_n_objectives_with_corners_first() -> None:

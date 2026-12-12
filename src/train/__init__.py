@@ -1,5 +1,1 @@
-"""Training utilities."""
-
-from src.train.runner import load_config, run_experiment
-
-__all__ = ["load_config", "run_experiment"]
+"""Training: the single-run driver (runner), per-step loss history, and logging."""

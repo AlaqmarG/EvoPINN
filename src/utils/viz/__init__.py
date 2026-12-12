@@ -1,17 +1,6 @@
-"""Plotting helpers."""
+"""Per-run figure: the trained solution field u(t, x)."""
 
-from __future__ import annotations
-
-from .loss_curves import plot_loss_curves
-from .objective_space import build_trajectory, objectives_from_loss_history
-from .pareto_front import plot_objective_trajectory, plot_pareto_front
+from .plot_titles import experiment_plot_title
 from .solution import plot_solution_field
 
-__all__ = [
-    "build_trajectory",
-    "objectives_from_loss_history",
-    "plot_loss_curves",
-    "plot_objective_trajectory",
-    "plot_pareto_front",
-    "plot_solution_field",
-]
+__all__ = ["experiment_plot_title", "plot_solution_field"]

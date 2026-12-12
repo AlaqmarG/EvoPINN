@@ -34,15 +34,7 @@ from src.train.logging_utils import (
     wandb_final_metrics,
 )
 from src.utils.paths import resolve_run_dir
-from src.utils.viz.loss_curves import plot_loss_curves
-from src.utils.viz.objective_space import (
-    DEFAULT_TRAJECTORY_STRIDE,
-    build_trajectory,
-    objectives_from_loss_history,
-)
-from src.utils.viz.pareto_front import plot_objective_trajectory, plot_pareto_front
-from src.utils.viz.plot_titles import experiment_plot_title
-from src.utils.viz.solution import plot_solution_field
+from src.utils.viz import experiment_plot_title, plot_solution_field
 
 
 def load_config(path: str | Path) -> dict[str, Any]:
@@ -113,86 +105,6 @@ def _default_group(problem_name: str, optimizer_name: str) -> str:
 
 def _default_run_name(problem_name: str, opt_name: str, seed: int) -> str:
     return f"{problem_name}_{opt_name}_seed{seed}"
-
-
-def _plot_objective_space_artifacts(
-    *,
-    run_dir: Path,
-    problem_name: str,
-    opt_name: str,
-    result: RunResult,
-    highlight_idx: int | None = None,
-) -> None:
-    """Write combined Pareto / objective-space figures when data is available.
-
-    Figures only: the runner saves the fronts (``pareto_history.npz``).
-    """
-    trajectory = result.extras.get("objective_trajectory") or []
-    step_indices = result.extras.get("objective_trajectory_steps") or []
-
-    def _title(suffix: str) -> str:
-        return experiment_plot_title(problem_name, opt_name, suffix)
-
-    if "pareto_F" in result.extras:
-        F = np.asarray(result.extras["pareto_F"])
-        plot_pareto_front(
-            F,
-            run_dir / "pareto.png",
-            highlight_idx=highlight_idx,
-            title=_title("Pareto front"),
-        )
-        if trajectory:
-            plot_objective_trajectory(
-                trajectory,
-                run_dir / "pareto_trajectory.png",
-                step_indices=step_indices,
-                highlight_idx=highlight_idx,
-                final_front=F,
-                title=_title("Pareto trajectory"),
-            )
-        return
-
-    if "population_F" in result.extras:
-        F = np.asarray(result.extras["population_F"])
-        hi = highlight_idx
-        if hi is None and F.shape[0] > 0:
-            hi = pick_min_total(F)
-        plot_pareto_front(
-            F,
-            run_dir / "pareto.png",
-            highlight_idx=hi,
-            title=_title("Population front"),
-        )
-        if trajectory:
-            plot_objective_trajectory(
-                trajectory,
-                run_dir / "pareto_trajectory.png",
-                step_indices=step_indices,
-                highlight_idx=hi,
-                final_front=F,
-                title=_title("Population trajectory"),
-            )
-        return
-
-    F_hist = objectives_from_loss_history(result.history)
-    if F_hist.size == 0:
-        return
-    point_trajectory = [F_hist[i : i + 1] for i in range(F_hist.shape[0])]
-    traj, steps = build_trajectory(point_trajectory, stride=DEFAULT_TRAJECTORY_STRIDE)
-    plot_pareto_front(
-        F_hist[-1:],
-        run_dir / "pareto.png",
-        highlight_idx=0,
-        title=_title("Objective point"),
-    )
-    plot_objective_trajectory(
-        traj,
-        run_dir / "pareto_trajectory.png",
-        step_indices=steps,
-        highlight_idx=0,
-        final_front=F_hist[-1:],
-        title=_title("Objective trajectory"),
-    )
 
 
 def run_experiment(
@@ -398,20 +310,6 @@ def run_experiment(
             step=int(result.extras.get("steps") or 0), evals=int(result.n_evals), F=F, params=final_params
         )
         budget.front_recorder.save(run_dir / HISTORY_FILE)
-
-        _plot_objective_space_artifacts(
-            run_dir=run_dir,
-            problem_name=problem_name,
-            opt_name=opt_name,
-            result=result,
-            highlight_idx=knee_idx,
-        )
-
-        plot_loss_curves(
-            result.history,
-            run_dir / "loss_curves.png",
-            title=experiment_plot_title(problem_name, opt_name, "Loss curves"),
-        )
 
         def predict_fn(z):
             return problem.u(z, params)
