@@ -20,8 +20,8 @@ import optax
 from src.metrics.pareto import mo_front_metrics, nondominated_front, pick_min_total
 from src.optimizers.base import Budget, RunResult
 from src.optimizers.moo.gd.weights import sample_scalar_weights
-from src.viz.loss_history import emit_training_step, empty_loss_history
-from src.viz.objective_space import DEFAULT_TRAJECTORY_STRIDE, build_trajectory
+from src.utils.viz.loss_history import emit_training_step, empty_loss_history
+from src.utils.viz.objective_space import DEFAULT_TRAJECTORY_STRIDE, build_trajectory
 
 
 def _match_rows(F: np.ndarray, front: np.ndarray) -> np.ndarray:

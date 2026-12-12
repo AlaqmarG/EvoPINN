@@ -33,15 +33,15 @@ from src.train.logging_utils import (
     wandb_final_metrics,
 )
 from src.utils.paths import resolve_log_dir, resolve_run_dir
-from src.viz.loss_curves import plot_loss_curves
-from src.viz.objective_space import (
+from src.utils.viz.loss_curves import plot_loss_curves
+from src.utils.viz.objective_space import (
     DEFAULT_TRAJECTORY_STRIDE,
     build_trajectory,
     objectives_from_loss_history,
 )
-from src.viz.pareto_front import plot_objective_trajectory, plot_pareto_front
-from src.viz.plot_titles import experiment_plot_title
-from src.viz.solution import plot_solution_field
+from src.utils.viz.pareto_front import plot_objective_trajectory, plot_pareto_front
+from src.utils.viz.plot_titles import experiment_plot_title
+from src.utils.viz.solution import plot_solution_field
 
 
 def load_config(path: str | Path) -> dict[str, Any]:

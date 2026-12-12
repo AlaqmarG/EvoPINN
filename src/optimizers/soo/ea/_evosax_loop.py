@@ -10,12 +10,12 @@ import jax.numpy as jnp
 import numpy as np
 
 from src.optimizers.base import Budget, RunResult
-from src.viz.loss_history import (
+from src.utils.viz.loss_history import (
     emit_training_step,
     empty_loss_history,
     record_best_in_population,
 )
-from src.viz.objective_space import (
+from src.utils.viz.objective_space import (
     DEFAULT_TRAJECTORY_STRIDE,
     build_trajectory,
     nondominated_population_objectives,

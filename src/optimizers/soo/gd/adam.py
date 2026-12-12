@@ -14,7 +14,7 @@ import optax
 from src.networks.params import flatten_params
 from src.optimizers.base import Budget, RunResult
 from src.problems.base import ProblemBundle
-from src.viz.loss_history import emit_history
+from src.utils.viz.loss_history import emit_history
 
 
 @dataclass

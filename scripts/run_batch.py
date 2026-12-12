@@ -9,9 +9,9 @@ from pathlib import Path
 
 import yaml
 
-from src.reporting.collect import collect_metrics
-from src.reporting.latex import write_latex_report
 from src.utils.configs import discover_configs, find_result_dir, resolve_config_path
+from src.utils.report.collect import collect_metrics
+from src.utils.report.latex import write_latex_report
 
 ROOT = Path(__file__).resolve().parents[1]
 

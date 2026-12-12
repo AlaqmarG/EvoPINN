@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from src.viz.loss_history import LOSS_HISTORY_KEYS, LOSS_PLOT_LABELS
+from src.utils.viz.loss_history import LOSS_HISTORY_KEYS, LOSS_PLOT_LABELS
 
 
 def plot_loss_curves(history: dict[str, list], path: str | Path, title: str = "Training") -> Path:

@@ -5,8 +5,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from src.reporting.collect import _enrich_front_metrics
-from src.reporting.latex import (
+from src.utils.report.collect import _enrich_front_metrics
+from src.utils.report.latex import (
     _aggregate_multi_solution,
     _aggregate_single_solution,
     write_latex_report,

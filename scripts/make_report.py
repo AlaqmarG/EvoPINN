@@ -5,8 +5,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from src.reporting.collect import collect_metrics
-from src.reporting.latex import write_latex_report
+from src.utils.report.collect import collect_metrics
+from src.utils.report.latex import write_latex_report
 
 
 def main(argv: list[str] | None = None) -> int:

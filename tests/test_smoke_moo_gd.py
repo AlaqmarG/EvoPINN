@@ -20,8 +20,8 @@ from src.optimizers.moo.gd.weights import sample_scalar_weights
 from src.optimizers.soo.gd.adam import AdamOptimizer
 from src.optimizers.taxonomy import objective_type, taxonomy_label
 from src.problems.base import ProblemConfig, build_problem
-from src.reporting.tables import dedupe_comparison_runs
 from src.train.runner import _plot_objective_space_artifacts
+from src.utils.report.tables import dedupe_comparison_runs
 
 
 def _small_fitness(seed: int) -> tuple[PINNObjectives, np.ndarray]:

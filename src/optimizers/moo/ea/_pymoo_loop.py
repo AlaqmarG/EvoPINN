@@ -14,8 +14,8 @@ class _PymooTrainingCallback(Callback):
 
     def __init__(self, budget: Any, *, fitness: Any | None = None, moo: bool = True) -> None:
         super().__init__()
-        from src.viz.loss_history import empty_loss_history
-        from src.viz.objective_space import (
+        from src.utils.viz.loss_history import empty_loss_history
+        from src.utils.viz.objective_space import (
             nondominated_from_objectives,
             nondominated_population_objectives,
         )
@@ -29,7 +29,7 @@ class _PymooTrainingCallback(Callback):
         self._nondominated_population_objectives = nondominated_population_objectives
 
     def notify(self, algorithm) -> None:
-        from src.viz.loss_history import (
+        from src.utils.viz.loss_history import (
             append_objectives_to_history,
             append_terms_to_history,
             emit_training_step,
@@ -124,7 +124,7 @@ def run_pymoo(
     from pymoo.optimize import minimize
 
     from src.optimizers.base import RunResult
-    from src.viz.objective_space import (
+    from src.utils.viz.objective_space import (
         DEFAULT_TRAJECTORY_STRIDE,
         build_trajectory,
     )
@@ -223,7 +223,7 @@ def run_pymoo_soo(
     from pymoo.optimize import minimize
 
     from src.optimizers.base import RunResult
-    from src.viz.objective_space import (
+    from src.utils.viz.objective_space import (
         DEFAULT_TRAJECTORY_STRIDE,
         build_trajectory,
         nondominated_population_objectives,

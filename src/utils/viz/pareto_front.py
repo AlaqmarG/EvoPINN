@@ -12,7 +12,7 @@ import numpy as np
 from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
 
 from src.metrics.pareto import nondominated_front
-from src.viz.objective_space import OBJECTIVE_AXIS_LABELS
+from src.utils.viz.objective_space import OBJECTIVE_AXIS_LABELS
 
 _PAIR_SPECS = (
     (0, 1, 0),

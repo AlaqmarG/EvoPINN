@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from src.viz.plot_titles import experiment_plot_title
+from src.utils.viz.plot_titles import experiment_plot_title
 
 
 def test_experiment_plot_title_uses_display_names() -> None:

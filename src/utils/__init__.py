@@ -1,1 +1,1 @@
-"""Small helpers: run/result paths and config discovery."""
+"""Helpers: paths, config discovery, reporting (tables, LaTeX) and plotting."""

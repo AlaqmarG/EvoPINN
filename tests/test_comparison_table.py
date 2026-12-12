@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from src.reporting.tables import categorize_comparison_df, dedupe_comparison_runs
+from src.utils.report.tables import categorize_comparison_df, dedupe_comparison_runs
 
 
 def test_dedupe_prefers_non_archive() -> None:

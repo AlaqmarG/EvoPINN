@@ -148,7 +148,7 @@ def collect_metrics(results_dir: Path) -> pd.DataFrame:
         is_moo,
     )
     df = _enrich_knee_single_solution(df, results_dir, is_moo)
-    from src.reporting.tables import categorize_comparison_df
+    from src.utils.report.tables import categorize_comparison_df
 
     return categorize_comparison_df(df)
 

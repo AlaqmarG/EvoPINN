@@ -76,10 +76,11 @@ Report: `reports/YYYY-MM-DD/HH-MM-SS/report.tex` (with comparison CSVs in the sa
 | `src/optimizers/soo/ea/` | SOO/EA trainers (CMA-ES, Open-ES, DE, GA, PSO) |
 | `src/optimizers/moo/gd/` | MOO/GD trainers (parallel weighted-sum scalarization) |
 | `src/optimizers/moo/ea/` | MOO/EA trainers (NSGA-II, NSGA-III, MOPSO) |
-| `src/metrics/`, `src/viz/` | Pareto/error metrics and plots |
+| `src/metrics/` | Pareto front and solution-error metrics |
 | `src/train/` | Single-run driver and W&B logging |
-| `src/reporting/` | Collect run metrics, build tables, write the LaTeX report |
 | `src/utils/` | Run/result paths and config discovery |
+| `src/utils/report/` | Collect run metrics, build tables, write the LaTeX report |
+| `src/utils/viz/` | Loss curves, objective-space and solution plots |
 | `configs/` | YAML configs by problem / mode / paradigm |
 | `results/` | Run artifacts mirroring the config tree |
 | `logs/` | Per-run text logs mirroring the config tree (`…/run.log`; batch logs under `logs/batch/`) |

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.reporting.specs import (
+from src.utils.report.specs import (
     L_BC,
     L_IC,
     L_PDE,
@@ -58,7 +58,7 @@ def _method_label(row: pd.Series) -> str:
 
 
 def _aggregate_single_solution(df: pd.DataFrame) -> pd.DataFrame:
-    from src.reporting.tables import sort_aggregated_by_taxonomy
+    from src.utils.report.tables import sort_aggregated_by_taxonomy
 
     if df.empty:
         return df
@@ -78,7 +78,7 @@ def _aggregate_single_solution(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _aggregate_multi_solution(df: pd.DataFrame) -> pd.DataFrame:
-    from src.reporting.tables import sort_aggregated_by_taxonomy
+    from src.utils.report.tables import sort_aggregated_by_taxonomy
 
     if df.empty:
         return df
