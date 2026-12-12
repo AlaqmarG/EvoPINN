@@ -3,7 +3,6 @@ mode: moo
 run_name: allen_cahn1d_lbfgs_moo_seed1
 group: allen_cahn1d_lbfgs_moo
 output_dir: results
-log_dir: logs
 problem:
   name: allen_cahn1d
   width: 20

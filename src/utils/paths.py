@@ -51,35 +51,6 @@ def resolve_run_dir(
     return root / resolve_result_subdir(config, config_path=config_path, run_name=run_name)
 
 
-def resolve_log_dir(
-    logs_root: str | Path,
-    config: dict[str, Any],
-    *,
-    config_path: str | Path | None = None,
-    run_name: str | None = None,
-) -> Path:
-    """Return the directory for this run's file log (mirrors ``results/`` layout)."""
-    root = Path(logs_root)
-    return root / resolve_result_subdir(config, config_path=config_path, run_name=run_name)
-
-
-def resolve_log_path(
-    logs_root: str | Path,
-    config: dict[str, Any],
-    *,
-    config_path: str | Path | None = None,
-    run_name: str | None = None,
-    filename: str = "run.log",
-) -> Path:
-    """Return the file path for this run's text log."""
-    return resolve_log_dir(
-        logs_root,
-        config,
-        config_path=config_path,
-        run_name=run_name,
-    ) / filename
-
-
 def report_snapshot_dir(reports_root: str | Path, when: Any | None = None) -> Path:
     """``reports/YYYY-MM-DD/HH-MM-SS`` directory for one report generation."""
     from datetime import datetime, timezone

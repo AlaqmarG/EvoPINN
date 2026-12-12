@@ -3,7 +3,6 @@ mode: soo
 run_name: allen_cahn1d_adam_seed1
 group: allen_cahn1d_adam
 output_dir: results
-log_dir: logs
 problem:
   name: allen_cahn1d
   width: 20

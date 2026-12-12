@@ -107,7 +107,6 @@ def main() -> None:
                         "run_name": run_name,
                         "group": group,
                         "output_dir": "results",
-                        "log_dir": "logs",
                         "problem": {
                             "name": pname,
                             "width": pcfg["width"],
@@ -146,7 +145,6 @@ def main() -> None:
                         "run_name": run_name,
                         "group": group,
                         "output_dir": "results",
-                        "log_dir": "logs",
                         "problem": {
                             "name": pname,
                             "width": pcfg["width"],
@@ -189,7 +187,6 @@ def main() -> None:
                 "run_name": run_name,
                 "group": group,
                 "output_dir": "results",
-                "log_dir": "logs",
                 "problem": {
                     "name": "burgers1d",
                     "width": 8,

@@ -3,7 +3,6 @@ mode: soo
 run_name: burgers1d_de_seed2
 group: burgers1d_de
 output_dir: results
-log_dir: logs
 problem:
   name: burgers1d
   width: 20

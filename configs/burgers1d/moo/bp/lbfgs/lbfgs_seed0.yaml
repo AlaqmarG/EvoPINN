@@ -3,7 +3,6 @@ mode: moo
 run_name: burgers1d_lbfgs_moo_seed0
 group: burgers1d_lbfgs_moo
 output_dir: results
-log_dir: logs
 problem:
   name: burgers1d
   width: 20

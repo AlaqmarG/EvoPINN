@@ -3,7 +3,6 @@ mode: moo
 run_name: smoke_burgers1d_nsga2_seed2
 group: burgers1d_nsga2
 output_dir: results
-log_dir: logs
 problem:
   name: burgers1d
   width: 8

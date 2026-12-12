@@ -33,7 +33,7 @@ from src.train.logging_utils import (
     wandb_config_from_dict,
     wandb_final_metrics,
 )
-from src.utils.paths import resolve_log_dir, resolve_run_dir
+from src.utils.paths import resolve_run_dir
 from src.utils.viz.loss_curves import plot_loss_curves
 from src.utils.viz.objective_space import (
     DEFAULT_TRAJECTORY_STRIDE,
@@ -58,7 +58,6 @@ def cli_run(argv: list[str] | None = None) -> int:
     parser.add_argument("--config", type=str, required=True)
     parser.add_argument("--optimizer", type=str, default=None)
     parser.add_argument("--output-dir", type=str, default=None)
-    parser.add_argument("--log-dir", type=str, default=None)
     parser.add_argument("--wandb-mode", type=str, default=None, help="online|offline|disabled")
     parser.add_argument("--seed", type=int, default=None, help="Override config seed")
     args = parser.parse_args(argv)
@@ -66,7 +65,6 @@ def cli_run(argv: list[str] | None = None) -> int:
         args.config,
         optimizer_name=args.optimizer,
         output_dir=args.output_dir,
-        log_dir=args.log_dir,
         wandb_mode=args.wandb_mode,
         seed_override=args.seed,
     )
@@ -202,7 +200,6 @@ def run_experiment(
     *,
     optimizer_name: str | None = None,
     output_dir: str | Path | None = None,
-    log_dir: str | Path | None = None,
     wandb_mode: str | None = None,
     seed_override: int | None = None,
 ) -> dict[str, Any]:
@@ -234,10 +231,6 @@ def run_experiment(
     run_dir.mkdir(parents=True, exist_ok=True)
     result_subdir = str(run_dir.relative_to(out).as_posix())
 
-    logs_root = Path(log_dir or config.get("log_dir", "logs"))
-    log_run_dir = resolve_log_dir(logs_root, config, config_path=config_path, run_name=run_name)
-    log_run_dir.mkdir(parents=True, exist_ok=True)
-    log_subdir = str(log_run_dir.relative_to(logs_root).as_posix())
     wandb_defaults = {
         "enabled": True,
         "project": "EvoPINN",
@@ -271,12 +264,11 @@ def run_experiment(
         "run_name": run_name,
         "group": group,
         "result_subdir": result_subdir,
-        "log_subdir": log_subdir,
         "config_path": config_path,
     }
     elog = ExperimentLogger(
         run_name=run_name,
-        log_dir=log_run_dir,
+        log_dir=run_dir,  # run.log sits with the run's results
         wandb_cfg=wcfg,
         config=resolved_config,
     )
@@ -382,7 +374,7 @@ def run_experiment(
             mo_metrics = mo_front_metrics(F, random_ref_obj)
             metrics.update(mo_metrics)
             metrics["selected_objectives"] = metrics_knee["objectives"]
-            np.save(run_dir / "knee_theta.npy", np.asarray(X[knee_idx]))
+            np.save(run_dir / "knee_params.npy", np.asarray(X[knee_idx]))
             final_X = X
         else:
             # SOO: treat the single solution as a 1-point front in (L_pde, L_ic, L_bc).
@@ -432,12 +424,11 @@ def run_experiment(
         )
 
         np.save(
-            run_dir / "best_theta.npy",
+            run_dir / "best_params.npy",
             np.asarray(X[knee_idx] if knee_idx is not None else result.best_theta),
         )
         metrics["run_dir"] = str(run_dir)
         metrics["log_path"] = str(elog.log_path)
-        metrics["log_subdir"] = log_subdir
 
         with open(run_dir / "metrics.json", "w", encoding="utf-8") as f:
             json.dump(metrics, f, indent=2)
@@ -454,7 +445,6 @@ def run_experiment(
                     **resolved_config,
                     "budget": budget_dict,
                     "log_path": str(elog.log_path),
-                    "log_subdir": log_subdir,
                 },
                 f,
             )

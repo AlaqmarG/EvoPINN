@@ -1,20 +1,14 @@
-"""Path helpers for nested results and logs."""
+"""Path helpers for nested result folders."""
 
-from src.utils.paths import resolve_log_dir, resolve_log_path, resolve_result_subdir
-
-
-def test_log_dir_mirrors_config_path():
-    cfg = {"result_subdir": "burgers1d/soo/bp/adam/adam_seed0"}
-    assert resolve_log_dir("logs", cfg).as_posix() == "logs/burgers1d/soo/bp/adam/adam_seed0"
+from src.utils.paths import resolve_result_subdir, resolve_run_dir
 
 
-def test_log_path_from_config_file():
+def test_result_dir_mirrors_config_path():
     cfg_path = "configs/burgers1d/moo/bp_free/nsga2/nsga2_seed0.yaml"
     cfg: dict = {}
-    subdir = resolve_result_subdir(cfg, config_path=cfg_path)
-    assert subdir == "burgers1d/moo/bp_free/nsga2/nsga2_seed0"
-    assert resolve_log_path("logs", cfg, config_path=cfg_path).as_posix() == (
-        "logs/burgers1d/moo/bp_free/nsga2/nsga2_seed0/run.log"
+    assert resolve_result_subdir(cfg, config_path=cfg_path) == "burgers1d/moo/bp_free/nsga2/nsga2_seed0"
+    assert resolve_run_dir("results", cfg, config_path=cfg_path).as_posix() == (
+        "results/burgers1d/moo/bp_free/nsga2/nsga2_seed0"
     )
 
 

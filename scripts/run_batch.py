@@ -32,7 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--configs-dir", type=str, default="configs")
     parser.add_argument("--results-dir", type=str, default="results")
-    parser.add_argument("--log-dir", type=str, default="logs")
+    parser.add_argument("--log-dir", type=str, default="logs", help="Batch summary logs (runs log to their results folder)")
     parser.add_argument("--reports-dir", type=str, default="reports")
     parser.add_argument("--wandb-mode", type=str, default="online")
     parser.add_argument(
@@ -144,7 +144,6 @@ def main(argv: list[str] | None = None) -> int:
                 try:
                     metrics = run_experiment(
                         cfg_path,
-                        log_dir=log_dir,
                         output_dir=results_dir,
                         wandb_mode=args.wandb_mode,
                     )

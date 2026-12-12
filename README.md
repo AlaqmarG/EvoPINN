@@ -56,7 +56,7 @@ Each file sets:
 - `result_subdir` — nested path under `results/`
 - `group` (e.g. `burgers1d_cmaes`) — one W&B group per problem × optimizer
 - `wandb.project: EvoPINN`, `wandb.entity: rasa_research`
-- `log_dir: logs` (file logs) and `output_dir: results` (results root)
+- `output_dir: results` (results root)
 
 ### Run one experiment
 
@@ -65,15 +65,14 @@ python -m scripts.run --config configs/burgers1d/soo/bp/adam/adam_seed0.yaml
 python -m scripts.run --config configs/burgers1d/soo/bp_free/cmaes/cmaes_seed0.yaml --seed 0
 ```
 
-- Logs → `logs/<problem>/<mode>/<paradigm>/<method>/<method>_seed<N>/run.log` (mirrors `results/`)
 - Results → `results/<problem>/<mode>/<paradigm>/<method>/<method>_seed<N>/`
-  - `metrics.json`, `config.yaml` (the config as run), plots
+  - `run.log` (text log), `metrics.json`, `config.yaml` (the config as run), plots
   - `pareto_history.npz`: Pareto fronts, losses $(\mathcal{L}_{pde}, \mathcal{L}_{ic}, \mathcal{L}_{bc})$
     and weights, every `front_snapshots.every_evals` evaluations (default: a tenth of the budget)
     plus the final front (one row for SOO). `front_snapshots.weights: false` keeps weights for the
     final front only. Load with `load_front_history(path)` or `load_final_front(run_dir)` from
     `src.metrics.front_history`.
-  - `best_theta.npy` (and `knee_theta.npy` for MOO): weights of the selected network
+  - `best_params.npy` (and `knee_params.npy` for MOO): flat weights of the selected network
 - W&B → [rasa_research/EvoPINN](https://wandb.ai/rasa_research/EvoPINN)
 
 ### Comparison suite + LaTeX report
@@ -127,7 +126,7 @@ scripts/slurm/submit.sh def-<account> configs/burgers1d/soo -- --time=6:00:00
 | `src/utils/viz/` | Loss curves, objective-space and solution plots |
 | `configs/` | YAML configs by problem / mode / paradigm |
 | `results/` | Run artifacts mirroring the config tree |
-| `logs/` | Per-run text logs mirroring the config tree (`…/run.log`; batch logs under `logs/batch/`) |
+| `logs/` | Slurm job output (`logs/slurm/`) and batch summaries (`logs/batch/`); each run's `run.log` is in its results folder |
 | `reports/` | Dated reports (`YYYY-MM-DD/HH-MM-SS/report.tex`) and comparison CSVs |
 | `scripts/` | Entry points: `run`, `run_batch`, `make_report`, `generate_configs`, `plot_convergence` |
 
