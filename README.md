@@ -39,13 +39,7 @@ pytest -q
 
 ## Configs, logs, and Weights & Biases
 
-Generate one YAML per experiment setting:
-
-```bash
-python scripts/generate_configs.py
-```
-
-Configs are organized as `configs/<problem>/<mode>/<paradigm>/<method>/<method>_seed<N>.yaml`
+One YAML per experiment setting. Configs are organized as `configs/<problem>/<mode>/<paradigm>/<method>/<method>_seed<N>.yaml`
 (`<mode>`: `soo` or `moo`; `<paradigm>`: `bp` or `bp_free`)
 (e.g. `configs/burgers1d/soo/bp/adam/adam_seed0.yaml`). Smoke tests live under `configs/smoke/`.
 Results mirror the same layout under `results/` (e.g. `results/burgers1d/soo/bp/adam/adam_seed0/`).
@@ -124,7 +118,7 @@ scripts/slurm/submit.sh def-<account> configs/burgers1d/soo -- --time=6:00:00
 | `results/` | Run artifacts mirroring the config tree |
 | `logs/` | Slurm job output (`logs/slurm/`) and batch summaries (`logs/batch/`); each run's `run.log` is in its results folder |
 | `reports/` | Dated reports (`YYYY-MM-DD/HH-MM-SS/report.tex`) and comparison CSVs |
-| `scripts/` | Entry points: `run`, `run_batch`, `generate_configs`, `slurm/` |
+| `scripts/` | Entry points: `run`, `run_batch`, `slurm/` |
 
 ## Citation / related work
 
