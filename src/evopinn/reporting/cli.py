@@ -1,27 +1,23 @@
-"""Aggregate metrics across result folders and optionally write a LaTeX report."""
+"""``evopinn-report``: build the LaTeX comparison report from existing results."""
 
 from __future__ import annotations
 
 import argparse
-import sys
 from pathlib import Path
 
-from scripts.run_suite import collect_metrics, write_latex_report
+from evopinn.reporting.collect import collect_metrics
+from evopinn.reporting.latex import write_latex_report
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Compare EvoPINN experiment results")
+    parser = argparse.ArgumentParser(description="Build the EvoPINN comparison report from existing results")
     parser.add_argument("--results-dir", type=str, default="results")
     parser.add_argument("--reports-dir", type=str, default="reports")
     parser.add_argument("--out", type=str, default=None, help="Optional CSV export path")
     parser.add_argument("--latex", action="store_true", help="Write LaTeX report")
     args = parser.parse_args(argv)
 
-    root = Path(__file__).resolve().parents[1]
-    if str(root / "src") not in sys.path:
-        sys.path.insert(0, str(root / "src"))
-    if str(root) not in sys.path:
-        sys.path.insert(0, str(root))
+    root = Path.cwd()
 
     results_dir = Path(args.results_dir)
     if not results_dir.is_absolute():
@@ -49,7 +45,3 @@ def main(argv: list[str] | None = None) -> int:
         )
         print(f"Wrote LaTeX report: {tex}")
     return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

@@ -59,8 +59,8 @@ python -m scripts.run --config configs/burgers1d/soo/ea/cmaes/cmaes_seed0.yaml -
 ### Comparison suite + LaTeX report
 
 ```bash
-python -m scripts.run_suite --wandb-mode online
-python -m scripts.compare --results-dir results --latex
+python -m scripts.run_batch --wandb-mode online          # run configs, then write the report
+python -m scripts.make_report --results-dir results --latex   # report only (or: evopinn-report)
 ```
 
 Report: `reports/YYYY-MM-DD/HH-MM-SS/report.tex` (with comparison CSVs in the same folder).

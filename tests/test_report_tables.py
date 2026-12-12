@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-import pandas as pd
 import numpy as np
+import pandas as pd
 
-from scripts.run_suite import (
+from evopinn.reporting.collect import _enrich_front_metrics
+from evopinn.reporting.latex import (
     _aggregate_multi_solution,
     _aggregate_single_solution,
-    _enrich_front_metrics,
     write_latex_report,
 )
 

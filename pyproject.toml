@@ -30,7 +30,7 @@ dev = ["pytest>=8.0", "ruff>=0.6"]
 
 [project.scripts]
 evopinn-run = "evopinn.train.runner:cli_run"
-evopinn-compare = "scripts.compare:main"
+evopinn-report = "evopinn.reporting.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

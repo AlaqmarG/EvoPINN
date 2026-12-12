@@ -20,8 +20,8 @@ from evopinn.optimizers.moo.gd.weights import sample_scalar_weights
 from evopinn.optimizers.soo.gd.adam import AdamOptimizer
 from evopinn.optimizers.taxonomy import objective_type, taxonomy_label
 from evopinn.problems.base import ProblemConfig, build_problem
+from evopinn.reporting.tables import dedupe_comparison_runs
 from evopinn.train.runner import _plot_objective_space_artifacts
-from scripts.comparison_table import dedupe_comparison_runs
 
 
 def _small_fitness(seed: int) -> tuple[PINNFitness, np.ndarray]:
