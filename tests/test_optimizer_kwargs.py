@@ -10,9 +10,9 @@ from src.optimizers.soo.ea._optax_factory import build_optax_optimizer
 
 
 def test_defaults_cover_all_registered_optimizers():
-    from src.optimizers import MOO_GD_REGISTRY, MOO_REGISTRY, SOO_REGISTRY
+    from src.optimizers import GD_REGISTRY, MOO_REGISTRY, SOO_REGISTRY
 
-    registered = set(SOO_REGISTRY) | set(MOO_REGISTRY) | set(MOO_GD_REGISTRY)
+    registered = set(SOO_REGISTRY) | set(MOO_REGISTRY) | set(GD_REGISTRY)
     assert registered == set(DEFAULT_OPTIMIZER_KWARGS)
 
 

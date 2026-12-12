@@ -1,9 +1,15 @@
-"""Parallel weighted-sum gradient descent for MOO (JAX).
+"""Weighted-sum gradient descent shared by SOO/GD and MOO/GD (JAX).
 
-``population_size`` networks start from the same initial parameters ``x0``. Member
-``k`` minimizes its own scalarization ``w_k @ (L_pde, L_ic, L_bc)`` with an Optax
-optimizer; all members are updated in one ``jax.vmap``-ed, jit-compiled step. The
-final non-dominated set of the members' objective vectors is the returned front.
+One loop serves both modes, so SOO and MOO runs of the same optimizer differ only
+in the networks trained and their loss weights:
+
+- ``soo``: one network minimizing the unweighted sum ``L_pde + L_ic + L_bc``
+  for ``n_steps`` steps.
+- ``moo``: ``population_size`` networks from the same ``x0``; member ``k``
+  minimizes its own scalarization ``w_k @ (L_pde, L_ic, L_bc)`` for ``max_steps``
+  steps. The final non-dominated set of the members' objectives is the front.
+
+All members are updated in one ``jax.vmap``-ed, jit-compiled step.
 """
 
 from __future__ import annotations
@@ -19,7 +25,7 @@ import optax
 
 from src.metrics.pareto import mo_front_metrics, nondominated_front, pick_min_total
 from src.optimizers.base import Budget, RunResult
-from src.optimizers.moo.gd.weights import sample_scalar_weights
+from src.optimizers.gd.weights import sample_scalar_weights
 from src.utils.viz.loss_history import emit_training_step, empty_loss_history
 from src.utils.viz.objective_space import DEFAULT_TRAJECTORY_STRIDE, build_trajectory
 
@@ -33,27 +39,36 @@ def _match_rows(F: np.ndarray, front: np.ndarray) -> np.ndarray:
     return np.asarray(idx, dtype=int)
 
 
-def run_parallel_weighted_gd(
+def run_weighted_gd(
     *,
     name: str,
     fitness: Any,
     x0: np.ndarray,
     budget: Budget,
     make_transform: Callable[[], optax.GradientTransformation],
+    mode: str = "soo",
     seed: int = 0,
     uses_linesearch: bool = False,
 ) -> RunResult:
-    """Train ``budget.population_size`` scalarized copies of the PINN for ``max_steps`` steps.
+    """Train the PINN with an Optax optimizer on weighted sums of its loss terms.
 
     ``fitness.loss_vector(theta)`` must return the objective vector on a fixed batch.
     Each member takes one optimizer step per training step, so the budget is
-    ``population_size * steps`` gradient evaluations (L-BFGS line-search evaluations
-    are not counted separately).
+    ``members * steps`` gradient evaluations (L-BFGS line-search evaluations are not
+    counted separately).
     """
-    n_members = int(budget.population_size)
-    n_steps = int(budget.resolved_steps())
+    if mode not in ("soo", "moo"):
+        raise ValueError(f"mode must be 'soo' or 'moo', got {mode!r}")
+    moo = mode == "moo"
     n_obj = int(fitness.n_objectives())
-    weights = sample_scalar_weights(n_members, n_obj, seed)
+    if moo:
+        n_members = int(budget.population_size)
+        n_steps = int(budget.resolved_steps())
+        weights = sample_scalar_weights(n_members, n_obj, seed)
+    else:
+        n_members = 1
+        n_steps = int(budget.resolved_grad_steps())
+        weights = np.ones((1, n_obj), dtype=np.float64)
     loss_vector = fitness.loss_vector
     tx = make_transform()
 
@@ -90,8 +105,9 @@ def run_parallel_weighted_gd(
         # ``objs`` are the members' objectives at the parameters before this update.
         thetas, states, objs = step(thetas, states, w_arr)
         F_step = np.asarray(objs, dtype=float)
-        front = nondominated_front(F_step)
-        fronts_per_step.append(front)
+        front = nondominated_front(F_step) if moo else F_step
+        if moo:
+            fronts_per_step.append(front)
         best = F_step[pick_min_total(F_step)]
         history["dyn_loss"].append(float(best[0]))
         history["initial_condition"].append(float(best[1]))
@@ -103,11 +119,24 @@ def run_parallel_weighted_gd(
     # Objectives at the final parameters.
     F = np.asarray(objectives_of(thetas), dtype=float)
     thetas_np = np.asarray(thetas)
+    wall = time.perf_counter() - t0
+
+    if not moo:
+        return RunResult(
+            best_theta=thetas_np[0],
+            best_fitness=np.asarray(F[0].sum()),
+            history=history,
+            n_evals=int(max(n_steps, 1)),
+            wall_time_s=wall,
+            optimizer_name=name,
+            mode="soo",
+            extras={"final_objectives": F[0], "steps": n_steps},
+        )
+
     pareto_F = nondominated_front(F)
     pareto_X = thetas_np[_match_rows(F, pareto_F)]
     best_idx = pick_min_total(pareto_F)
     trajectory, step_indices = build_trajectory(fronts_per_step, stride=DEFAULT_TRAJECTORY_STRIDE)
-    wall = time.perf_counter() - t0
 
     return RunResult(
         best_theta=np.asarray(pareto_X[best_idx]),

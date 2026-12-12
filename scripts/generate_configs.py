@@ -13,9 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG_DIR = ROOT / "configs"
 DEFAULT_SEEDS = (0, 1, 2)
 
-SOO_GD = ("adam", "ngd", "ssbfgs")
+SHARED_GD = ("adam", "sgd", "sgd_nesterov", "lbfgs")  # same loop in SOO and MOO
+SOO_GD = (*SHARED_GD, "ngd", "ssbfgs")
 SOO_EA = ("cmaes", "openes", "de", "ga", "ga_sbxpm", "pso")
-MOO_GD = ("adam", "sgd", "sgd_nesterov", "lbfgs")  # parallel weighted-sum scalarization
+MOO_GD = SHARED_GD  # parallel weighted-sum scalarization
 MOO_EA = ("nsga2", "nsga3", "mopso")
 
 

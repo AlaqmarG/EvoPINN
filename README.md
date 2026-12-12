@@ -3,11 +3,16 @@
 JAX-first framework for training **physics-informed neural networks (PINNs)** with optimizers grouped as:
 
 1. **SOO** (single-objective)
-   - **GD** — gradient-based (Adam, NGD, ssBFGS)
+   - **GD** — gradient-based: Adam, SGD, SGD+Nesterov, L-BFGS; plus NGD and ssBFGS (jinns) as SOO-only PINN baselines
    - **EA** — evolutionary (CMA-ES, Open-ES, DE, GA, PSO)
 2. **MOO** (multi-objective)
-   - **GD** — parallel weighted-sum scalarization: a population of networks, each trained with Adam, SGD, SGD+Nesterov or L-BFGS on its own weighting of the loss terms (`mode: moo`; vectorized with `jax.vmap`)
+   - **GD** — the same four gradient optimizers, run as parallel weighted-sum scalarization: a population of networks, each on its own weighting of the loss terms (`mode: moo`; vectorized with `jax.vmap`)
    - **EA** — evolutionary MOO (NSGA-II, NSGA-III, MOPSO-CD)
+
+SOO/GD and MOO/GD share one training loop: SOO trains one network on the unweighted sum
+of the loss terms; MOO trains 64 networks on sampled weightings. Both get the same number
+of gradient evaluations, so the difference between them comes only from the population
+and its weightings.
 
 PDE problems and losses are defined with [jinns](https://mia_jinns.gitlab.io/jinns/index.html). Evolutionary / MOO trainers optimize a flattened neural-parameter vector through a black-box fitness API.
 
@@ -95,9 +100,9 @@ scripts/slurm/submit.sh def-<account> configs/burgers1d/soo -- --time=6:00:00
 | `src/problems/` | jinns-backed PDE definitions (Burgers, Allen–Cahn) |
 | `src/networks/` | PINN MLP construction and parameter flattening |
 | `src/objectives/` | `PINNObjectives`: flat weights → loss terms (vector or weighted sum) |
-| `src/optimizers/soo/gd/` | SOO/GD trainers (Adam, NGD, ssBFGS) |
+| `src/optimizers/gd/` | Adam, SGD, SGD+Nesterov, L-BFGS: one weighted-sum loop for SOO/GD and MOO/GD |
+| `src/optimizers/soo/gd/` | SOO-only gradient baselines from jinns (NGD, ssBFGS) |
 | `src/optimizers/soo/ea/` | SOO/EA trainers (CMA-ES, Open-ES, DE, GA, PSO) |
-| `src/optimizers/moo/gd/` | MOO/GD trainers (parallel weighted-sum scalarization) |
 | `src/optimizers/moo/ea/` | MOO/EA trainers (NSGA-II, NSGA-III, MOPSO) |
 | `src/metrics/` | Pareto front and solution-error metrics |
 | `src/train/` | Single-run driver and W&B logging |

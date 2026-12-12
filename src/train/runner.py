@@ -308,7 +308,7 @@ def run_experiment(
         elog.info("Budget: %s", asdict(budget))
         budget.mo_random_reference = np.asarray(random_ref_obj, dtype=float)
         budget.step_callback = lambda step, metrics: elog.log_train_step(step, metrics)
-        if opt_name in ("adam", "ngd", "ssbfgs") and hasattr(optimizer, "minimize_problem"):
+        if opt_name in ("ngd", "ssbfgs") and hasattr(optimizer, "minimize_problem"):
             key, subkey = jax.random.split(key)
             result: RunResult = optimizer.minimize_problem(problem, budget, subkey)
             params = result.extras.get("params", problem.params)

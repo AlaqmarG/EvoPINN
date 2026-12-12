@@ -9,8 +9,8 @@ jax.config.update("jax_enable_x64", True)
 
 from src.objectives import PINNObjectives
 from src.optimizers.base import Budget
+from src.optimizers.gd import AdamOptimizer
 from src.optimizers.soo.ea.cmaes import CMAESOptimizer
-from src.optimizers.soo.gd.adam import AdamOptimizer
 from src.problems.base import ProblemConfig, build_problem
 
 
@@ -23,8 +23,7 @@ def test_smoke_adam_burgers():
     )
     fit = PINNObjectives.from_problem(problem).with_weights(jnp.ones(3))
     opt = AdamOptimizer(learning_rate=1e-2, verbose=False)
-    key, subkey = jax.random.split(key)
-    result = opt.minimize_problem(problem, Budget(n_steps=5), subkey)
+    result = opt.minimize(fit, fit.initial_vector(), Budget(n_steps=5))
     assert result.n_evals == 5
     assert result.best_theta.size == fit.vector_dim()
     assert len(result.history["total_loss"]) == 5

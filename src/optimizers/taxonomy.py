@@ -9,10 +9,12 @@ import pandas as pd
 Objective = Literal["soo", "moo"]
 Paradigm = Literal["gd", "ea"]
 
-SOO_GD = frozenset({"adam", "ngd", "ssbfgs"})
+# Gradient optimizers shared by SOO/GD and MOO/GD (one weighted-sum loop); the
+# config's ``mode`` decides. NGD and ssBFGS (jinns) are SOO-only baselines.
+SHARED_GD = frozenset({"adam", "sgd", "sgd_nesterov", "lbfgs"})
+SOO_GD = SHARED_GD | {"ngd", "ssbfgs"}
 SOO_EA = frozenset({"cmaes", "openes", "de", "ga", "ga_sbxpm", "pso"})
-# Parallel weighted-sum scalarization; the same names are SOO/GD unless mode="moo".
-MOO_GD = frozenset({"adam", "sgd", "sgd_nesterov", "lbfgs"})
+MOO_GD = SHARED_GD
 MOO_EA = frozenset({"nsga2", "nsga3", "mopso"})
 
 ALL_OPTIMIZERS = SOO_GD | SOO_EA | MOO_GD | MOO_EA

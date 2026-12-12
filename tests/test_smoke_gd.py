@@ -1,4 +1,4 @@
-"""Smoke tests for parallel weighted-sum MOO/GD training (JAX)."""
+"""Smoke tests for the shared SOO/GD and MOO/GD weighted-sum loop (JAX)."""
 
 from __future__ import annotations
 
@@ -14,10 +14,10 @@ matplotlib.use("Agg")
 jax.config.update("jax_enable_x64", True)
 
 from src.objectives import PINNObjectives
-from src.optimizers import MOO_GD_REGISTRY, create_optimizer, is_moo
+from src.optimizers import GD_REGISTRY, create_optimizer, is_moo
 from src.optimizers.base import Budget
-from src.optimizers.moo.gd.weights import sample_scalar_weights
-from src.optimizers.soo.gd.adam import AdamOptimizer
+from src.optimizers.gd import AdamOptimizer
+from src.optimizers.gd.weights import sample_scalar_weights
 from src.optimizers.taxonomy import objective_type, taxonomy_label
 from src.problems.base import ProblemConfig, build_problem
 from src.train.runner import _plot_objective_space_artifacts
@@ -34,7 +34,22 @@ def _small_fitness(seed: int) -> tuple[PINNObjectives, np.ndarray]:
     return fit, np.asarray(fit.initial_vector())
 
 
-@pytest.mark.parametrize("name", sorted(MOO_GD_REGISTRY))
+@pytest.mark.parametrize("name", sorted(GD_REGISTRY))
+def test_soo_gd_trains_one_network_on_unweighted_sum(name: str) -> None:
+    fit, x0 = _small_fitness(4)
+    kwargs = {"learning_rate": 1e-2} if name == "adam" else {}
+    result = create_optimizer(name, mode="soo", **kwargs).minimize(fit, x0, Budget(n_steps=20))
+
+    assert result.mode == "soo"
+    assert result.n_evals == 20
+    assert len(result.history["total_loss"]) == 20
+    assert result.best_theta.shape == x0.shape
+    F_end = np.asarray(fit.loss_vector(result.best_theta))
+    np.testing.assert_allclose(float(result.best_fitness), F_end.sum(), rtol=1e-6)
+    assert F_end.sum() < float(np.asarray(fit.loss_vector(x0)).sum())
+
+
+@pytest.mark.parametrize("name", sorted(GD_REGISTRY))
 def test_moo_gd_runs_and_returns_front(name: str) -> None:
     fit, x0 = _small_fitness(5)
     opt = create_optimizer(name, mode="moo", seed=5)
@@ -84,8 +99,9 @@ def test_scalar_weights_on_simplex_with_corners_first() -> None:
 
 
 def test_mode_selects_soo_or_moo_variant() -> None:
-    assert isinstance(create_optimizer("adam"), AdamOptimizer)
-    assert type(create_optimizer("adam", mode="moo")).__name__ == "AdamMOOOptimizer"
+    soo, moo = create_optimizer("adam"), create_optimizer("adam", mode="moo")
+    assert isinstance(soo, AdamOptimizer) and isinstance(moo, AdamOptimizer)
+    assert (soo.mode, moo.mode) == ("soo", "moo")
     assert not is_moo("adam") and is_moo("adam", mode="moo") and is_moo("nsga2")
     assert taxonomy_label("adam", mode="soo") == "SOO/GD"
     assert taxonomy_label("adam", mode="moo") == "MOO/GD"
