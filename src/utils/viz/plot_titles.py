@@ -1,10 +1,13 @@
-"""Consistent plot captions (canonical problem / method display names)."""
+"""Plot titles: the problem's display name."""
 
 from __future__ import annotations
 
-from src.optimizers.taxonomy import optimizer_display_name, problem_display_name
+from src.optimizers.taxonomy import problem_display_name
 
 
-def experiment_plot_title(problem: str, optimizer: str, subtitle: str) -> str:
-    """``{Problem display} / {Method display} — {subtitle}``."""
-    return f"{problem_display_name(problem)} / {optimizer_display_name(optimizer)} — {subtitle}"
+def problem_plot_title(problem: str) -> str:
+    """Problem display name for a figure, e.g. ``Burgers 1D`` or ``Allen–Cahn 1D``.
+
+    Display names use LaTeX's ``--`` for an en dash; matplotlib needs the character.
+    """
+    return problem_display_name(problem).replace("--", "–")

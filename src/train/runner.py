@@ -34,7 +34,7 @@ from src.train.logging_utils import (
     wandb_final_metrics,
 )
 from src.utils.paths import resolve_run_dir
-from src.utils.viz import experiment_plot_title, plot_solution_field
+from src.utils.viz import plot_solution_field, problem_plot_title
 
 
 def load_config(path: str | Path) -> dict[str, Any]:
@@ -318,7 +318,7 @@ def run_experiment(
             predict_fn,
             problem.domain,
             run_dir / "solution.png",
-            title=experiment_plot_title(problem_name, opt_name, "Solution"),
+            title=problem_plot_title(problem_name),
         )
 
         np.save(
