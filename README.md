@@ -13,16 +13,14 @@ PDE problems and losses are defined with [jinns](https://mia_jinns.gitlab.io/jin
 
 ## Setup
 
-Requires **Python ≥ 3.11**.
+Requires **Python ≥ 3.11**. This is research code, not an installable package:
+install the dependencies and run everything from the repo root.
 
 ```bash
 python -m venv .venv
-# Windows
-.\.venv\Scripts\activate
-# Linux/macOS
-# source .venv/bin/activate
-
-pip install -e ".[dev]"
+source .venv/bin/activate          # Windows: .\.venv\Scripts\activate
+pip install -r requirements-dev.txt   # requirements.txt + pytest, ruff
+pytest -q
 ```
 
 ## Configs, logs, and Weights & Biases
@@ -64,6 +62,31 @@ python -m scripts.make_report --results-dir results --latex   # report only
 ```
 
 Report: `reports/YYYY-MM-DD/HH-MM-SS/report.tex` (with comparison CSVs in the same folder).
+
+### Slurm (Digital Research Alliance of Canada clusters)
+
+Once per cluster, on a login node: clone the repo (under `$PROJECT` or `$SCRATCH`), then build the
+environment. It installs from the Alliance wheelhouse and falls back to PyPI only for packages the
+wheelhouse lacks; the exact versions go to `requirements-<cluster>.lock` (commit it).
+
+```bash
+bash scripts/slurm/setup_env.sh
+```
+
+Submit configs as one job array, one config per task (smoke configs are skipped):
+
+```bash
+scripts/slurm/submit.sh def-<account>                                   # all of configs/
+scripts/slurm/submit.sh def-<account> configs/burgers1d/soo -- --time=6:00:00
+```
+
+- Defaults in `scripts/slurm/run_array.sbatch`: 1 GPU, 4 CPUs, 16 GB, 3 h; override with `sbatch`
+  options after `--`. At most `MAX_PARALLEL` (20) tasks run at once.
+- Environment settings: `PY_MODULE` (`python/3.12`), `ENV_DIR` (`~/envs/evopinn`), `CUDA_MODULE`
+  (empty; set it if the cluster's `jaxlib` needs a CUDA module), `WANDB_MODE` (`offline`).
+- Each job log (`logs/slurm/`) prints `jax.devices()`, so you can confirm the GPU is used.
+- Compute nodes may have no internet, so W&B runs offline. Upload from a login node afterwards:
+  `wandb sync wandb/offline-run-*`.
 
 ## Layout
 
