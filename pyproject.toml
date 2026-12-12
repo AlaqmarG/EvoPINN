@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "evopinn"
 version = "0.1.0"
-description = "Evolutionary and multi-objective training of physics-informed neural networks (JAX + jinns)"
+description = "Research code: comparing GD and EA optimizers (SOO and MOO) for training PINNs (JAX + jinns)"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Apache-2.0" }
@@ -28,18 +28,12 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.6"]
 
-[project.scripts]
-evopinn-run = "evopinn.train.runner:cli_run"
-evopinn-report = "evopinn.reporting.cli:main"
-
-[tool.setuptools.packages.find]
-where = ["src"]
-include = ["evopinn*"]
-
-[tool.setuptools.package-dir]
-"" = "src"
+# Research code, not a library: `pip install -e ".[dev]"` installs only the
+# dependencies. Run everything from the repo root via `python -m scripts.<name>`.
+[tool.setuptools]
+packages = []
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src", "."]
+pythonpath = ["."]
 filterwarnings = ["ignore::DeprecationWarning"]

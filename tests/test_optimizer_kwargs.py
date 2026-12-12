@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import pytest
 
-from evopinn.optimizers import create_optimizer
-from evopinn.optimizers.defaults import DEFAULT_OPTIMIZER_KWARGS, optimizer_kwargs
-from evopinn.optimizers.soo.ea._optax_factory import build_optax_optimizer
+from src.optimizers import create_optimizer
+from src.optimizers.defaults import DEFAULT_OPTIMIZER_KWARGS, optimizer_kwargs
+from src.optimizers.soo.ea._optax_factory import build_optax_optimizer
 
 
 def test_defaults_cover_all_registered_optimizers():
-    from evopinn.optimizers import MOO_GD_REGISTRY, MOO_REGISTRY, SOO_REGISTRY
+    from src.optimizers import MOO_GD_REGISTRY, MOO_REGISTRY, SOO_REGISTRY
 
     registered = set(SOO_REGISTRY) | set(MOO_REGISTRY) | set(MOO_GD_REGISTRY)
     assert registered == set(DEFAULT_OPTIMIZER_KWARGS)

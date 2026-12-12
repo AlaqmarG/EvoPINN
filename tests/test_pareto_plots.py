@@ -9,8 +9,8 @@ import matplotlib
 matplotlib.use("Agg")
 import numpy as np
 
-from evopinn.viz.objective_space import build_trajectory
-from evopinn.viz.pareto_front import plot_objective_trajectory, plot_pareto_front
+from src.viz.objective_space import build_trajectory
+from src.viz.pareto_front import plot_objective_trajectory, plot_pareto_front
 
 
 def test_plot_pareto_front_three_objectives(tmp_path: Path) -> None:

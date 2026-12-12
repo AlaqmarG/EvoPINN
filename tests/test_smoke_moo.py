@@ -9,10 +9,10 @@ jax.config.update("jax_enable_x64", True)
 
 import jax.numpy as jnp
 
-from evopinn.fitness import PINNFitness
-from evopinn.optimizers.base import Budget
-from evopinn.optimizers.moo.ea.nsga2 import NSGA2Optimizer
-from evopinn.problems.base import ProblemConfig, build_problem
+from src.objectives import PINNObjectives
+from src.optimizers.base import Budget
+from src.optimizers.moo.ea.nsga2 import NSGA2Optimizer
+from src.problems.base import ProblemConfig, build_problem
 
 
 def test_smoke_nsga2_burgers():
@@ -22,7 +22,7 @@ def test_smoke_nsga2_burgers():
         ProblemConfig(seed=4, width=8, depth=2, n_domain=32, n_boundary=16, n_initial=16),
         key,
     )
-    fit = PINNFitness.from_problem(problem)
+    fit = PINNObjectives.from_problem(problem)
     x0 = np.asarray(fit.initial_vector())
     opt = NSGA2Optimizer(seed=4)
     result = opt.minimize(

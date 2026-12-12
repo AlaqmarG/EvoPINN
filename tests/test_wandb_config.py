@@ -1,6 +1,6 @@
 """W&B config helpers."""
 
-from evopinn.train.logging_utils import (
+from src.train.logging_utils import (
     filter_wandb_tags,
     resolve_wandb_group,
     sanitize_wandb_config,

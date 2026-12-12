@@ -5,8 +5,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from evopinn.reporting.collect import _enrich_front_metrics
-from evopinn.reporting.latex import (
+from src.reporting.collect import _enrich_front_metrics
+from src.reporting.latex import (
     _aggregate_multi_solution,
     _aggregate_single_solution,
     write_latex_report,
@@ -64,7 +64,7 @@ def test_aggregate_tables_and_latex(tmp_path):
         np.array([[0.1, 0.2, 0.3], [0.2, 0.1, 0.25]], dtype=float),
     )
     df.loc[df["optimizer"] == "nsga2", "run_dir"] = str(moo_dir)
-    from evopinn.metrics.pareto import (
+    from src.metrics.pareto import (
         build_reference_front,
         hypervolume_nd,
         hypervolume_ref_point,
@@ -72,7 +72,7 @@ def test_aggregate_tables_and_latex(tmp_path):
         normalized_hypervolume,
         spacing_metric,
     )
-    from evopinn.optimizers import is_moo
+    from src.optimizers import is_moo
 
     df["run"] = df.apply(
         lambda r: r.get("run") or f"{r['problem']}_{r['optimizer']}_seed{r['seed']}",

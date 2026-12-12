@@ -14,7 +14,7 @@ def main(argv: list[str] | None = None) -> int:
     if str(src) not in sys.path:
         sys.path.insert(0, str(src))
 
-    from evopinn.train.runner import cli_run
+    from src.train.runner import cli_run
 
     return cli_run(argv)
 

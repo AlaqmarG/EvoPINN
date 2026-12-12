@@ -9,9 +9,9 @@ from pathlib import Path
 
 import yaml
 
-from evopinn.configs import discover_configs, find_result_dir, resolve_config_path
-from evopinn.reporting.collect import collect_metrics
-from evopinn.reporting.latex import write_latex_report
+from src.reporting.collect import collect_metrics
+from src.reporting.latex import write_latex_report
+from src.utils.configs import discover_configs, find_result_dir, resolve_config_path
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -59,7 +59,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     root = ROOT
-    from evopinn.train.runner import run_experiment
+    from src.train.runner import run_experiment
 
     configs_dir = root / args.configs_dir
     results_dir = root / args.results_dir

@@ -1,6 +1,6 @@
 """Path helpers for nested results and logs."""
 
-from evopinn.paths import resolve_log_dir, resolve_log_path, resolve_result_subdir
+from src.utils.paths import resolve_log_dir, resolve_log_path, resolve_result_subdir
 
 
 def test_log_dir_mirrors_config_path():

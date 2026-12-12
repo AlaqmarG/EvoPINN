@@ -1,6 +1,6 @@
 """Tests for optimizer taxonomy (SOO/MOO × GD/EA)."""
 
-from evopinn.optimizers.taxonomy import (
+from src.optimizers.taxonomy import (
     annotate_dataframe,
     objective_type,
     optimizer_display_name,

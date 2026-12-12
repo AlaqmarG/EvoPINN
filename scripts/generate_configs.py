@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from evopinn.optimizers.defaults import optimizer_kwargs
+from src.optimizers.defaults import optimizer_kwargs
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_DIR = ROOT / "configs"

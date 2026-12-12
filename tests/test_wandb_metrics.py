@@ -1,6 +1,6 @@
 """W&B metric mapping."""
 
-from evopinn.train.logging_utils import (
+from src.train.logging_utils import (
     wandb_eval_metrics,
     wandb_final_metrics,
     wandb_mo_eval_metrics,

@@ -13,24 +13,24 @@ import pytest
 matplotlib.use("Agg")
 jax.config.update("jax_enable_x64", True)
 
-from evopinn.fitness import PINNFitness
-from evopinn.optimizers import MOO_GD_REGISTRY, create_optimizer, is_moo
-from evopinn.optimizers.base import Budget
-from evopinn.optimizers.moo.gd.weights import sample_scalar_weights
-from evopinn.optimizers.soo.gd.adam import AdamOptimizer
-from evopinn.optimizers.taxonomy import objective_type, taxonomy_label
-from evopinn.problems.base import ProblemConfig, build_problem
-from evopinn.reporting.tables import dedupe_comparison_runs
-from evopinn.train.runner import _plot_objective_space_artifacts
+from src.objectives import PINNObjectives
+from src.optimizers import MOO_GD_REGISTRY, create_optimizer, is_moo
+from src.optimizers.base import Budget
+from src.optimizers.moo.gd.weights import sample_scalar_weights
+from src.optimizers.soo.gd.adam import AdamOptimizer
+from src.optimizers.taxonomy import objective_type, taxonomy_label
+from src.problems.base import ProblemConfig, build_problem
+from src.reporting.tables import dedupe_comparison_runs
+from src.train.runner import _plot_objective_space_artifacts
 
 
-def _small_fitness(seed: int) -> tuple[PINNFitness, np.ndarray]:
+def _small_fitness(seed: int) -> tuple[PINNObjectives, np.ndarray]:
     problem = build_problem(
         "burgers1d",
         ProblemConfig(seed=seed, width=8, depth=2, n_domain=32, n_boundary=16, n_initial=16),
         jax.random.PRNGKey(seed),
     )
-    fit = PINNFitness.from_problem(problem)
+    fit = PINNObjectives.from_problem(problem)
     return fit, np.asarray(fit.initial_vector())
 
 

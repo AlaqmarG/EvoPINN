@@ -8,8 +8,8 @@ import matplotlib
 
 matplotlib.use("Agg")
 
-from evopinn.viz.loss_curves import plot_loss_curves
-from evopinn.viz.loss_history import (
+from src.viz.loss_curves import plot_loss_curves
+from src.viz.loss_history import (
     append_objectives_to_history,
     emit_training_step,
     empty_loss_history,

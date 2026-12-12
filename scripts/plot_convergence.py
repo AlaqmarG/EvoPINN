@@ -38,11 +38,11 @@ def latest_report(root: Path) -> Path:
 
 
 def _load_taxonomy():
-    """Load ``evopinn/optimizers/taxonomy.py`` alone (the package import needs JAX)."""
+    """Load ``src/optimizers/taxonomy.py`` alone (the package import needs JAX)."""
     import importlib.util
 
-    path = Path(__file__).resolve().parents[1] / "src/evopinn/optimizers/taxonomy.py"
-    spec = importlib.util.spec_from_file_location("_evopinn_taxonomy", path)
+    path = Path(__file__).resolve().parents[1] / "src/optimizers/taxonomy.py"
+    spec = importlib.util.spec_from_file_location("_taxonomy", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod

@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import numpy as np
 
-from evopinn.metrics.pareto import (
+from src.metrics.pareto import (
     build_reference_front,
     hypervolume_nd,
     inverted_generational_distance,
+    mo_front_metrics,
     nadir_point,
     normalize_objectives_by_nadir,
     normalized_hypervolume,
-    mo_front_metrics,
     pick_min_total,
     spacing_metric,
 )

@@ -7,8 +7,8 @@ import jax.numpy as jnp
 
 jax.config.update("jax_enable_x64", True)
 
-from evopinn.nn.params import count_params, flatten_params, unflatten_params
-from evopinn.problems.base import ProblemConfig, build_problem
+from src.networks.params import count_params, flatten_params, unflatten_params
+from src.problems.base import ProblemConfig, build_problem
 
 
 def test_flatten_roundtrip_burgers():
