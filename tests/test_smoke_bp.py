@@ -5,7 +5,6 @@ from __future__ import annotations
 import jax
 import matplotlib
 import numpy as np
-import pandas as pd
 import pytest
 
 matplotlib.use("Agg")
@@ -18,7 +17,6 @@ from src.optimizers.bp import AdamOptimizer
 from src.optimizers.bp.weights import sample_scalar_weights
 from src.optimizers.taxonomy import objective_type, taxonomy_label
 from src.problems.base import ProblemConfig, build_problem
-from src.utils.report.tables import dedupe_comparison_runs
 
 
 def _small_fitness(seed: int) -> tuple[PINNObjectives, np.ndarray]:
@@ -93,18 +91,3 @@ def test_mode_selects_soo_or_moo_variant() -> None:
     assert taxonomy_label("adam", mode="soo") == "SOO/BP"
     assert taxonomy_label("adam", mode="moo") == "MOO/BP"
     assert objective_type("nsga2") == "moo" and objective_type("cmaes", mode="moo") == "soo"
-
-
-def test_dedupe_keeps_soo_and_moo_runs_of_same_optimizer() -> None:
-    df = pd.DataFrame(
-        {
-            "problem": ["burgers1d"] * 3,
-            "optimizer": ["adam", "adam", "adam"],
-            "mode": ["soo", "moo", "moo"],
-            "seed": [0, 0, 0],
-            "run_dir": ["r/a", "r/b", "r/archive/b"],
-        }
-    )
-    out = dedupe_comparison_runs(df)
-    assert sorted(out["mode"]) == ["moo", "soo"]
-    assert "r/b" in set(out["run_dir"])

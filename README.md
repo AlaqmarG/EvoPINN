@@ -75,14 +75,11 @@ python -m scripts.run --config configs/burgers1d/soo/bp_free/cmaes/cmaes_seed0.y
   - `best_params.npy` (and `knee_params.npy` for MOO): flat weights of the selected network
 - W&B → [rasa_research/EvoPINN](https://wandb.ai/rasa_research/EvoPINN)
 
-### Comparison suite + LaTeX report
+### Run several configs locally
 
 ```bash
-python -m scripts.run_batch --wandb-mode online          # run configs, then write the report
-python -m scripts.make_report --results-dir results --latex   # report only
+python -m scripts.run_batch --all-configs --wandb-mode online   # or --pattern 'burgers1d/**/*.yaml'
 ```
-
-Report: `reports/YYYY-MM-DD/HH-MM-SS/report.tex` (with comparison CSVs in the same folder).
 
 ### Slurm (Digital Research Alliance of Canada clusters)
 
@@ -122,13 +119,12 @@ scripts/slurm/submit.sh def-<account> configs/burgers1d/soo -- --time=6:00:00
 | `src/metrics/` | Pareto front and solution-error metrics |
 | `src/train/` | Single-run driver and W&B logging |
 | `src/utils/` | Run/result paths and config discovery |
-| `src/utils/report/` | Collect run metrics, build tables, write the LaTeX report |
 | `src/utils/viz/` | Solution-field plot of the trained network (the only per-run figure) |
 | `configs/` | YAML configs by problem / mode / paradigm |
 | `results/` | Run artifacts mirroring the config tree |
 | `logs/` | Slurm job output (`logs/slurm/`) and batch summaries (`logs/batch/`); each run's `run.log` is in its results folder |
 | `reports/` | Dated reports (`YYYY-MM-DD/HH-MM-SS/report.tex`) and comparison CSVs |
-| `scripts/` | Entry points: `run`, `run_batch`, `make_report`, `generate_configs`, `plot_convergence` |
+| `scripts/` | Entry points: `run`, `run_batch`, `generate_configs`, `slurm/` |
 
 ## Citation / related work
 

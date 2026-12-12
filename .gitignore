@@ -37,6 +37,13 @@ reports/**/builds/
 *.png
 !docs/**/*.png
 
+# Local only, kept off GitHub: report tables, LaTeX and paper figures
+src/utils/report/
+scripts/make_report.py
+scripts/plot_convergence.py
+tests/test_report_tables.py
+tests/test_comparison_table.py
+
 # IDE / OS
 .idea/
 .vscode/
