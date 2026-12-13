@@ -45,7 +45,7 @@ a run; `budget.max_seconds` is an optional time limit. Per-step metrics are logg
 PDE problems and losses are defined with [jinns](https://mia_jinns.gitlab.io/jinns/index.html). BP-free methods optimize the flattened weight vector through a black-box objective API.
 
 BP methods start from the network's default initialization $x_0$ (equinox `Linear`:
-$U(-1/\sqrt{\text{fan\_in}}, 1/\sqrt{\text{fan\_in}})$, as PyTorch's `nn.Linear`). All BP-free
+$U(-1/\sqrt{\text{fan-in}}, 1/\sqrt{\text{fan-in}})$, as PyTorch's `nn.Linear`). All BP-free
 methods start from one shared population, seeded by the run seed: member 0 is $x_0$ and every
 weight of the other members is drawn uniformly from $[-0.5, 0.5]$ (`init_low`, `init_high`).
 Population-based methods use it as their first population; CMA-ES and Open-ES have no
