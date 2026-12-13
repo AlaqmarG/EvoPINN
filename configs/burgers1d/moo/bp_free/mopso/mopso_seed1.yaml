@@ -14,16 +14,17 @@ problem:
   extra:
     nu: 0.003183098861837907
 budget:
-  max_steps: 1000
-  population_size: 64
-  max_evals: 64000
+  max_steps: 64000
+  population_size: 128
+  archive_size: 9
 optimizer:
   name: mopso
   kwargs:
+    init_low: -0.5
+    init_high: 0.5
     xl: -2.0
     xu: 2.0
     archive_size: 80
-    sigma_init: 0.1
     inertia: 0.6
     cognitive: 2.0
     social: 2.0

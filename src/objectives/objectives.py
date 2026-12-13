@@ -157,7 +157,30 @@ class PINNObjectives:
         return fn
 
 
+def _batched(objectives: Any, kind: str) -> Callable:
+    """Jit-compiled ``vmap`` of the loss vector (``kind="vector"``) or of the bound
+    weighted sum (``kind="scalar"``), built once per objectives instance."""
+    cache = objectives.__dict__.setdefault("_batched_cache", {})
+    if kind not in cache:
+        if kind == "single":
+            cache[kind] = jax.jit(objectives.loss_vector)
+        else:
+            fn = objectives.loss_vector if kind == "vector" else objectives.__call__
+            cache[kind] = jax.jit(jax.vmap(fn))
+    return cache[kind]
+
+
+def member_objectives(objectives: Any, theta: Any) -> np.ndarray:
+    """``(n_obj,)`` loss vector of one flat weight vector (jit-compiled once)."""
+    return np.asarray(_batched(objectives, "single")(jnp.asarray(theta)), dtype=float)
+
+
 def population_objectives(objectives: Any, population: Any) -> np.ndarray:
     """``(n_pop, n_obj)`` loss vectors of a population of flat weight vectors."""
-    eval_vec = jax.jit(jax.vmap(objectives.loss_vector))
-    return np.asarray(eval_vec(jnp.asarray(population)), dtype=float)
+    return np.asarray(_batched(objectives, "vector")(jnp.asarray(population)), dtype=float)
+
+
+def population_fitness(objectives: Any, population: Any) -> np.ndarray:
+    """``(n_pop,)`` weighted sums (the instance's bound weights) of a population."""
+    out = _batched(objectives, "scalar")(jnp.asarray(population))
+    return np.asarray(out, dtype=float).reshape(-1)

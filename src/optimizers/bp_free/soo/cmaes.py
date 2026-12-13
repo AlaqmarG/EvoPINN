@@ -11,6 +11,7 @@ import numpy as np
 from evosax.algorithms import CMA_ES
 
 from src.optimizers.base import Budget, RunResult
+from src.optimizers.bp_free.init import INIT_HIGH, INIT_LOW
 from src.optimizers.bp_free.soo._evosax_loop import run_distribution_based
 
 
@@ -21,6 +22,8 @@ class CMAESOptimizer:
     name: str = "cmaes"
 
     seed: int = 0
+    init_low: float = INIT_LOW
+    init_high: float = INIT_HIGH
 
     sigma_init: float = 0.1
 
@@ -45,6 +48,8 @@ class CMAESOptimizer:
             budget=budget,
 
             seed=self.seed,
+            init_low=self.init_low,
+            init_high=self.init_high,
 
             es_params=params,
 

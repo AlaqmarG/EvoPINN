@@ -12,6 +12,7 @@ import numpy as np
 from src.metrics.front_history import front_snapshot_due, record_front_snapshot
 from src.objectives import population_objectives
 from src.optimizers.base import Budget, RunResult
+from src.optimizers.bp_free.init import INIT_HIGH, INIT_LOW, initial_population
 from src.train.history import (
     emit_training_step,
     empty_loss_history,
@@ -22,7 +23,7 @@ from src.train.history import (
 def _snapshot_population(
     budget: Budget, fitness_fn: Any, population: jnp.ndarray, *, step: int, evals: int
 ) -> None:
-    if hasattr(fitness_fn, "loss_vector") and front_snapshot_due(budget, evals):
+    if hasattr(fitness_fn, "loss_vector") and front_snapshot_due(budget, step):
         record_front_snapshot(
             budget,
             step=step,
@@ -65,11 +66,14 @@ def run_distribution_based(
     x0: np.ndarray,
     budget: Budget,
     seed: int = 0,
+    init_low: float = INIT_LOW,
+    init_high: float = INIT_HIGH,
     es_params: Any | None = None,
 ) -> RunResult:
     """Ask–eval–tell for CMA-ES / Open-ES style strategies."""
     key = jax.random.PRNGKey(seed)
-    solution = jnp.asarray(x0)
+    # Mean at member 0 of the shared BP-free start: x0, the default-initialized network.
+    solution = jnp.asarray(initial_population(x0, seed, 1, init_low, init_high)[0])
     params = es_params if es_params is not None else es.default_params
     key, subkey = jax.random.split(key)
     state = es.init(subkey, solution, params)
@@ -85,6 +89,7 @@ def run_distribution_based(
 
     eval_fn = jax.jit(jax.vmap(fitness_fn))
 
+    n_done = 0
     for gen in range(n_gen):
         key, key_ask, key_tell = jax.random.split(key, 3)
         population, state = es.ask(key_ask, state, params)
@@ -95,9 +100,8 @@ def run_distribution_based(
         record_best_in_population(history, fitness_fn, population, fitness)
         emit_training_step(budget, history)
         _snapshot_population(budget, fitness_fn, population, step=gen + 1, evals=n_evals)
-        if budget.max_evals is not None and n_evals >= budget.max_evals:
-            break
-        if budget.max_seconds is not None and (time.perf_counter() - t0) >= budget.max_seconds:
+        n_done = gen + 1
+        if budget.time_is_up(t0):
             break
 
     best_theta, best_fit = _best_from_state(es, state)
@@ -115,7 +119,7 @@ def run_distribution_based(
         mode="soo",
         extras={
             "population_size": pop_size,
-            "steps": n_gen,
+            "steps": n_done,
         },
     )
 
@@ -128,17 +132,14 @@ def run_population_based(
     x0: np.ndarray,
     budget: Budget,
     seed: int = 0,
-    sigma_init: float = 0.1,
+    init_low: float = INIT_LOW,
+    init_high: float = INIT_HIGH,
     es_params: Any | None = None,
 ) -> RunResult:
     """Ask–eval–tell for DE / GA / PSO (init needs population + fitness)."""
     key = jax.random.PRNGKey(seed)
     pop_size = budget.population_size
-    dim = int(np.asarray(x0).size)
-    key, key_init = jax.random.split(key)
-    noise = jax.random.normal(key_init, (pop_size, dim))
-    population = jnp.asarray(x0)[None, :] + sigma_init * noise
-    population = population.at[0].set(jnp.asarray(x0))
+    population = jnp.asarray(initial_population(x0, seed, pop_size, init_low, init_high))
 
     eval_fn = jax.jit(jax.vmap(fitness_fn))
     fitness = eval_fn(population)
@@ -156,6 +157,7 @@ def run_population_based(
     emit_training_step(budget, history)
     _snapshot_population(budget, fitness_fn, population, step=0, evals=n_evals)
 
+    n_done = 0
     for gen in range(n_gen):
         key, key_ask, key_tell = jax.random.split(key, 3)
         population, state = es.ask(key_ask, state, params)
@@ -166,9 +168,8 @@ def run_population_based(
         record_best_in_population(history, fitness_fn, population, fitness)
         emit_training_step(budget, history)
         _snapshot_population(budget, fitness_fn, population, step=gen + 1, evals=n_evals)
-        if budget.max_evals is not None and n_evals >= budget.max_evals:
-            break
-        if budget.max_seconds is not None and (time.perf_counter() - t0) >= budget.max_seconds:
+        n_done = gen + 1
+        if budget.time_is_up(t0):
             break
 
     best_theta, best_fit = _best_from_state(es, state)
@@ -186,6 +187,6 @@ def run_population_based(
         mode="soo",
         extras={
             "population_size": pop_size,
-            "steps": n_gen,
+            "steps": n_done,
         },
     )

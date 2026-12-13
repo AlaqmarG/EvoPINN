@@ -27,7 +27,7 @@ def test_smoke_nsga2_burgers():
     result = opt.minimize(
         fit,
         x0,
-        Budget(max_steps=2, population_size=8, max_evals=16),
+        Budget(max_steps=2, population_size=8),
     )
     assert result.mode == "moo"
     assert "pareto_F" in result.extras

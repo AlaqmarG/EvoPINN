@@ -1,0 +1,71 @@
+{
+  "allen_cahn1d/width20_depth3": {
+    "nadir": [
+      2.4629805630530557,
+      0.3327415999151737,
+      3.6231070532744107
+    ],
+    "objectives": [
+      "PDE",
+      "IC",
+      "BC"
+    ],
+    "n_samples": 100,
+    "key_seed": 0,
+    "problem_settings": {
+      "n_domain": 256,
+      "n_boundary": 128,
+      "n_initial": 128,
+      "tmax": 1.0,
+      "extra": {
+        "eps": 0.01
+      }
+    }
+  },
+  "burgers1d/width20_depth3": {
+    "nadir": [
+      0.02537331428135825,
+      0.728688931423844,
+      0.3527850599597794
+    ],
+    "objectives": [
+      "PDE",
+      "IC",
+      "BC"
+    ],
+    "n_samples": 100,
+    "key_seed": 0,
+    "problem_settings": {
+      "n_domain": 256,
+      "n_boundary": 128,
+      "n_initial": 128,
+      "tmax": 1.0,
+      "extra": {
+        "nu": 0.003183098861837907
+      }
+    }
+  },
+  "burgers1d/width8_depth2": {
+    "nadir": [
+      0.09964683421413789,
+      1.0479333872900345,
+      0.7018909305979515
+    ],
+    "objectives": [
+      "PDE",
+      "IC",
+      "BC"
+    ],
+    "n_samples": 100,
+    "key_seed": 0,
+    "problem_settings": {
+      "n_domain": 64,
+      "n_boundary": 32,
+      "n_initial": 32,
+      "tmax": 1.0,
+      "extra": {
+        "nu": 0.003183098861837907
+      }
+    }
+  }
+}

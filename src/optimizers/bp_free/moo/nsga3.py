@@ -12,6 +12,7 @@ from pymoo.operators.mutation.pm import PM
 from pymoo.util.ref_dirs import get_reference_directions
 
 from src.optimizers.base import Budget, RunResult
+from src.optimizers.bp_free.init import INIT_HIGH, INIT_LOW
 from src.optimizers.bp_free.moo._pymoo_loop import run_pymoo
 
 
@@ -22,7 +23,8 @@ class NSGA3Optimizer:
     xl: float = -2.0
     xu: float = 2.0
     n_partitions: int = 12
-    sigma_init: float = 0.1
+    init_low: float = INIT_LOW
+    init_high: float = INIT_HIGH
     crossover_prob: float = 1.0
     crossover_eta: float = 30.0
     mutation_prob: float = 0.9
@@ -48,5 +50,6 @@ class NSGA3Optimizer:
             seed=self.seed,
             xl=self.xl,
             xu=self.xu,
-            sigma_init=self.sigma_init,
+            init_low=self.init_low,
+            init_high=self.init_high,
         )

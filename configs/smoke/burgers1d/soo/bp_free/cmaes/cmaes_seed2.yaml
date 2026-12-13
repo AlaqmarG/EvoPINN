@@ -14,13 +14,13 @@ problem:
   extra:
     nu: 0.003183098861837907
 budget:
-  n_steps: 15
   max_steps: 3
   population_size: 8
-  max_evals: 24
 optimizer:
   name: cmaes
   kwargs:
+    init_low: -0.5
+    init_high: 0.5
     sigma_init: 0.1
 wandb:
   enabled: true

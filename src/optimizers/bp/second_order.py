@@ -57,7 +57,7 @@ class SecondOrderOptimizer:
     def minimize_problem(self, problem: ProblemBundle, budget: Budget, key: jax.Array) -> RunResult:
         import jinns
 
-        n_iter = budget.resolved_grad_steps()
+        n_iter = budget.resolved_steps()
         optimizer = self._make_optimizer()
         extra = _ssbfgs_extra_args() if self.variant == "ssbfgs" else None
         t0 = time.perf_counter()
@@ -107,7 +107,7 @@ class SecondOrderOptimizer:
             wall_time_s=wall,
             optimizer_name=self.name,
             mode="soo",
-            extras={"params": params},
+            extras={"params": params, "steps": n_iter},
         )
 
     def minimize(self, fitness: Any, x0: np.ndarray, budget: Budget) -> RunResult:

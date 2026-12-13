@@ -1,71 +1,62 @@
-"""Shared pymoo problem wrapper for PINN multi-objective fitness."""
+"""pymoo runs (MOO/BP-free, and GA with SBX+PM for SOO) on flat PINN weights."""
 
 from __future__ import annotations
 
+import time
 from typing import Any, Callable
 
 import numpy as np
 from pymoo.core.callback import Callback
 from pymoo.core.problem import Problem
 
+from src.optimizers.bp_free.init import INIT_HIGH, INIT_LOW, initial_population
+
 
 class _PymooTrainingCallback(Callback):
-    """Record loss history and stream steps to ``budget.step_callback`` each generation."""
+    """Per generation: loss history, logged metrics, front snapshots, time limit."""
 
-    def __init__(self, budget: Any, *, fitness: Any | None = None, moo: bool = True) -> None:
+    def __init__(self, budget: Any, *, fitness: Any, moo: bool = True) -> None:
         super().__init__()
-        from src.metrics.pareto import nondominated_front
         from src.train.history import empty_loss_history
 
         self.budget = budget
         self.fitness = fitness
         self.moo = moo
         self.history = empty_loss_history()
-        self._nondominated_front = nondominated_front
+        self.t0 = time.perf_counter()
+        self.last_gen = 0  # generations completed after the initial population
 
     def notify(self, algorithm) -> None:
         from src.metrics.front_history import front_snapshot_due, record_front_snapshot
+        from src.objectives import population_objectives
         from src.train.history import (
             append_objectives_to_history,
-            append_terms_to_history,
             emit_training_step,
+            log_step_due,
+            moo_step_metrics,
+            record_best_in_population,
         )
 
         pop = algorithm.pop
         pop_f = pop.get("F")
         if pop_f is None:
             return
-        pop_f = np.asarray(pop_f, dtype=float)
-        # Generations completed (the initial population is generation 0).
+        pop_x = np.asarray(pop.get("X"), dtype=float).reshape(len(pop), -1)
+        # Generations completed after the initial population (which is generation 0).
         gen, evals = int(algorithm.n_gen) - 1, int(algorithm.evaluator.n_eval)
+        self.last_gen = gen
         if self.moo:
-            if pop_f.ndim == 1:
-                pop_f = pop_f.reshape(1, -1)
-            if front_snapshot_due(self.budget, evals):
-                record_front_snapshot(
-                    self.budget, step=gen, evals=evals, F=pop_f, params=pop.get("X")
-                )
-            front = self._nondominated_front(pop_f)
-            scores = pop_f.sum(axis=1)
-            append_objectives_to_history(self.history, pop_f[int(np.argmin(scores))])
-            mo_extra: dict[str, float] | None = None
-            random_ref = getattr(self.budget, "mo_random_reference", None)
-            if random_ref is not None and front.size:
-                from src.metrics.pareto import mo_front_metrics
-
-                mo_extra = mo_front_metrics(front, random_ref)
-            emit_training_step(self.budget, self.history, extra_metrics=mo_extra)
-            return
+            pop_f = np.asarray(pop_f, dtype=float).reshape(len(pop), -1)
+            if front_snapshot_due(self.budget, gen):
+                record_front_snapshot(self.budget, step=gen, evals=evals, F=pop_f, params=pop_x)
+            append_objectives_to_history(self.history, pop_f[int(np.argmin(pop_f.sum(axis=1)))])
+            extra = None
+            if log_step_due(self.budget, len(self.history["total_loss"])):
+                extra = moo_step_metrics(self.budget, pop_f)
+            emit_training_step(self.budget, self.history, extra_metrics=extra)
         else:
-            import jax.numpy as jnp
-
-            pop_f = pop_f.reshape(-1)
-            pop_x = np.asarray(pop.get("X"), dtype=float)
-            if pop_x.ndim == 1:
-                pop_x = pop_x.reshape(1, -1)
-            if self.fitness is not None and front_snapshot_due(self.budget, evals):
-                from src.objectives import population_objectives
-
+            pop_f = np.asarray(pop_f, dtype=float).reshape(-1)
+            if front_snapshot_due(self.budget, gen):
                 record_front_snapshot(
                     self.budget,
                     step=gen,
@@ -73,45 +64,80 @@ class _PymooTrainingCallback(Callback):
                     F=population_objectives(self.fitness, pop_x),
                     params=pop_x,
                 )
-            best_idx = int(np.argmin(pop_f))
-            if self.fitness is not None and hasattr(self.fitness, "evaluate_terms"):
-                append_terms_to_history(
-                    self.history,
-                    self.fitness.evaluate_terms(jnp.asarray(pop_x[best_idx])),
-                )
-            else:
-                append_terms_to_history(
-                    self.history,
-                    {
-                        "dyn_loss": float("nan"),
-                        "initial_condition": float("nan"),
-                        "boundary_loss": float("nan"),
-                        "total_loss": float(pop_f[best_idx]),
-                    },
-                )
-        emit_training_step(self.budget, self.history)
+            record_best_in_population(self.history, self.fitness, pop_x, pop_f)
+            emit_training_step(self.budget, self.history)
+        if self.budget.time_is_up(self.t0):
+            algorithm.termination.force_termination = True
+
+
+def _use_shared_init(
+    algorithm: Any, *, x0: np.ndarray, seed: int, low: float, high: float
+) -> None:
+    """Start ``algorithm`` from the shared BP-free population (member 0 is ``x0``).
+
+    NSGA-II/III and GA read their sampling from ``algorithm.initialization``;
+    MOPSO-CD reads ``algorithm.sampling``. Both are set when present.
+    """
+    from pymoo.core.sampling import Sampling
+
+    class SharedInit(Sampling):
+        def _do(self, problem, n_samples, **kwargs):
+            X = initial_population(x0, seed, n_samples, low, high)
+            return np.clip(X, problem.xl, problem.xu)
+
+    sampling = SharedInit()
+    found = False
+    init = getattr(algorithm, "initialization", None)
+    if init is not None and hasattr(init, "sampling"):
+        init.sampling = sampling
+        found = True
+    if hasattr(algorithm, "sampling"):
+        algorithm.sampling = sampling
+        found = True
+    if not found:
+        raise TypeError(f"cannot set the initial population of {type(algorithm).__name__}")
 
 
 class FlatPINNProblem(Problem):
-    """pymoo Problem: minimize (L_pde, L_ic, L_bc) over flat NN weights."""
+    """pymoo Problem over flat NN weights; the whole population is evaluated in one
+    batched (``jax.vmap``) call."""
 
     def __init__(
         self,
         n_var: int,
         n_obj: int,
-        eval_fn: Callable[[np.ndarray], np.ndarray],
+        batch_fn: Callable[[np.ndarray], np.ndarray],
         xl: float = -2.0,
         xu: float = 2.0,
     ):
         super().__init__(n_var=n_var, n_obj=n_obj, n_ieq_constr=0, xl=xl, xu=xu)
-        self._eval_fn = eval_fn
+        self._batch_fn = batch_fn
 
     def _evaluate(self, x, out, *args, **kwargs):
-        # x: (n_pop, n_var)
-        f = np.zeros((x.shape[0], self.n_obj), dtype=float)
-        for i in range(x.shape[0]):
-            f[i] = np.asarray(self._eval_fn(x[i]), dtype=float).reshape(self.n_obj)
-        out["F"] = f
+        out["F"] = np.asarray(self._batch_fn(np.asarray(x, dtype=float))).reshape(len(x), self.n_obj)
+
+
+def _run(problem: Problem, algorithm: Any, budget: Any, callback: Any, seed: int) -> Any:
+    """``budget.resolved_steps()`` generations after the initial population (pymoo
+    counts the initial population as generation 1)."""
+    from pymoo.optimize import minimize
+
+    return minimize(
+        problem,
+        algorithm,
+        ("n_gen", budget.resolved_steps() + 1),
+        seed=seed,
+        verbose=False,
+        save_history=False,
+        callback=callback,
+    )
+
+
+def _final_population(res: Any) -> tuple[np.ndarray, np.ndarray]:
+    pop = res.algorithm.pop
+    X = np.asarray(pop.get("X"), dtype=float).reshape(len(pop), -1)
+    F = np.asarray(pop.get("F"), dtype=float).reshape(len(pop), -1)
+    return X, F
 
 
 def run_pymoo(
@@ -124,82 +150,47 @@ def run_pymoo(
     seed: int = 0,
     xl: float = -2.0,
     xu: float = 2.0,
-    sigma_init: float = 0.1,
+    init_low: float = INIT_LOW,
+    init_high: float = INIT_HIGH,
 ) -> Any:
-    import time
-
-    from pymoo.operators.sampling.rnd import FloatRandomSampling
-    from pymoo.optimize import minimize
-
+    """MOO/BP-free run; returns the final population (the runner scores its archive)."""
+    from src.metrics.pareto import nondominated_mask, pick_min_total
+    from src.objectives import population_objectives
     from src.optimizers.base import RunResult
 
     n_var = int(np.asarray(x0).size)
-    n_obj = int(np.asarray(fitness(np.asarray(x0))).size)
-    eval_np = fitness.as_numpy_fn()
-    problem = FlatPINNProblem(n_var=n_var, n_obj=n_obj, eval_fn=eval_np, xl=xl, xu=xu)
-
-    n_gen = budget.resolved_steps()
-    pop_size = budget.population_size
-
-    # Seed initial population around x0
-    class AroundX0(FloatRandomSampling):
-        def _do(self, problem, n_samples, **kwargs):
-            rng = np.random.default_rng(seed)
-            X = np.asarray(x0)[None, :] + sigma_init * rng.normal(size=(n_samples, n_var))
-            X[0] = np.asarray(x0)
-            X = np.clip(X, problem.xl, problem.xu)
-            return X
-
-    if hasattr(algorithm, "sampling"):
-        algorithm.sampling = AroundX0()
-
-    t0 = time.perf_counter()
-    train_cb = _PymooTrainingCallback(budget, moo=True)
-    res = minimize(
-        problem,
-        algorithm,
-        ("n_gen", n_gen),
-        seed=seed,
-        verbose=False,
-        save_history=False,
-        callback=train_cb,
+    n_obj = int(fitness.n_objectives())
+    problem = FlatPINNProblem(
+        n_var=n_var,
+        n_obj=n_obj,
+        batch_fn=lambda X: population_objectives(fitness, X),
+        xl=xl,
+        xu=xu,
     )
-    wall = time.perf_counter() - t0
+    _use_shared_init(algorithm, x0=x0, seed=seed, low=init_low, high=init_high)
 
-    # Collect Pareto front
-    F = np.asarray(res.F, dtype=float)
-    X = np.asarray(res.X, dtype=float)
-    if F.ndim == 1:
-        F = F.reshape(1, -1)
-        X = X.reshape(1, -1)
+    train_cb = _PymooTrainingCallback(budget, fitness=fitness, moo=True)
+    res = _run(problem, algorithm, budget, train_cb, seed)
+    wall = time.perf_counter() - train_cb.t0
 
-    # Select compromise solution: minimize sum of normalized objectives
-    f_min = F.min(axis=0)
-    f_max = F.max(axis=0)
-    denom = np.where(f_max - f_min < 1e-12, 1.0, f_max - f_min)
-    F_norm = (F - f_min) / denom
-    scores = F_norm.sum(axis=1)
-    best_idx = int(np.argmin(scores))
-    best_theta = X[best_idx]
-    best_fitness = F[best_idx]
-
-    history = train_cb.history
-
-
-    n_evals = pop_size * n_gen
+    X, F = _final_population(res)
+    nd = nondominated_mask(F)
+    best = int(np.flatnonzero(nd)[pick_min_total(F[nd])])
     return RunResult(
-        best_theta=best_theta,
-        best_fitness=best_fitness,
-        history=history,
-        n_evals=n_evals,
+        best_theta=X[best],
+        best_fitness=F[best],
+        history=train_cb.history,
+        n_evals=int(res.algorithm.evaluator.n_eval),
         wall_time_s=wall,
         optimizer_name=name,
         mode="moo",
         extras={
-            "pareto_params": X,
-            "pareto_F": F,
-            "population_size": pop_size,
-            "steps": n_gen,
+            "pareto_params": X[nd],
+            "pareto_F": F[nd],
+            "population_F": F,
+            "population_params": X,
+            "population_size": budget.population_size,
+            "steps": train_cb.last_gen,
         },
     )
 
@@ -214,78 +205,40 @@ def run_pymoo_soo(
     seed: int = 0,
     xl: float = -2.0,
     xu: float = 2.0,
-    sigma_init: float = 0.1,
+    init_low: float = INIT_LOW,
+    init_high: float = INIT_HIGH,
 ) -> Any:
-    """Single-objective pymoo minimize (e.g. GA with SBX+PM)."""
-    import time
-
-    from pymoo.operators.sampling.rnd import FloatRandomSampling
-    from pymoo.optimize import minimize
-
+    """Single-objective pymoo run (e.g. GA with SBX+PM) on the weighted sum."""
+    from src.objectives import population_fitness
     from src.optimizers.base import RunResult
 
     n_var = int(np.asarray(x0).size)
-    eval_np = fitness.as_numpy_fn()
-
-    class FlatPINNSOOProblem(Problem):
-        def __init__(self) -> None:
-            super().__init__(n_var=n_var, n_obj=1, n_ieq_constr=0, xl=xl, xu=xu)
-
-        def _evaluate(self, x, out, *args, **kwargs):
-            f = np.zeros((x.shape[0], 1), dtype=float)
-            for i in range(x.shape[0]):
-                f[i, 0] = float(eval_np(x[i]))
-            out["F"] = f
-
-    problem = FlatPINNSOOProblem()
-    n_gen = budget.resolved_steps()
-    pop_size = budget.population_size
-
-    class AroundX0(FloatRandomSampling):
-        def _do(self, problem, n_samples, **kwargs):
-            rng = np.random.default_rng(seed)
-            X = np.asarray(x0)[None, :] + sigma_init * rng.normal(size=(n_samples, n_var))
-            X[0] = np.asarray(x0)
-            X = np.clip(X, problem.xl, problem.xu)
-            return X
-
-    if hasattr(algorithm, "sampling"):
-        algorithm.sampling = AroundX0()
-
-    t0 = time.perf_counter()
-    train_cb = _PymooTrainingCallback(budget, fitness=fitness, moo=False)
-    res = minimize(
-        problem,
-        algorithm,
-        ("n_gen", n_gen),
-        seed=seed,
-        verbose=False,
-        save_history=False,
-        callback=train_cb,
+    problem = FlatPINNProblem(
+        n_var=n_var,
+        n_obj=1,
+        batch_fn=lambda X: population_fitness(fitness, X),
+        xl=xl,
+        xu=xu,
     )
-    wall = time.perf_counter() - t0
+    _use_shared_init(algorithm, x0=x0, seed=seed, low=init_low, high=init_high)
+
+    train_cb = _PymooTrainingCallback(budget, fitness=fitness, moo=False)
+    res = _run(problem, algorithm, budget, train_cb, seed)
+    wall = time.perf_counter() - train_cb.t0
 
     F = np.asarray(res.F, dtype=float).reshape(-1)
-    X = np.asarray(res.X, dtype=float)
-    if X.ndim == 1:
-        X = X.reshape(1, -1)
-    best_idx = int(np.argmin(F))
-    best_theta = X[best_idx]
-    best_fitness = float(F[best_idx])
-
-    history = train_cb.history
-
-    n_evals = pop_size * (n_gen + 1)
+    X = np.asarray(res.X, dtype=float).reshape(len(F), -1)
+    best = int(np.argmin(F))
     return RunResult(
-        best_theta=best_theta,
-        best_fitness=best_fitness,
-        history=history,
-        n_evals=n_evals,
+        best_theta=X[best],
+        best_fitness=float(F[best]),
+        history=train_cb.history,
+        n_evals=int(res.algorithm.evaluator.n_eval),
         wall_time_s=wall,
         optimizer_name=name,
         mode="soo",
         extras={
-            "population_size": pop_size,
-            "steps": n_gen,
+            "population_size": budget.population_size,
+            "steps": train_cb.last_gen,
         },
     )

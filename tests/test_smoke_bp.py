@@ -33,7 +33,7 @@ def _small_fitness(seed: int) -> tuple[PINNObjectives, np.ndarray]:
 def test_soo_bp_trains_one_network_on_unweighted_sum(name: str) -> None:
     fit, x0 = _small_fitness(4)
     kwargs = {"learning_rate": 1e-2} if name == "adam" else {}
-    result = create_optimizer(name, mode="soo", **kwargs).minimize(fit, x0, Budget(n_steps=20))
+    result = create_optimizer(name, mode="soo", **kwargs).minimize(fit, x0, Budget(max_steps=20))
 
     assert result.mode == "soo"
     assert result.n_evals == 20
@@ -48,7 +48,7 @@ def test_soo_bp_trains_one_network_on_unweighted_sum(name: str) -> None:
 def test_moo_bp_runs_and_returns_front(name: str) -> None:
     fit, x0 = _small_fitness(5)
     opt = create_optimizer(name, mode="moo", seed=5)
-    result = opt.minimize(fit, x0, Budget(max_steps=3, population_size=6, max_evals=18))
+    result = opt.minimize(fit, x0, Budget(max_steps=3, population_size=6))
 
     assert result.mode == "moo"
     assert result.n_evals == 18
@@ -65,7 +65,7 @@ def test_moo_bp_runs_and_returns_front(name: str) -> None:
 def test_moo_bp_members_diverge_and_improve() -> None:
     fit, x0 = _small_fitness(7)
     opt = create_optimizer("adam", mode="moo", seed=7, learning_rate=1e-2)
-    result = opt.minimize(fit, x0, Budget(max_steps=50, population_size=8, max_evals=400))
+    result = opt.minimize(fit, x0, Budget(max_steps=50, population_size=8))
     F_pop = np.asarray(result.extras["population_F"])
     # Different scalarizations lead to different solutions from the same start.
     assert np.unique(np.round(F_pop, 12), axis=0).shape[0] > 1

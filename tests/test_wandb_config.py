@@ -98,3 +98,12 @@ def test_run_without_wandb_project_stops_unless_wandb_is_off(tmp_path, monkeypat
     with pytest.raises(ValueError, match="No W&B project"):
         run_experiment(cfg, wandb_mode="offline")
     run_experiment(cfg, wandb_mode="disabled")  # no project needed
+
+
+def test_wall_clock_time_goes_to_wandb():
+    from src.train.logging_utils import wandb_final_metrics, wandb_train_step_metrics
+
+    step = wandb_train_step_metrics({"total_loss": 1.0, "elapsed_s": 12.5})
+    assert step["time/elapsed_s"] == 12.5
+    final = wandb_final_metrics({"wall_time_s": 30.0, "run_time_s": 41.0, "n_evals": 900})
+    assert final == {"time/train_s": 30.0, "time/total_s": 41.0, "n_evals": 900.0}

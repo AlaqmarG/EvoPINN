@@ -23,7 +23,7 @@ def test_smoke_adam_burgers():
     )
     fit = PINNObjectives.from_problem(problem).with_weights(jnp.ones(3))
     opt = AdamOptimizer(learning_rate=1e-2, verbose=False)
-    result = opt.minimize(fit, fit.initial_vector(), Budget(n_steps=5))
+    result = opt.minimize(fit, fit.initial_vector(), Budget(max_steps=5))
     assert result.n_evals == 5
     assert result.best_theta.size == fit.vector_dim()
     assert len(result.history["total_loss"]) == 5
@@ -42,7 +42,7 @@ def test_smoke_cmaes_burgers():
     result = opt.minimize(
         fit,
         x0,
-        Budget(max_steps=2, population_size=8, max_evals=16),
+        Budget(max_steps=2, population_size=8),
     )
     assert result.n_evals >= 8
     assert result.best_theta.shape == x0.shape

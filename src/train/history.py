@@ -73,6 +73,8 @@ def emit_history(budget: Any, history: dict[str, list]) -> None:
         return
     n = len(history["total_loss"])
     for step in range(1, n + 1):
+        if not log_step_due(budget, step):
+            continue
         payload = {
             k: float(history[k][step - 1])
             for k in LOSS_HISTORY_KEYS
@@ -83,17 +85,45 @@ def emit_history(budget: Any, history: dict[str, list]) -> None:
             cb(step, payload)
 
 
+def moo_step_metrics(budget: Any, F: np.ndarray) -> dict[str, float] | None:
+    """Front metrics (NHV, ...) of the Pareto archive of population objectives ``F``."""
+    random_ref = getattr(budget, "mo_random_reference", None)
+    F = np.asarray(F, dtype=float)
+    if random_ref is None or F.size == 0:
+        return None
+    from src.metrics.archive import hv_archive_mask
+    from src.metrics.pareto import mo_front_metrics, nadir_point
+
+    F = F.reshape(len(F), -1)
+    size = budget.resolved_archive_size() if hasattr(budget, "resolved_archive_size") else len(F)
+    mask = hv_archive_mask(F, nadir_point(random_ref), size)
+    return mo_front_metrics(F[mask], random_ref)
+
+
+def log_step_due(budget: Any, step: int) -> bool:
+    """Whether 1-based history row ``step`` is logged: the first, then every
+    ``budget.resolved_log_every()`` steps (per-step metrics are not needed at all
+    64,000 steps)."""
+    if getattr(budget, "step_callback", None) is None:
+        return False
+    every = budget.resolved_log_every() if hasattr(budget, "resolved_log_every") else 1
+    return int(step) == 1 or int(step) % every == 0
+
+
 def emit_training_step(
     budget: Any,
     history: dict[str, list],
     *,
     extra_metrics: dict[str, float] | None = None,
 ) -> None:
-    """Invoke ``budget.step_callback`` with the latest history row (1-based step index)."""
+    """Invoke ``budget.step_callback`` with the latest history row (1-based step index),
+    on logged steps only (``log_step_due``)."""
     cb = getattr(budget, "step_callback", None)
     if cb is None or not history.get("total_loss"):
         return
     step = len(history["total_loss"])
+    if not log_step_due(budget, step):
+        return
     payload = {
         k: float(history[k][-1])
         for k in LOSS_HISTORY_KEYS
@@ -117,8 +147,10 @@ def record_best_in_population(
     pop = np.asarray(population)
     best_idx = int(np.argmin(fit))
     theta = pop[best_idx]
-    if hasattr(fitness, "evaluate_terms"):
-        append_terms_to_history(history, fitness.evaluate_terms(jnp.asarray(theta)))
+    if hasattr(fitness, "loss_vector"):
+        from src.objectives import member_objectives
+
+        append_objectives_to_history(history, member_objectives(fitness, theta))
     else:
         append_terms_to_history(
             history,

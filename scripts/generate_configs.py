@@ -21,8 +21,13 @@ MOO_BP_FREE = ("nsga2", "nsga3", "mopso")
 
 
 def main() -> None:
+    # Clear the experiment configs, but keep the stored nadir (configs/nadir.json).
     if CONFIG_DIR.exists():
-        shutil.rmtree(CONFIG_DIR)
+        for child in CONFIG_DIR.iterdir():
+            if child.is_dir():
+                shutil.rmtree(child)
+            elif child.suffix == ".yaml":
+                child.unlink()
     CONFIG_DIR.mkdir(parents=True, exist_ok=True)
 
     seeds = list(DEFAULT_SEEDS)
@@ -50,38 +55,30 @@ def main() -> None:
     # distinct from the SOO/BP runs of the same optimizer.
     moo_specs = [(opt, "bp") for opt in MOO_BP] + [(opt, "bp_free") for opt in MOO_BP_FREE]
 
-    MAX_EVALS = 64_000
-    POP_SIZE = 64
-    MAX_STEPS = MAX_EVALS // POP_SIZE
-    budget_soo = {
-        "n_steps": MAX_EVALS,
-        "max_steps": MAX_STEPS,
-        "population_size": POP_SIZE,
-        "max_evals": MAX_EVALS,
-    }
-    budget_moo = {
-        "max_steps": MAX_STEPS,
-        "population_size": POP_SIZE,
-        "max_evals": MAX_EVALS,
-    }
-    # MOO/BP: N networks (one per loss weighting) for T steps each, N * T <= MAX_EVALS.
+    # Same number of iterations (steps / generations) for every family; MOO runs are
+    # scored on a Pareto archive of ARCHIVE_SIZE members, as many as MOO/BP networks.
+    STEPS = 64_000
+    BP_FREE_POP_SIZE = 128
     MOO_BP_NETWORKS = 9
-    MOO_BP_STEPS = MAX_EVALS // MOO_BP_NETWORKS
-    budget_moo_bp = {
-        "max_steps": MOO_BP_STEPS,
-        "population_size": MOO_BP_NETWORKS,
-        "max_evals": MOO_BP_NETWORKS * MOO_BP_STEPS,
+    ARCHIVE_SIZE = MOO_BP_NETWORKS
+    budgets = {
+        ("soo", "bp"): {"max_steps": STEPS, "population_size": 1},
+        ("moo", "bp"): {
+            "max_steps": STEPS,
+            "population_size": MOO_BP_NETWORKS,
+            "archive_size": ARCHIVE_SIZE,
+        },
+        ("soo", "bp_free"): {"max_steps": STEPS, "population_size": BP_FREE_POP_SIZE},
+        ("moo", "bp_free"): {
+            "max_steps": STEPS,
+            "population_size": BP_FREE_POP_SIZE,
+            "archive_size": ARCHIVE_SIZE,
+        },
     }
-    smoke_budget_soo = {
-        "n_steps": 15,
-        "max_steps": 3,
-        "population_size": 8,
-        "max_evals": 24,
-    }
-    smoke_budget_moo = {
-        "max_steps": 3,
-        "population_size": 12,
-        "max_evals": 36,
+    smoke_budgets = {
+        ("soo", "bp"): {"max_steps": 15, "population_size": 1},
+        ("soo", "bp_free"): {"max_steps": 3, "population_size": 8},
+        ("moo", "bp_free"): {"max_steps": 3, "population_size": 12, "archive_size": 9},
     }
 
     created: list[str] = []
@@ -125,7 +122,7 @@ def main() -> None:
                             "tmax": 1.0,
                             "extra": pcfg["extra"],
                         },
-                        "budget": budget_soo,
+                        "budget": budgets[("soo", paradigm)],
                         "optimizer": {"name": opt, "kwargs": ocfg["kwargs"]},
                         "wandb": {
                             "enabled": True,
@@ -161,7 +158,7 @@ def main() -> None:
                             "tmax": 1.0,
                             "extra": pcfg["extra"],
                         },
-                        "budget": budget_moo_bp if par == "bp" else budget_moo,
+                        "budget": budgets[("moo", par)],
                         "optimizer": {"name": opt, "kwargs": optimizer_kwargs(opt)},
                         "wandb": {
                             "enabled": True,
@@ -175,11 +172,11 @@ def main() -> None:
 
     smoke_seed = 2
     smoke_specs = (
-        ("adam", "soo", "bp", smoke_budget_soo, optimizer_kwargs("adam") | {"learning_rate": 0.01}),
-        ("cmaes", "soo", "bp_free", smoke_budget_soo, optimizer_kwargs("cmaes")),
-        ("nsga2", "moo", "bp_free", smoke_budget_moo, optimizer_kwargs("nsga2")),
+        ("adam", "soo", "bp", optimizer_kwargs("adam") | {"learning_rate": 0.01}),
+        ("cmaes", "soo", "bp_free", optimizer_kwargs("cmaes")),
+        ("nsga2", "moo", "bp_free", optimizer_kwargs("nsga2")),
     )
-    for opt, mode, paradigm, budget, kwargs in smoke_specs:
+    for opt, mode, paradigm, kwargs in smoke_specs:
         run_name = f"smoke_burgers1d_{opt}_seed{smoke_seed}"
         group = f"burgers1d_{opt}"
         rel_path = f"smoke/burgers1d/{mode}/{paradigm}/{opt}/{opt}_seed{smoke_seed}.yaml"
@@ -201,7 +198,7 @@ def main() -> None:
                     "tmax": 1.0,
                     "extra": {"nu": 0.003183098861837907},
                 },
-                "budget": budget,
+                "budget": smoke_budgets[(mode, paradigm)],
                 "optimizer": {"name": opt, "kwargs": kwargs},
                 "wandb": {
                     "enabled": True,

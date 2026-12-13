@@ -14,13 +14,13 @@ problem:
   extra:
     eps: 0.01
 budget:
-  n_steps: 64000
-  max_steps: 1000
-  population_size: 64
-  max_evals: 64000
+  max_steps: 64000
+  population_size: 128
 optimizer:
   name: ga
   kwargs:
+    init_low: -0.5
+    init_high: 0.5
     sigma_init: 0.1
     cr_prob: 0.5
 wandb:

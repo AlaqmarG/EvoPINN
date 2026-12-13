@@ -4,10 +4,11 @@ One loop serves both modes, so SOO and MOO runs of the same optimizer differ onl
 in the networks trained and their loss weights:
 
 - ``soo``: one network minimizing the unweighted sum ``L_pde + L_ic + L_bc``
-  for ``n_steps`` steps.
+  for ``max_steps`` steps.
 - ``moo``: ``population_size`` networks from the same ``x0``; member ``k``
   minimizes its own scalarization ``w_k @ (L_pde, L_ic, L_bc)`` for ``max_steps``
-  steps. The final non-dominated set of the members' objectives is the front.
+  steps. The members' final objectives are the population; the runner scores its
+  Pareto archive.
 
 All members are updated in one ``jax.vmap``-ed, jit-compiled step.
 """
@@ -24,10 +25,15 @@ import numpy as np
 import optax
 
 from src.metrics.front_history import front_snapshot_due, record_front_snapshot
-from src.metrics.pareto import mo_front_metrics, nondominated_front, pick_min_total
+from src.metrics.pareto import nondominated_front, pick_min_total
 from src.optimizers.base import Budget, RunResult
 from src.optimizers.bp.weights import sample_scalar_weights
-from src.train.history import emit_training_step, empty_loss_history
+from src.train.history import (
+    emit_training_step,
+    empty_loss_history,
+    log_step_due,
+    moo_step_metrics,
+)
 
 
 def _match_rows(F: np.ndarray, front: np.ndarray) -> np.ndarray:
@@ -53,7 +59,7 @@ def run_weighted_gd(
     """Train the PINN with an Optax optimizer on weighted sums of its loss terms.
 
     ``fitness.loss_vector(theta)`` must return the objective vector on a fixed batch.
-    Each member takes one optimizer step per training step, so the budget is
+    Each member takes one optimizer step per training step; ``n_evals`` counts
     ``members * steps`` gradient evaluations (L-BFGS line-search evaluations are not
     counted separately).
     """
@@ -61,13 +67,12 @@ def run_weighted_gd(
         raise ValueError(f"mode must be 'soo' or 'moo', got {mode!r}")
     moo = mode == "moo"
     n_obj = int(fitness.n_objectives())
+    n_steps = int(budget.resolved_steps())
     if moo:
         n_members = int(budget.population_size)
-        n_steps = int(budget.resolved_steps())
         weights = sample_scalar_weights(n_members, n_obj, seed)
     else:
         n_members = 1
-        n_steps = int(budget.resolved_grad_steps())
         weights = np.ones((1, n_obj), dtype=np.float64)
     loss_vector = fitness.loss_vector
     tx = make_transform()
@@ -97,26 +102,29 @@ def run_weighted_gd(
     w_arr = jnp.asarray(weights, dtype=jnp.float64)
 
     history = empty_loss_history()
-    random_ref = getattr(budget, "mo_random_reference", None)
     t0 = time.perf_counter()
 
+    n_done = 0
     for t in range(n_steps):
         # ``objs`` are the members' objectives at the parameters before this update.
         thetas_before = thetas
         thetas, states, objs = step(thetas, states, w_arr)
+        n_done = t + 1
         F_step = np.asarray(objs, dtype=float)
-        if front_snapshot_due(budget, n_members * t):
+        if front_snapshot_due(budget, t):
             record_front_snapshot(
                 budget, step=t, evals=n_members * t, F=F_step, params=np.asarray(thetas_before)
             )
-        front = nondominated_front(F_step) if moo else F_step
         best = F_step[pick_min_total(F_step)]
         history["dyn_loss"].append(float(best[0]))
         history["initial_condition"].append(float(best[1]))
         history["boundary_loss"].append(float(best[2]))
         history["total_loss"].append(float(best.sum()))
-        extra = mo_front_metrics(front, random_ref) if random_ref is not None and front.size else None
-        emit_training_step(budget, history, extra_metrics=extra)
+        if log_step_due(budget, len(history["total_loss"])):
+            extra = moo_step_metrics(budget, F_step) if moo else None
+            emit_training_step(budget, history, extra_metrics=extra)
+        if budget.time_is_up(t0):
+            break
 
     # Objectives at the final parameters.
     F = np.asarray(objectives_of(thetas), dtype=float)
@@ -128,11 +136,11 @@ def run_weighted_gd(
             best_theta=thetas_np[0],
             best_fitness=np.asarray(F[0].sum()),
             history=history,
-            n_evals=int(max(n_steps, 1)),
+            n_evals=int(n_done),
             wall_time_s=wall,
             optimizer_name=name,
             mode="soo",
-            extras={"final_objectives": F[0], "steps": n_steps},
+            extras={"final_objectives": F[0], "steps": n_done},
         )
 
     pareto_F = nondominated_front(F)
@@ -143,7 +151,7 @@ def run_weighted_gd(
         best_theta=np.asarray(pareto_params[best_idx]),
         best_fitness=np.asarray(pareto_F[best_idx]),
         history=history,
-        n_evals=int(n_members * max(n_steps, 1)),
+        n_evals=int(n_members * n_done),
         wall_time_s=wall,
         optimizer_name=name,
         mode="moo",
@@ -151,8 +159,9 @@ def run_weighted_gd(
             "pareto_params": pareto_params,
             "pareto_F": pareto_F,
             "population_F": F,
+            "population_params": thetas_np,
             "population_size": n_members,
-            "steps": n_steps,
+            "steps": n_done,
             "scalar_weights": weights,
         },
     )

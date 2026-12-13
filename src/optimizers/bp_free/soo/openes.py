@@ -12,6 +12,7 @@ import optax
 from evosax.algorithms import Open_ES
 
 from src.optimizers.base import Budget, RunResult
+from src.optimizers.bp_free.init import INIT_HIGH, INIT_LOW
 from src.optimizers.bp_free.soo._evosax_loop import run_distribution_based
 from src.optimizers.bp_free.soo._optax_factory import build_optax_optimizer
 
@@ -23,6 +24,8 @@ class OpenESOptimizer:
     name: str = "openes"
 
     seed: int = 0
+    init_low: float = INIT_LOW
+    init_high: float = INIT_HIGH
 
     sigma_init: float = 0.1
 
@@ -63,6 +66,8 @@ class OpenESOptimizer:
             budget=budget,
 
             seed=self.seed,
+            init_low=self.init_low,
+            init_high=self.init_high,
 
         )
 

@@ -296,6 +296,9 @@ def wandb_train_step_metrics(metrics: dict[str, float]) -> dict[str, float]:
         v = metrics.get(src)
         if isinstance(v, (int, float)):
             out[f"{name}/train"] = float(v)
+    elapsed = metrics.get("elapsed_s")
+    if isinstance(elapsed, (int, float)):
+        out["time/elapsed_s"] = float(elapsed)  # wall-clock seconds since training started
     return out
 
 
@@ -351,9 +354,25 @@ def wandb_mo_metrics(metrics: dict[str, Any]) -> dict[str, float]:
     return wandb_mo_eval_metrics(metrics)
 
 
+def wandb_time_metrics(metrics: dict[str, Any]) -> dict[str, float]:
+    """End-of-run wall-clock times (seconds) and the number of network evaluations."""
+    out: dict[str, float] = {}
+    for src, name in (("wall_time_s", "time/train_s"), ("run_time_s", "time/total_s")):
+        v = metrics.get(src)
+        if isinstance(v, (int, float)):
+            out[name] = float(v)
+    if isinstance(metrics.get("n_evals"), (int, float)):
+        out["n_evals"] = float(metrics["n_evals"])
+    return out
+
+
 def wandb_final_metrics(metrics: dict[str, Any]) -> dict[str, float]:
-    """All end-of-run W&B scalars: loss ``/eval`` plus MOO ``/eval`` hypervolume."""
-    return {**wandb_eval_metrics(metrics), **wandb_mo_eval_metrics(metrics)}
+    """All end-of-run W&B scalars: loss ``/eval``, MOO ``/eval`` hypervolume, times."""
+    return {
+        **wandb_eval_metrics(metrics),
+        **wandb_mo_eval_metrics(metrics),
+        **wandb_time_metrics(metrics),
+    }
 
 
 def _flatten_metrics(metrics: dict[str, Any], prefix: str = "") -> dict[str, Any]:

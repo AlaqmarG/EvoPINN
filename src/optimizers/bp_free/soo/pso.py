@@ -1,7 +1,5 @@
 """Particle Swarm Optimization via evosax (SOO/BP-free)."""
 
-
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -11,59 +9,35 @@ import numpy as np
 from evosax.algorithms import PSO
 
 from src.optimizers.base import Budget, RunResult
+from src.optimizers.bp_free.init import INIT_HIGH, INIT_LOW
 from src.optimizers.bp_free.soo._evosax_loop import run_population_based
 
 
 @dataclass
-
 class PSOOptimizer:
-
     name: str = "pso"
-
     seed: int = 0
-
-    sigma_init: float = 0.1
-
+    init_low: float = INIT_LOW
+    init_high: float = INIT_HIGH
     inertia: float = 0.75
-
     cognitive: float = 1.5
-
     social: float = 2.0
 
-
-
     def minimize(self, fitness: Any, x0: np.ndarray, budget: Budget) -> RunResult:
-
         es = PSO(population_size=budget.population_size, solution=np.asarray(x0))
-
         params = es.default_params.replace(
-
             inertia_coeff=self.inertia,
-
             cognitive_coeff=self.cognitive,
-
             social_coeff=self.social,
-
         )
-
         return run_population_based(
-
             name=self.name,
-
             es=es,
-
             fitness_fn=fitness,
-
             x0=x0,
-
             budget=budget,
-
             seed=self.seed,
-
-            sigma_init=self.sigma_init,
-
+            init_low=self.init_low,
+            init_high=self.init_high,
             es_params=params,
-
         )
-
-

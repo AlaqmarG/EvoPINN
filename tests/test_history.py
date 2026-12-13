@@ -54,3 +54,15 @@ def test_emit_training_step_adds_soo_hypervolume_from_losses() -> None:
     assert logged[0][1]["hypervolume"] > 0.0
     assert logged[0][1]["normalized_hypervolume"] > 0.0
     assert logged[0][1]["pareto_size"] == 1.0
+
+
+def test_metrics_are_logged_every_log_every_steps():
+    from src.optimizers.base import Budget
+    from src.train.history import log_step_due
+
+    budget = Budget(max_steps=64_000)
+    budget.step_callback = lambda step, metrics: None
+    assert budget.resolved_log_every() == 64  # about 1,000 logged steps per run
+    logged = [s for s in range(1, 64_001) if log_step_due(budget, s)]
+    assert logged[:3] == [1, 64, 128] and len(logged) == 1001
+    assert not log_step_due(Budget(max_steps=10), 1)  # nothing to log without a callback

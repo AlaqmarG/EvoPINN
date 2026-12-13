@@ -14,9 +14,9 @@ problem:
   extra:
     nu: 0.003183098861837907
 budget:
-  max_steps: 7111
+  max_steps: 64000
   population_size: 9
-  max_evals: 63999
+  archive_size: 9
 optimizer:
   name: sgd
   kwargs:

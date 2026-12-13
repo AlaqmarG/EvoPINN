@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from dataclasses import asdict, fields
 from pathlib import Path
 from typing import Any
@@ -13,14 +14,11 @@ import jax.numpy as jnp
 import numpy as np
 import yaml
 
+from src.metrics.archive import hv_archive_mask
 from src.metrics.front_history import HISTORY_FILE, front_recorder_from_config
 from src.metrics.knee_solution import evaluate_knee_solution
-from src.metrics.pareto import (
-    mo_front_metrics,
-    nadir_point,
-    pick_min_total,
-    sample_random_network_objectives,
-)
+from src.metrics.nadir import load_nadir
+from src.metrics.pareto import mo_front_metrics, nondominated_mask, pick_min_total
 from src.metrics.residual import residual_on_grid
 from src.metrics.solution_error import relative_l2_error
 from src.networks.params import replace_nn_params, unflatten_params
@@ -89,14 +87,19 @@ def problem_config_from_dict(cfg: dict[str, Any]) -> ProblemConfig:
 
 
 def budget_from_dict(cfg: dict[str, Any]) -> Budget:
+    """Budget from ``budget:``. Old keys: ``n_steps``/``max_generations`` mean ``max_steps``;
+    ``max_evals`` no longer limits a run and is ignored."""
     b = cfg.get("budget", {})
-    return Budget(
-        max_evals=b.get("max_evals"),
-        max_steps=b.get("max_steps", b.get("max_generations")),
-        max_seconds=b.get("max_seconds"),
-        population_size=int(b.get("population_size", 64)),
-        n_steps=b.get("n_steps", b.get("n_iter")),
-    )
+    steps = b.get("max_steps", b.get("max_generations", b.get("n_steps", b.get("n_iter"))))
+    kwargs: dict[str, Any] = {
+        "max_steps": None if steps is None else int(steps),
+        "archive_size": b.get("archive_size"),
+        "max_seconds": b.get("max_seconds"),
+        "log_every": b.get("log_every"),
+    }
+    if "population_size" in b:
+        kwargs["population_size"] = int(b["population_size"])
+    return Budget(**kwargs)
 
 
 def _apply_theta(problem, fitness: PINNObjectives, theta: np.ndarray):
@@ -125,6 +128,7 @@ def run_experiment(
     seed_override: int | None = None,
 ) -> dict[str, Any]:
     """Run one training experiment and write artifacts + logs."""
+    t_run = time.perf_counter()
     wandb_mode = wandb_mode or os.environ.get("WANDB_MODE") or None
     config_path = None if isinstance(config, dict) else str(config)
     if not isinstance(config, dict):
@@ -224,8 +228,11 @@ def run_experiment(
         else:
             eval_fitness = fitness.with_weights(jnp.ones(fitness.n_objectives()))
 
-        key, ref_key = jax.random.split(key)
-        random_ref_obj = sample_random_network_objectives(fitness, ref_key)
+        # Fixed nadir for this problem and architecture, shared by all seeds and methods
+        # (configs/nadir.json). As a 1-row matrix its per-objective max is the nadir.
+        nadir = load_nadir(problem_name, pcfg.width, pcfg.depth)
+        random_ref_obj = nadir.reshape(1, -1)
+        elog.info("Nadir (L_pde, L_ic, L_bc): %s", nadir.tolist())
 
         x0 = np.asarray(eval_fitness.initial_vector())
         n_params = int(x0.size)
@@ -237,10 +244,27 @@ def run_experiment(
 
         elog.info("Budget: %s", asdict(budget))
         budget.mo_random_reference = np.asarray(random_ref_obj, dtype=float)
-        budget.step_callback = lambda step, metrics: elog.log_train_step(step, metrics)
+        # Logged steps carry the wall-clock seconds since training started
+        # (``time/elapsed_s`` in W&B). NGD/ssBFGS (jinns) report their steps only after
+        # the solve, so their steps carry no time.
+        t_train: list[float] = []
+        live_steps = opt_name not in ("ngd", "ssbfgs")
+
+        def log_step(step: int, step_metrics: dict[str, float]) -> None:
+            if live_steps and t_train:
+                step_metrics = {**step_metrics, "elapsed_s": time.perf_counter() - t_train[0]}
+            elog.log_train_step(step, step_metrics)
+
+        budget.step_callback = log_step
+        if moo and budget.archive_size is None:
+            budget.archive_size = budget.resolved_archive_size()
         budget.front_recorder = front_recorder_from_config(
-            config, budget.max_evals or budget.resolved_grad_steps()
+            config,
+            budget.resolved_steps(),
+            archive_size=budget.archive_size if moo else None,
+            nadir=nadir,
         )
+        t_train.append(time.perf_counter())
         if opt_name in ("ngd", "ssbfgs") and hasattr(optimizer, "minimize_problem"):
             key, subkey = jax.random.split(key)
             result: RunResult = optimizer.minimize_problem(problem, budget, subkey)
@@ -252,9 +276,14 @@ def run_experiment(
         run_mode = result.mode if result.mode else mode
         knee_idx: int | None = None
         metrics_knee: dict[str, Any] | None = None
-        if (moo or result.mode == "moo") and "pareto_F" in result.extras:
-            F = np.asarray(result.extras["pareto_F"])
-            X = np.asarray(result.extras["pareto_params"])
+        moo_result = (moo or result.mode == "moo") and "population_F" in result.extras
+        if moo_result:
+            # Score the Pareto archive of the final population (at most archive_size
+            # members, by hypervolume contribution); the optimizer never saw it.
+            pop_F = np.asarray(result.extras["population_F"], dtype=float)
+            pop_X = np.asarray(result.extras["population_params"], dtype=float)
+            in_archive = hv_archive_mask(pop_F, nadir, budget.resolved_archive_size())
+            F, X = pop_F[in_archive], pop_X[in_archive]
             knee_idx = int(pick_min_total(F))
             metrics_knee = evaluate_knee_solution(problem, fitness, X, F)
             params = _apply_theta(problem, fitness, X[knee_idx])
@@ -267,7 +296,7 @@ def run_experiment(
             "group": group,
             "run_name": run_name,
             "n_evals": result.n_evals,
-            "wall_time_s": result.wall_time_s,
+            "wall_time_s": result.wall_time_s,  # training loop
             "mode": run_mode,
             "objective": objective_type(opt_name, mode=run_mode),
             "paradigm": paradigm(opt_name, mode=run_mode),
@@ -275,8 +304,7 @@ def run_experiment(
             "residuals": residuals,
             "best_fitness": np.asarray(result.best_fitness).tolist(),
             "n_params": n_params,
-            "random_reference_objectives": np.asarray(random_ref_obj, dtype=float).tolist(),
-            "nadir_objectives": np.asarray(nadir_point(random_ref_obj), dtype=float).tolist(),
+            "nadir_objectives": nadir.tolist(),
         }
 
         elog.info(
@@ -301,15 +329,14 @@ def run_experiment(
             )
             metrics["relative_l2"] = rel_l2
 
-        if (moo or result.mode == "moo") and "pareto_F" in result.extras:
-            F = np.asarray(result.extras["pareto_F"])
-            X = np.asarray(result.extras["pareto_params"])
+        if moo_result:
             metrics["single_solution"] = metrics_knee
-            mo_metrics = mo_front_metrics(F, random_ref_obj)
+            mo_metrics = mo_front_metrics(F, random_ref_obj)  # on the archive
             metrics.update(mo_metrics)
+            metrics["archive_size"] = int(budget.resolved_archive_size())
+            metrics["front_size"] = int(nondominated_mask(pop_F).sum())
             metrics["selected_objectives"] = metrics_knee["objectives"]
             np.save(run_dir / "knee_params.npy", np.asarray(X[knee_idx]))
-            final_params = X
         else:
             # SOO: treat the single solution as a 1-point front in (L_pde, L_ic, L_bc).
             F = np.asarray(
@@ -325,12 +352,21 @@ def run_experiment(
             mo_metrics = mo_front_metrics(F, random_ref_obj)
             metrics.update(mo_metrics)
             metrics["selected_objectives"] = F[0].tolist()
-            final_params = np.asarray(result.best_theta)[None, :]
 
-        # Fronts during training plus the final front (one row for SOO), with weights.
-        budget.front_recorder.finalize(
-            step=int(result.extras.get("steps") or 0), evals=int(result.n_evals), F=F, params=final_params
-        )
+        # Fronts during training plus the end of the run, with weights: for MOO the
+        # final population's non-dominated members with the archive marked; for SOO
+        # the single solution.
+        end_step = int(result.extras.get("steps") or 0)
+        if moo_result:
+            budget.front_recorder.finalize(
+                step=end_step, evals=int(result.n_evals), F=pop_F, params=pop_X,
+                in_archive=in_archive,
+            )
+        else:
+            budget.front_recorder.finalize(
+                step=end_step, evals=int(result.n_evals), F=F,
+                params=np.asarray(result.best_theta)[None, :],
+            )
         budget.front_recorder.save(run_dir / HISTORY_FILE)
 
         def predict_fn(z):
@@ -349,6 +385,13 @@ def run_experiment(
         )
         metrics["run_dir"] = str(run_dir)
         metrics["log_path"] = str(elog.log_path)
+        # Whole run: setup, training, evaluation and saving (not the W&B upload).
+        metrics["run_time_s"] = time.perf_counter() - t_run
+        elog.info(
+            "Wall-clock time: training %.1f s, whole run %.1f s",
+            result.wall_time_s,
+            metrics["run_time_s"],
+        )
 
         with open(run_dir / "metrics.json", "w", encoding="utf-8") as f:
             json.dump(metrics, f, indent=2)

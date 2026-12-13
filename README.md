@@ -12,21 +12,45 @@ Training **physics-informed neural networks (PINNs)** with JAX using optimizers:
 **BP** methods update the weights with gradients obtained by backpropagation; **BP-free**
 methods use loss values only.
 
-SOO/BP and MOO/BP share one training loop. With $N$ = `budget.population_size` and
-$T$ = `budget.max_steps`:
+### Budget
 
-- **SOO/BP** trains one network on the unweighted sum of the loss terms for $N \cdot T$ steps
-  (`budget.n_steps`).
-- **MOO/BP** trains $N$ networks from the same initialization for $T$ steps, each on its own
-  weighting of the loss terms. With $M$ loss terms, the first $M$ networks get the corners
-  ($M$ on one term, 0 on the others); the rest get Dirichlet(1, …, 1) draws (seeded by the run
-  seed). All weightings sum to $M$, so the centre weighting is $(1, …, 1)$: the SOO loss, at
-  the same scale.
+Every family runs the same number of iterations, $T$ = `budget.max_steps` (64,000 in the
+generated configs):
 
-Both use $N \cdot T$ gradient evaluations (`budget.max_evals`) and the same update rule, so
-the difference between them comes only from the population and its weightings.
+| Family | Setup | Iterations |
+|---|---|---|
+| SOO/BP | 1 network | $T$ steps |
+| MOO/BP | $N$ = 9 networks (`population_size`), one loss weighting each | $T$ steps |
+| SOO/BP-free | population of 128 (`population_size`) | $T$ generations |
+| MOO/BP-free | population of 128, Pareto archive of 9 (`archive_size`) | $T$ generations |
+
+SOO/BP and MOO/BP share one training loop and the same update rule. MOO/BP trains $N$
+networks from the same initialization, each on its own weighting of the loss terms. With $M$
+loss terms, the first $M$ networks get the corners ($M$ on one term, 0 on the others); the
+rest get Dirichlet(1, …, 1) draws (seeded by the run seed). All weightings sum to $M$, so the
+centre weighting is $(1, …, 1)$: the SOO loss, at the same scale.
+
+**Pareto archive.** MOO runs are scored on an archive of at most 9 members, as many as the
+MOO/BP networks, so no method is scored on a larger set. The archive is taken from the current
+population (not the best seen so far) and only for evaluation; the algorithms never see it.
+It holds the population's non-dominated members; while there are more than 9, the member with
+the smallest hypervolume contribution (in the nadir-normalized space of NHV, reference
+$(1, 1, 1)$) is removed. For MOO/BP the archive is simply its non-dominated networks. NHV,
+the other front metrics and the selected solution all come from the archive.
+
+The number of network evaluations (`n_evals`) and the wall time are recorded but do not stop
+a run; `budget.max_seconds` is an optional time limit. Per-step metrics are logged every
+`budget.log_every` steps (default: $T$ / 1000).
 
 PDE problems and losses are defined with [jinns](https://mia_jinns.gitlab.io/jinns/index.html). BP-free methods optimize the flattened weight vector through a black-box objective API.
+
+BP methods start from the network's default initialization $x_0$ (equinox `Linear`:
+$U(-1/\sqrt{\text{fan\_in}}, 1/\sqrt{\text{fan\_in}})$, as PyTorch's `nn.Linear`). All BP-free
+methods start from one shared population, seeded by the run seed: member 0 is $x_0$ and every
+weight of the other members is drawn uniformly from $[-0.5, 0.5]$ (`init_low`, `init_high`).
+Population-based methods use it as their first population; CMA-ES and Open-ES have no
+population and centre their search distribution on $x_0$. The search box `xl`, `xu` (pymoo methods) is
+separate and stays $[-2, 2]$.
 
 ## Setup
 
@@ -51,6 +75,20 @@ Each file sets:
 - `group` (e.g. `burgers1d_cmaes`) — one W&B group per problem × optimizer
 - `output_dir: results` (results root)
 
+### Fixed nadir for NHV
+
+NHV is the hypervolume of the front after dividing each loss by a nadir point, with reference
+point (1, 1, 1). The nadir is the worst value of each loss
+$(\mathcal{L}_{pde}, \mathcal{L}_{ic}, \mathcal{L}_{bc})$ over 100 randomly initialized networks.
+It is computed once per problem and architecture (width, depth) with a fixed key and stored in
+`configs/nadir.json`, so every seed and method of a problem uses the same scale. A run stops with
+an error if its problem and architecture have no entry. Add missing entries with:
+
+```bash
+python -m scripts.compute_nadir            # all configs; existing entries are kept
+python -m scripts.compute_nadir --force    # recompute every entry
+```
+
 ### Run one experiment
 
 ```bash
@@ -60,13 +98,19 @@ python -m scripts.run --config configs/burgers1d/soo/bp_free/cmaes/cmaes_seed0.y
 
 - Results → `results/<problem>/<mode>/<paradigm>/<method>/<method>_seed<N>/`
   - `run.log` (text log), `metrics.json`, `config.yaml` (the config as run), `solution.png` (the trained u(t, x))
-  - `pareto_history.npz`: Pareto fronts, losses $(\mathcal{L}_{pde}, \mathcal{L}_{ic}, \mathcal{L}_{bc})$
-    and weights, every `front_snapshots.every_evals` evaluations (default: a tenth of the budget)
-    plus the final front (one row for SOO). `front_snapshots.weights: false` keeps weights for the
-    final front only. Load with `load_front_history(path)` or `load_final_front(run_dir)` from
+  - `pareto_history.npz`: the non-dominated members of the population, their losses
+    $(\mathcal{L}_{pde}, \mathcal{L}_{ic}, \mathcal{L}_{bc})$ and weights, every
+    `front_snapshots.every_steps` steps (default: a tenth of the run) plus the end of the run
+    (one row for SOO). For MOO runs `in_archive` marks the 9-member Pareto archive.
+    `front_snapshots.weights: false` keeps weights for the end of the run only. Load with
+    `load_front_history(path)` or `load_final_front(run_dir)` (the archive, for MOO) from
     `src.metrics.front_history`.
   - `best_params.npy` (and `knee_params.npy` for MOO): flat weights of the selected network
-- W&B → the project and entity you set (see below)
+- W&B → the project and entity you set (see below). Besides the losses and front metrics,
+  each logged step has `time/elapsed_s` (wall-clock seconds since training started, compile
+  time included; not for NGD/ssBFGS, whose steps are reported after the solve), and the end
+  of the run has `time/train_s` (training loop), `time/total_s` (whole run) and `n_evals`.
+  `metrics.json` has the same times as `wall_time_s` and `run_time_s`.
 
 ### W&B settings from the shell
 
@@ -134,7 +178,7 @@ scripts/slurm/submit.sh def-<account> configs/burgers1d/soo -- --time=6:00:00
 | `results/` | Run artifacts mirroring the config tree |
 | `logs/` | Slurm job output (`logs/slurm/`) and batch summaries (`logs/batch/`); each run's `run.log` is in its results folder |
 | `reports/` | Dated reports (`YYYY-MM-DD/HH-MM-SS/report.tex`) and comparison CSVs |
-| `scripts/` | Entry points: `run`, `run_batch`, `slurm/` |
+| `scripts/` | Entry points: `run`, `run_batch`, `compute_nadir`, `slurm/` |
 
 ## Citation / related work
 
