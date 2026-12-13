@@ -28,7 +28,7 @@ optimizer:
     inertia: 0.6
     cognitive: 2.0
     social: 2.0
-    max_velocity_rate: 0.5
+    max_velocity_rate: 0.05
 wandb:
   enabled: true
   group: allen_cahn1d_mopso

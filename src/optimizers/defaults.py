@@ -107,7 +107,7 @@ DEFAULT_OPTIMIZER_KWARGS: dict[str, dict[str, Any]] = {
         "inertia": 0.6,
         "cognitive": 2.0,
         "social": 2.0,
-        "max_velocity_rate": 0.5,
+        "max_velocity_rate": 0.05,  # pymoo default 0.5 is too large for weights
     },
 
 }

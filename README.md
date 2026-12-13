@@ -52,6 +52,14 @@ Population-based methods use it as their first population; CMA-ES and Open-ES ha
 population and centre their search distribution on $x_0$. The search box `xl`, `xu` (pymoo methods) is
 separate and stays $[-2, 2]$.
 
+MOPSO-CD differs from pymoo's defaults in two ways. Its velocity limit `max_velocity_rate` is
+0.05 (pymoo: 0.5): steps are capped at `max_velocity_rate` × (`xu` − `xl`), and ±2 per weight
+throws the particles far from any useful network. Its personal-best update is fixed: when the
+new position and the personal best do not dominate each other, pymoo compares their crowding
+distance over just those two points, which is always infinite for both, so the new position is
+never taken; here the tie is broken at random, as in the original MOPSO-CD (Raquel & Naval,
+2005). See `src/optimizers/bp_free/moo/mopso.py`.
+
 ## Setup
 
 ```bash
