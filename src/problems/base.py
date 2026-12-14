@@ -43,6 +43,7 @@ class ProblemBundle:
         "boundary_loss",
     )
     u_ref: Callable[[jnp.ndarray], jnp.ndarray] | None = None
+    in_size: int = 2  # inputs of the network itself (1 for a steady 1-D problem)
     domain: dict[str, float] = field(
         default_factory=lambda: {
             "xmin": -1.0,

@@ -94,7 +94,7 @@ an error if its problem and architecture have no entry. Add missing entries with
 
 ```bash
 python -m scripts.compute_nadir            # all configs; existing entries are kept
-python -m scripts.compute_nadir --force    # recompute every entry
+python -m scripts.compute_nadir --force    # recompute the entries that have a config
 ```
 
 ### Run one experiment
@@ -120,7 +120,9 @@ python -m scripts.run --config configs/burgers1d/soo/bp_free/cmaes/cmaes_seed0.y
   of the run has `time/train_s` (training loop), `time/total_s` (whole run) and `n_evals`.
   `metrics.json` has the same times as `wall_time_s` and `run_time_s`.
 Burgers errors (`relative_l2`) saved before the reference was corrected are wrong and need
-recalculating. Their training losses are valid.
+recalculating. Their training losses are valid. Allen–Cahn errors exist only for `eps` = 0.01
+and `tmax` = 1, the settings of its numerical reference. The first Allen–Cahn run solves for that
+reference (a few seconds) and saves it in `src/problems/data/`, which git ignores.
 
 
 ### W&B settings from the shell
@@ -175,7 +177,7 @@ scripts/slurm/submit.sh def-<account> configs/burgers1d/soo -- --time=6:00:00
 
 | Path | Role |
 |------|------|
-| `src/problems/` | jinns-backed PDE definitions (Burgers, Allen–Cahn) |
+| `src/problems/` | jinns-backed PDE definitions (Burgers, Allen–Cahn, convection, reaction, Helmholtz, convection–diffusion) |
 | `src/networks/` | PINN MLP construction and parameter flattening |
 | `src/objectives/` | `PINNObjectives`: flat weights → loss terms (vector or weighted sum) |
 | `src/optimizers/bp/` | Adam, SGD, SGD+Nesterov, L-BFGS (one weighted-sum loop for SOO/BP and MOO/BP); NGD, ssBFGS (SOO only, jinns) |

@@ -67,5 +67,100 @@
         "nu": 0.003183098861837907
       }
     }
+  },
+  "convection1d/width20_depth3": {
+    "nadir": [
+      6.592653891232018,
+      0.8857842891327758,
+      0.16098163183986086
+    ],
+    "objectives": [
+      "PDE",
+      "IC",
+      "BC"
+    ],
+    "n_samples": 100,
+    "key_seed": 0,
+    "problem_settings": {
+      "n_domain": 256,
+      "n_boundary": 128,
+      "n_initial": 128,
+      "tmax": 1.0,
+      "extra": {
+        "beta": 30.0
+      }
+    }
+  },
+  "convection_diffusion1d/width20_depth3": {
+    "nadir": [
+      1.3007313262809885,
+      0.0,
+      1.9196179761186831
+    ],
+    "objectives": [
+      "PDE",
+      "IC",
+      "BC"
+    ],
+    "n_samples": 100,
+    "key_seed": 0,
+    "problem_settings": {
+      "n_domain": 256,
+      "n_boundary": 128,
+      "n_initial": 128,
+      "tmax": 1.0,
+      "extra": {
+        "v": 6.0,
+        "k": 1.0
+      }
+    }
+  },
+  "helmholtz2d/width20_depth3": {
+    "nadir": [
+      5764.125698899728,
+      0.0,
+      0.550574512108534
+    ],
+    "objectives": [
+      "PDE",
+      "IC",
+      "BC"
+    ],
+    "n_samples": 100,
+    "key_seed": 0,
+    "problem_settings": {
+      "n_domain": 256,
+      "n_boundary": 128,
+      "n_initial": 128,
+      "tmax": 1.0,
+      "extra": {
+        "a1": 1.0,
+        "a2": 4.0,
+        "k": 1.0
+      }
+    }
+  },
+  "reaction1d/width20_depth3": {
+    "nadir": [
+      15.06504619089151,
+      0.7329878370682746,
+      0.16098163183986086
+    ],
+    "objectives": [
+      "PDE",
+      "IC",
+      "BC"
+    ],
+    "n_samples": 100,
+    "key_seed": 0,
+    "problem_settings": {
+      "n_domain": 256,
+      "n_boundary": 128,
+      "n_initial": 128,
+      "tmax": 1.0,
+      "extra": {
+        "rho": 5.0
+      }
+    }
   }
 }

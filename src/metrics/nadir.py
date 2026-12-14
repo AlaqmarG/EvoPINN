@@ -36,7 +36,7 @@ def read_nadir_table(path: str | Path | None = None) -> dict[str, Any]:
 def write_nadir_table(table: dict[str, Any], path: str | Path | None = None) -> Path:
     p = Path(path) if path is not None else NADIR_FILE
     p.parent.mkdir(parents=True, exist_ok=True)
-    with open(p, "w", encoding="utf-8") as f:
+    with open(p, "w", encoding="utf-8", newline="\n") as f:
         json.dump(dict(sorted(table.items())), f, indent=2)
         f.write("\n")
     return p

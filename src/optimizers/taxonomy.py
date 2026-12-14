@@ -54,6 +54,10 @@ OPTIMIZER_DISPLAY_NAMES: dict[str, str] = {
 PROBLEM_DISPLAY_NAMES: dict[str, str] = {
     "burgers1d": "Burgers 1D",
     "allen_cahn1d": "Allen--Cahn 1D",
+    "convection1d": "Convection 1D",
+    "reaction1d": "Reaction 1D",
+    "helmholtz2d": "Helmholtz 2D",
+    "convection_diffusion1d": "Convection--Diffusion 1D",
 }
 
 

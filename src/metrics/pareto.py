@@ -190,7 +190,7 @@ def sample_random_network_objectives(
         _, init_nn_params = create_pinn_mlp(
             k,
             eq_type="PDENonStatio",
-            in_size=2,
+            in_size=int(getattr(fitness.problem, "in_size", 2)),
             width=int(cfg.width),
             depth=int(cfg.depth),
             out_size=1,
