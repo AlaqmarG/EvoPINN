@@ -3,8 +3,8 @@
 Training **physics-informed neural networks (PINNs)** with JAX using optimizers:
 
 1. **SOO** (single-objective)
-   - **BP** (backprop-based): Adam, SGD, SGD+Nesterov, L-BFGS; plus NGD and ssBFGS (jinns) as SOO-only PINN baselines
-   - **BP-free** (backprop-free): CMA-ES, Open-ES, DE, GA, PSO
+   - **BP** (backprop-based): Adam, SGD, SGD+Nesterov, L-BFGS; plus NGD and ssBFGS (jinns) and Adam+L-BFGS as SOO-only PINN baselines
+   - **BP-free** (backprop-free): CMA-ES, xNES, Sep-CMA-ES, SNES, Open-ES, PGPE, LM-MA-ES, DE, GA, PSO; plus random search as a control
 2. **MOO** (multi-objective)
    - **BP**: the same four backprop optimizers, run as parallel weighted-sum scalarization: a population of networks, each on its own weighting of the loss terms (`mode: moo`; vectorized with `jax.vmap`)
    - **BP-free**: NSGA-II, NSGA-III, MOPSO-CD
@@ -43,7 +43,8 @@ For the gradient methods this is the iterate with the lowest training loss, not 
 because a run can end on a loss spike.
 
 The number of network evaluations (`n_evals`) and the wall time are recorded but do not stop
-a run; `budget.max_seconds` is an optional time limit. Per-step metrics are logged every
+a run. NGD, ssBFGS and Adam+L-BFGS include their line-search trials in `n_evals`; plain L-BFGS counts
+one per step. `budget.max_seconds` is an optional time limit (NGD and ssBFGS ignore it). Per-step metrics are logged every
 `budget.log_every` steps (default: $T$ / 1000).
 
 PDE problems and losses are defined with [jinns](https://mia_jinns.gitlab.io/jinns/index.html). BP-free methods optimize the flattened weight vector through a black-box objective API.
@@ -52,8 +53,9 @@ BP methods start from the network's default initialization $x_0$ (equinox `Linea
 $U(-1/\sqrt{\text{fan-in}}, 1/\sqrt{\text{fan-in}})$, as PyTorch's `nn.Linear`). All BP-free
 methods start from one shared population, seeded by the run seed: member 0 is $x_0$ and every
 weight of the other members is drawn uniformly from $[-0.5, 0.5]$ (`init_low`, `init_high`).
-Population-based methods use it as their first population; CMA-ES and Open-ES have no
-population and centre their search distribution on $x_0$. The search box `xl`, `xu` (pymoo methods) is
+Population-based methods and random search use it as their first population; CMA-ES, xNES,
+Sep-CMA-ES, SNES, Open-ES, PGPE and LM-MA-ES have no population and centre their search
+distribution on $x_0$. The search box `xl`, `xu` (pymoo methods) is
 separate and stays $[-2, 2]$.
 
 MOPSO-CD differs from pymoo's defaults in two ways. Its velocity limit `max_velocity_rate` is
@@ -184,8 +186,8 @@ scripts/slurm/submit.sh def-<account> configs/burgers1d/soo -- --time=6:00:00
 | `src/problems/` | jinns-backed PDE definitions (Burgers, Allen–Cahn, convection, reaction, Helmholtz, convection–diffusion) |
 | `src/networks/` | PINN MLP construction and parameter flattening |
 | `src/objectives/` | `PINNObjectives`: flat weights → loss terms (vector or weighted sum) |
-| `src/optimizers/bp/` | Adam, SGD, SGD+Nesterov, L-BFGS (one weighted-sum loop for SOO/BP and MOO/BP); NGD, ssBFGS (SOO only, jinns) |
-| `src/optimizers/bp_free/soo/` | SOO/BP-free: CMA-ES, Open-ES, DE, GA, PSO (evosax) |
+| `src/optimizers/bp/` | Adam, SGD, SGD+Nesterov, L-BFGS (one weighted-sum loop for SOO/BP and MOO/BP); NGD, ssBFGS (SOO only, jinns); Adam+L-BFGS (SOO only) |
+| `src/optimizers/bp_free/soo/` | SOO/BP-free: CMA-ES, xNES, Sep-CMA-ES, SNES, Open-ES, PGPE, LM-MA-ES, DE, GA, PSO (evosax); random search |
 | `src/optimizers/bp_free/moo/` | MOO/BP-free: NSGA-II, NSGA-III, MOPSO-CD (pymoo) |
 | `src/metrics/` | Pareto front and solution-error metrics |
 | `src/train/` | Single-run driver and W&B logging |

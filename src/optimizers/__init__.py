@@ -7,6 +7,7 @@ from typing import Any
 
 from src.optimizers.base import Budget, Optimizer, RunResult
 from src.optimizers.bp import (
+    AdamLBFGSOptimizer,
     AdamOptimizer,
     LBFGSOptimizer,
     SGDNesterovOptimizer,
@@ -20,8 +21,14 @@ from src.optimizers.bp_free.soo.cmaes import CMAESOptimizer
 from src.optimizers.bp_free.soo.de import DEOptimizer
 from src.optimizers.bp_free.soo.ga import GAOptimizer
 from src.optimizers.bp_free.soo.ga_sbxpm import GASBXPMOptimizer
+from src.optimizers.bp_free.soo.lm_maes import LMMAESOptimizer
 from src.optimizers.bp_free.soo.openes import OpenESOptimizer
+from src.optimizers.bp_free.soo.pgpe import PGPEOptimizer
 from src.optimizers.bp_free.soo.pso import PSOOptimizer
+from src.optimizers.bp_free.soo.random_search import RandomSearchOptimizer
+from src.optimizers.bp_free.soo.sep_cmaes import SepCMAESOptimizer
+from src.optimizers.bp_free.soo.snes import SNESOptimizer
+from src.optimizers.bp_free.soo.xnes import XNESOptimizer
 from src.optimizers.taxonomy import (
     MOO_BP,
     MOO_BP_FREE,
@@ -43,16 +50,23 @@ BP_REGISTRY: dict[str, type] = {
     "lbfgs": LBFGSOptimizer,
 }
 
-# Single-objective only: jinns' NGD/ssBFGS and the EAs.
+# Single-objective only: jinns' NGD/ssBFGS, Adam+L-BFGS, the EAs and random search.
 SOO_REGISTRY: dict[str, type] = {
     "ngd": SecondOrderOptimizer,
     "ssbfgs": SecondOrderOptimizer,
+    "adam_lbfgs": AdamLBFGSOptimizer,
     "cmaes": CMAESOptimizer,
+    "xnes": XNESOptimizer,
+    "sep_cmaes": SepCMAESOptimizer,
+    "snes": SNESOptimizer,
     "openes": OpenESOptimizer,
+    "pgpe": PGPEOptimizer,
+    "lm_maes": LMMAESOptimizer,
     "de": DEOptimizer,
     "ga": GAOptimizer,
     "ga_sbxpm": GASBXPMOptimizer,
     "pso": PSOOptimizer,
+    "random_search": RandomSearchOptimizer,
 }
 
 MOO_REGISTRY: dict[str, type] = {
