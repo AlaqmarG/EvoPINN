@@ -366,10 +366,24 @@ def wandb_time_metrics(metrics: dict[str, Any]) -> dict[str, float]:
     return out
 
 
+def wandb_heldout_metrics(metrics: dict[str, Any]) -> dict[str, float]:
+    """Losses on the held-out points for W&B (from ``metrics['heldout']``)."""
+    heldout = metrics.get("heldout")
+    if not isinstance(heldout, dict):
+        return {}
+    return {
+        f"heldout/{name}": float(heldout[name])
+        for name in ("pde", "ic", "bc", "total")
+        if isinstance(heldout.get(name), (int, float))
+    }
+
+
 def wandb_final_metrics(metrics: dict[str, Any]) -> dict[str, float]:
-    """All end-of-run W&B scalars: loss ``/eval``, MOO ``/eval`` hypervolume, times."""
+    """All end-of-run W&B scalars: loss ``/eval``, held-out losses, MOO ``/eval``
+    hypervolume, times."""
     return {
         **wandb_eval_metrics(metrics),
+        **wandb_heldout_metrics(metrics),
         **wandb_mo_eval_metrics(metrics),
         **wandb_time_metrics(metrics),
     }

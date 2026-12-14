@@ -92,8 +92,15 @@ def test_wandb_final_metrics_combines_eval_and_mo():
         },
         "hypervolume": 0.42,
         "normalized_hypervolume": 1.1,
+        "heldout": {"pde": 0.5, "ic": 0.0, "bc": 0.2, "total": 0.7, "n_domain": 4096},
     }
     out = wandb_final_metrics(metrics)
+    assert {k: v for k, v in out.items() if k.startswith("heldout/")} == {
+        "heldout/pde": 0.5,
+        "heldout/ic": 0.0,
+        "heldout/bc": 0.2,
+        "heldout/total": 0.7,
+    }
     assert out["total_loss/eval"] == 1.0
     assert out["hypervolume/eval"] == 0.42
     assert out["norm_hypervolume/eval"] == 1.1

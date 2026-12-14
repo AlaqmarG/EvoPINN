@@ -112,6 +112,9 @@ python -m scripts.run --config configs/burgers1d/soo/bp_free/cmaes/cmaes_seed0.y
 
 - Results → `results/<problem>/<mode>/<paradigm>/<method>/<method>_seed<N>/`
   - `run.log` (text log), `metrics.json`, `config.yaml` (the config as run), `solution.png` (the trained u(t, x))
+  - In `metrics.json`: `relative_l2` against the reference on a 40 x 80 grid, and `heldout` with
+    the `pde`, `ic`, `bc` and `total` losses on points not used for training (also in W&B as
+    `heldout/<name>`)
   - `pareto_history.npz`: the non-dominated members of the population, their losses
     $(\mathcal{L}_{pde}, \mathcal{L}_{ic}, \mathcal{L}_{bc})$ and weights, every
     `front_snapshots.every_steps` steps (default: a tenth of the run) plus the end of the run
@@ -125,11 +128,17 @@ python -m scripts.run --config configs/burgers1d/soo/bp_free/cmaes/cmaes_seed0.y
   time included; not for NGD/ssBFGS, whose steps are reported after the solve), and the end
   of the run has `time/train_s` (training loop), `time/total_s` (whole run) and `n_evals`.
   `metrics.json` has the same times as `wall_time_s` and `run_time_s`.
+
 Burgers errors (`relative_l2`) saved before the reference was corrected are wrong and need
 recalculating. Their training losses are valid. Allen–Cahn errors exist only for `eps` = 0.01
 and `tmax` = 1, the settings of its numerical reference. The first Allen–Cahn run solves for that
 reference (a few seconds) and saves it in `src/problems/data/`, which git ignores.
 
+The held-out points are the same for every method and seed. By default there are 4 times as many
+as training points, and at least 4096 interior, 1024 boundary and 1024 initial points. An
+optional `heldout:` section in the config sets `n_domain`, `n_boundary`, `n_initial` and `seed`.
+The boundary of `convection_diffusion1d` is only x = 0 and x = 1, so its held-out `bc` uses the
+two training points. It and `helmholtz2d` have no initial condition, so their `ic` is 0.
 
 ### W&B settings from the shell
 
