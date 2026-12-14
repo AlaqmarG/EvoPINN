@@ -38,6 +38,10 @@ the smallest hypervolume contribution (in the nadir-normalized space of NHV, ref
 $(1, 1, 1)$) is removed. For MOO/BP the archive is simply its non-dominated networks. NHV,
 the other front metrics and the selected solution all come from the archive.
 
+**Returned network.** Every SOO method returns the best network it evaluated during the run.
+For the gradient methods this is the iterate with the lowest training loss, not the last one,
+because a run can end on a loss spike.
+
 The number of network evaluations (`n_evals`) and the wall time are recorded but do not stop
 a run; `budget.max_seconds` is an optional time limit. Per-step metrics are logged every
 `budget.log_every` steps (default: $T$ / 1000).

@@ -115,19 +115,22 @@ def emit_training_step(
     history: dict[str, list],
     *,
     extra_metrics: dict[str, float] | None = None,
+    step_offset: int = 0,
 ) -> None:
     """Invoke ``budget.step_callback`` with the latest history row (1-based step index),
-    on logged steps only (``log_step_due``)."""
+    on logged steps only (``log_step_due``). ``step_offset`` counts the steps done before
+    this history started (a run made of two phases)."""
     cb = getattr(budget, "step_callback", None)
     if cb is None or not history.get("total_loss"):
         return
-    step = len(history["total_loss"])
+    row = len(history["total_loss"])
+    step = row + step_offset
     if not log_step_due(budget, step):
         return
     payload = {
         k: float(history[k][-1])
         for k in LOSS_HISTORY_KEYS
-        if history.get(k) and len(history[k]) >= step
+        if history.get(k) and len(history[k]) >= row
     }
     if extra_metrics:
         payload.update({k: float(v) for k, v in extra_metrics.items()})
