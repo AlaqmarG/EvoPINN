@@ -119,6 +119,9 @@ python -m scripts.run --config configs/burgers1d/soo/bp_free/cmaes/cmaes_seed0.y
   time included; not for NGD/ssBFGS, whose steps are reported after the solve), and the end
   of the run has `time/train_s` (training loop), `time/total_s` (whole run) and `n_evals`.
   `metrics.json` has the same times as `wall_time_s` and `run_time_s`.
+Burgers errors (`relative_l2`) saved before the reference was corrected are wrong and need
+recalculating. Their training losses are valid.
+
 
 ### W&B settings from the shell
 
