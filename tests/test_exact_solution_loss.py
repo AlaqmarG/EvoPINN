@@ -17,8 +17,11 @@ jax.config.update("jax_enable_x64", True)
 from src.objectives.objectives import _scalarize_term
 from src.problems import PROBLEM_REGISTRY
 from src.problems.base import ProblemConfig, build_problem
+from src.problems.hjb import hjb_exact
 
-CASES = [(name, {}) for name in sorted(PROBLEM_REGISTRY)] + [
+# The inviscid Burgers reference comes from bisection, which has no derivative; its equation
+# is checked with finite differences in test_shock_references.py.
+CASES = [(name, {}) for name in sorted(PROBLEM_REGISTRY) if name != "inviscid_burgers1d"] + [
     ("burgers1d", {"tmax": 0.5}),
     ("burgers1d", {"tmax": 2.0}),
     ("burgers1d", {"extra": {"nu": 0.05}}),
@@ -34,13 +37,15 @@ def losses_of_reference(name, settings):
     cfg = ProblemConfig(width=8, depth=2, n_domain=512, n_boundary=64, n_initial=64, **settings)
     problem = build_problem(name, cfg, jax.random.PRNGKey(3))
     net = problem.loss.u
+    # An HJB problem's u_ref is its solution on a line through space, for the plots.
+    u_ref = hjb_exact if name.startswith("hjb") else problem.u_ref
 
     class Reference(type(net)):  # jinns only accepts its own network classes
         def __call__(self, z, params, *args, **kwargs):
             z = jnp.atleast_1d(z)
             if problem.in_size == 1:  # steady 1-D problem: u_ref takes (t, x), t unused
                 z = jnp.concatenate([jnp.zeros(1), z])
-            return problem.u_ref(z).reshape(1)
+            return u_ref(z).reshape(1)
 
     reference = object.__new__(Reference)
     for field in net.__dataclass_fields__:

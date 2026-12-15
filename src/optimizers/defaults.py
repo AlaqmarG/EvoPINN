@@ -28,6 +28,16 @@ DEFAULT_OPTIMIZER_KWARGS: dict[str, dict[str, Any]] = {
         "verbose": False,
     },
 
+    # Wang et al. 2022, Section 6.1.
+    "adam_adversarial": {
+        "learning_rate": 7e-4,
+        "inner_steps": 20,
+        "inner_step_size": 0.05,
+        "n_domain": 100,
+        "n_initial": 100,
+        "verbose": False,
+    },
+
     "cmaes": {
         "init_low": INIT_LOW,
         "init_high": INIT_HIGH,

@@ -13,6 +13,7 @@ from src.optimizers.bp import (
     SGDNesterovOptimizer,
     SGDOptimizer,
 )
+from src.optimizers.bp.adversarial import AdversarialAdamOptimizer
 from src.optimizers.bp.second_order import SecondOrderOptimizer
 from src.optimizers.bp_free.moo.mopso import MOPSOOptimizer
 from src.optimizers.bp_free.moo.nsga2 import NSGA2Optimizer
@@ -55,6 +56,7 @@ SOO_REGISTRY: dict[str, type] = {
     "ngd": SecondOrderOptimizer,
     "ssbfgs": SecondOrderOptimizer,
     "adam_lbfgs": AdamLBFGSOptimizer,
+    "adam_adversarial": AdversarialAdamOptimizer,
     "cmaes": CMAESOptimizer,
     "xnes": XNESOptimizer,
     "sep_cmaes": SepCMAESOptimizer,
