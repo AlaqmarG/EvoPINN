@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import warnings
+
 import jax
 import jax.numpy as jnp
 import pytest
@@ -35,3 +37,20 @@ def test_reference_initial_and_boundary_values(u_ref):
     for t in (0.2, 0.5, 1.0):
         assert float(u_ref(t, -1.0)) == pytest.approx(0.0, abs=1e-9)
         assert float(u_ref(t, 1.0)) == pytest.approx(0.0, abs=1e-9)
+
+
+def test_zero_viscosity_has_no_reference():
+    """Cole-Hopf needs nu > 0. Scoring nu = 0 used to crash after the whole run."""
+    with pytest.warns(UserWarning, match="inviscid_burgers1d"):
+        problem = build_problem("burgers1d", ProblemConfig(width=8, depth=2, extra={"nu": 0.0}))
+    assert problem.u_ref is None
+
+
+def test_inviscid_problem_keeps_its_reference_without_warning():
+    from src.problems.inviscid_burgers1d import inviscid_burgers_exact
+
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        problem = build_problem("inviscid_burgers1d", ProblemConfig(width=8, depth=2))
+    assert problem.u_ref is inviscid_burgers_exact
+    assert not [w for w in caught if "no reference solution" in str(w.message)]

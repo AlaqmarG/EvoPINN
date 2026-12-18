@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import warnings
+from collections.abc import Callable
+
 import equinox as eqx
 import jax
 import jax.numpy as jnp
@@ -60,6 +63,22 @@ class Burgers1D:
     """Burgers: u_t + u u_x - nu u_xx = 0 on [0,T] x [-1,1]."""
 
     name = "burgers1d"
+
+    def reference(self, nu: float, tmax: float) -> Callable[[jnp.ndarray], jnp.ndarray] | None:
+        """Reference for the solution error, or None (with a warning) when nu <= 0.
+
+        The Cole-Hopf formula needs nu > 0. Without it the run would train in full and
+        then fail while scoring, before anything is saved.
+        """
+        if nu <= 0.0:
+            warnings.warn(
+                f"burgers1d has no reference solution for nu={nu} (it needs nu > 0). "
+                "Use inviscid_burgers1d for nu = 0. This run reports losses but no "
+                "solution error.",
+                stacklevel=3,
+            )
+            return None
+        return lambda t_x: burgers_exact(t_x, nu, tmax)
 
     def build(self, config: ProblemConfig, key: jax.Array) -> ProblemBundle:
         nu = float(config.extra.get("nu", 0.01 / jnp.pi))
@@ -121,9 +140,6 @@ class Burgers1D:
             params=params,
         )
 
-        def u_ref(t_x: jnp.ndarray) -> jnp.ndarray:
-            return burgers_exact(t_x, nu, tmax)
-
         return ProblemBundle(
             name=self.name,
             u=u,
@@ -132,6 +148,6 @@ class Burgers1D:
             loss=loss,
             config=config,
             eq_param_names=(),
-            u_ref=u_ref,
+            u_ref=self.reference(nu, tmax),
             domain={"xmin": xmin, "xmax": xmax, "tmin": tmin, "tmax": tmax},
         )

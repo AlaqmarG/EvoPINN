@@ -45,9 +45,13 @@ class InviscidBurgers1D(Burgers1D):
 
     name = "inviscid_burgers1d"
 
+    def reference(self, nu: float, tmax: float):
+        """The entropy solution for nu = 0, whatever the added viscosity is."""
+        return inviscid_burgers_exact
+
     def build(self, config: ProblemConfig, key: jax.Array) -> ProblemBundle:
         if not 0.0 < float(config.tmax) <= 1.0:
             raise ValueError("the entropy solution is written for 0 < tmax <= 1")
         viscous = replace(config, extra={"nu": 0.0, **config.extra})
         bundle = super().build(viscous, key)
-        return replace(bundle, config=config, u_ref=inviscid_burgers_exact)
+        return replace(bundle, config=config)

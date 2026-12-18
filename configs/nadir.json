@@ -22,6 +22,30 @@
       }
     }
   },
+  "buckley_leverett1d/width20_depth3": {
+    "nadir": [
+      0.08615279962551771,
+      0.1555594686242717,
+      1.9740241588697702
+    ],
+    "objectives": [
+      "PDE",
+      "IC",
+      "BC"
+    ],
+    "n_samples": 100,
+    "key_seed": 0,
+    "problem_settings": {
+      "n_domain": 256,
+      "n_boundary": 128,
+      "n_initial": 128,
+      "tmax": 1.0,
+      "extra": {
+        "m": 2.0,
+        "nu": 0.0
+      }
+    }
+  },
   "burgers1d/width20_depth3": {
     "nadir": [
       0.02537331428135825,
@@ -137,6 +161,71 @@
         "a1": 1.0,
         "a2": 4.0,
         "k": 1.0
+      }
+    }
+  },
+  "hjb10d/width20_depth3": {
+    "nadir": [
+      0.008548840836818448,
+      4.061861259018923,
+      0.0
+    ],
+    "objectives": [
+      "PDE",
+      "IC",
+      "BC"
+    ],
+    "n_samples": 100,
+    "key_seed": 0,
+    "problem_settings": {
+      "n_domain": 256,
+      "n_boundary": 128,
+      "n_initial": 128,
+      "tmax": 1.0,
+      "extra": {}
+    }
+  },
+  "hjb2d/width20_depth3": {
+    "nadir": [
+      0.026544273601266224,
+      0.6062897143223209,
+      0.0
+    ],
+    "objectives": [
+      "PDE",
+      "IC",
+      "BC"
+    ],
+    "n_samples": 100,
+    "key_seed": 0,
+    "problem_settings": {
+      "n_domain": 256,
+      "n_boundary": 128,
+      "n_initial": 128,
+      "tmax": 1.0,
+      "extra": {}
+    }
+  },
+  "inviscid_burgers1d/width20_depth3": {
+    "nadir": [
+      0.025347059544810806,
+      0.728688931423844,
+      0.3527850599597794
+    ],
+    "objectives": [
+      "PDE",
+      "IC",
+      "BC"
+    ],
+    "n_samples": 100,
+    "key_seed": 0,
+    "problem_settings": {
+      "n_domain": 256,
+      "n_boundary": 128,
+      "n_initial": 128,
+      "tmax": 1.0,
+      "extra": {
+        "nu": 0.0
       }
     }
   },

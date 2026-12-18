@@ -13,6 +13,7 @@ from src.metrics.nadir import (
     read_nadir_table,
     write_nadir_table,
 )
+from src.problems import PROBLEM_REGISTRY
 from src.utils.configs import discover_configs
 
 
@@ -34,3 +35,10 @@ def test_load_nadir_roundtrip_and_missing(tmp_path):
     np.testing.assert_allclose(load_nadir("p", 4, 2, path), [1.0, 2.0, 3.0])
     with pytest.raises(KeyError, match="compute_nadir"):
         load_nadir("p", 8, 2, path)
+
+
+@pytest.mark.parametrize("name", sorted(PROBLEM_REGISTRY))
+def test_every_problem_has_a_nadir_for_the_default_network(name):
+    """Without an entry the runner stops before training (load_nadir raises KeyError)."""
+    nadir = load_nadir(name, 20, 3)
+    assert nadir.shape == (3,) and np.all(np.isfinite(nadir)) and np.all(nadir >= 0)
