@@ -16,6 +16,7 @@ import yaml
 
 from src.metrics.archive import hv_archive_mask
 from src.metrics.front_history import HISTORY_FILE, front_recorder_from_config
+from src.metrics.heldout import HeldoutConfig, heldout_losses
 from src.metrics.knee_solution import evaluate_knee_solution
 from src.metrics.nadir import load_nadir
 from src.metrics.pareto import mo_front_metrics, nondominated_mask, pick_min_total
@@ -306,6 +307,12 @@ def run_experiment(
             "n_params": n_params,
             "nadir_objectives": nadir.tolist(),
         }
+
+        # Scored on fixed points that differ from the training points (the same
+        # for every method and seed); problem.data is not touched.
+        metrics["heldout"] = heldout_losses(
+            problem, params, HeldoutConfig.from_dict(config.get("heldout"))
+        )
 
         elog.info(
             "Optimization finished: n_evals=%s wall_time_s=%.3f best_fitness=%s",

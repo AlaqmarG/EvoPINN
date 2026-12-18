@@ -25,6 +25,7 @@ htmlcov/
 # Results & local artifacts
 results/
 logs/
+src/problems/data/
 *.log
 wandb/
 # Reports: keep only LaTeX sources and PDFs (figures + compiled report)

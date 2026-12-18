@@ -3,8 +3,8 @@
 Training **physics-informed neural networks (PINNs)** with JAX using optimizers:
 
 1. **SOO** (single-objective)
-   - **BP** (backprop-based): Adam, SGD, SGD+Nesterov, L-BFGS; plus NGD and ssBFGS (jinns) as SOO-only PINN baselines
-   - **BP-free** (backprop-free): CMA-ES, Open-ES, DE, GA, PSO
+   - **BP** (backprop-based): Adam, SGD, SGD+Nesterov, L-BFGS; plus NGD and ssBFGS (jinns) and Adam+L-BFGS as SOO-only PINN baselines
+   - **BP-free** (backprop-free): CMA-ES, xNES, Sep-CMA-ES, SNES, Open-ES, PGPE, LM-MA-ES, DE, GA, PSO; plus random search as a control
 2. **MOO** (multi-objective)
    - **BP**: the same four backprop optimizers, run as parallel weighted-sum scalarization: a population of networks, each on its own weighting of the loss terms (`mode: moo`; vectorized with `jax.vmap`)
    - **BP-free**: NSGA-II, NSGA-III, MOPSO-CD
@@ -38,8 +38,13 @@ the smallest hypervolume contribution (in the nadir-normalized space of NHV, ref
 $(1, 1, 1)$) is removed. For MOO/BP the archive is simply its non-dominated networks. NHV,
 the other front metrics and the selected solution all come from the archive.
 
+**Returned network.** Every SOO method returns the best network it evaluated during the run.
+For the gradient methods this is the iterate with the lowest training loss, not the last one,
+because a run can end on a loss spike.
+
 The number of network evaluations (`n_evals`) and the wall time are recorded but do not stop
-a run; `budget.max_seconds` is an optional time limit. Per-step metrics are logged every
+a run. NGD, ssBFGS and Adam+L-BFGS include their line-search trials in `n_evals`; plain L-BFGS counts
+one per step. `budget.max_seconds` is an optional time limit (NGD and ssBFGS ignore it). Per-step metrics are logged every
 `budget.log_every` steps (default: $T$ / 1000).
 
 PDE problems and losses are defined with [jinns](https://mia_jinns.gitlab.io/jinns/index.html). BP-free methods optimize the flattened weight vector through a black-box objective API.
@@ -48,8 +53,9 @@ BP methods start from the network's default initialization $x_0$ (equinox `Linea
 $U(-1/\sqrt{\text{fan-in}}, 1/\sqrt{\text{fan-in}})$, as PyTorch's `nn.Linear`). All BP-free
 methods start from one shared population, seeded by the run seed: member 0 is $x_0$ and every
 weight of the other members is drawn uniformly from $[-0.5, 0.5]$ (`init_low`, `init_high`).
-Population-based methods use it as their first population; CMA-ES and Open-ES have no
-population and centre their search distribution on $x_0$. The search box `xl`, `xu` (pymoo methods) is
+Population-based methods and random search use it as their first population; CMA-ES, xNES,
+Sep-CMA-ES, SNES, Open-ES, PGPE and LM-MA-ES have no population and centre their search
+distribution on $x_0$. The search box `xl`, `xu` (pymoo methods) is
 separate and stays $[-2, 2]$.
 
 MOPSO-CD differs from pymoo's defaults in two ways. Its velocity limit `max_velocity_rate` is
@@ -94,7 +100,7 @@ an error if its problem and architecture have no entry. Add missing entries with
 
 ```bash
 python -m scripts.compute_nadir            # all configs; existing entries are kept
-python -m scripts.compute_nadir --force    # recompute every entry
+python -m scripts.compute_nadir --force    # recompute the entries that have a config
 ```
 
 ### Run one experiment
@@ -106,6 +112,9 @@ python -m scripts.run --config configs/burgers1d/soo/bp_free/cmaes/cmaes_seed0.y
 
 - Results → `results/<problem>/<mode>/<paradigm>/<method>/<method>_seed<N>/`
   - `run.log` (text log), `metrics.json`, `config.yaml` (the config as run), `solution.png` (the trained u(t, x))
+  - In `metrics.json`: `relative_l2` against the reference on a 40 x 80 grid, and `heldout` with
+    the `pde`, `ic`, `bc` and `total` losses on points not used for training (also in W&B as
+    `heldout/<name>`)
   - `pareto_history.npz`: the non-dominated members of the population, their losses
     $(\mathcal{L}_{pde}, \mathcal{L}_{ic}, \mathcal{L}_{bc})$ and weights, every
     `front_snapshots.every_steps` steps (default: a tenth of the run) plus the end of the run
@@ -119,6 +128,17 @@ python -m scripts.run --config configs/burgers1d/soo/bp_free/cmaes/cmaes_seed0.y
   time included; not for NGD/ssBFGS, whose steps are reported after the solve), and the end
   of the run has `time/train_s` (training loop), `time/total_s` (whole run) and `n_evals`.
   `metrics.json` has the same times as `wall_time_s` and `run_time_s`.
+
+Burgers errors (`relative_l2`) saved before the reference was corrected are wrong and need
+recalculating. Their training losses are valid. Allen–Cahn errors exist only for `eps` = 0.01
+and `tmax` = 1, the settings of its numerical reference. The first Allen–Cahn run solves for that
+reference (a few seconds) and saves it in `src/problems/data/`, which git ignores.
+
+The held-out points are the same for every method and seed. By default there are 4 times as many
+as training points, and at least 4096 interior, 1024 boundary and 1024 initial points. An
+optional `heldout:` section in the config sets `n_domain`, `n_boundary`, `n_initial` and `seed`.
+The boundary of `convection_diffusion1d` is only x = 0 and x = 1, so its held-out `bc` uses the
+two training points. It and `helmholtz2d` have no initial condition, so their `ic` is 0.
 
 ### W&B settings from the shell
 
@@ -172,11 +192,11 @@ scripts/slurm/submit.sh def-<account> configs/burgers1d/soo -- --time=6:00:00
 
 | Path | Role |
 |------|------|
-| `src/problems/` | jinns-backed PDE definitions (Burgers, Allen–Cahn) |
+| `src/problems/` | jinns-backed PDE definitions (Burgers, Allen–Cahn, convection, reaction, Helmholtz, convection–diffusion) |
 | `src/networks/` | PINN MLP construction and parameter flattening |
 | `src/objectives/` | `PINNObjectives`: flat weights → loss terms (vector or weighted sum) |
-| `src/optimizers/bp/` | Adam, SGD, SGD+Nesterov, L-BFGS (one weighted-sum loop for SOO/BP and MOO/BP); NGD, ssBFGS (SOO only, jinns) |
-| `src/optimizers/bp_free/soo/` | SOO/BP-free: CMA-ES, Open-ES, DE, GA, PSO (evosax) |
+| `src/optimizers/bp/` | Adam, SGD, SGD+Nesterov, L-BFGS (one weighted-sum loop for SOO/BP and MOO/BP); NGD, ssBFGS (SOO only, jinns); Adam+L-BFGS (SOO only) |
+| `src/optimizers/bp_free/soo/` | SOO/BP-free: CMA-ES, xNES, Sep-CMA-ES, SNES, Open-ES, PGPE, LM-MA-ES, DE, GA, PSO (evosax); random search |
 | `src/optimizers/bp_free/moo/` | MOO/BP-free: NSGA-II, NSGA-III, MOPSO-CD (pymoo) |
 | `src/metrics/` | Pareto front and solution-error metrics |
 | `src/train/` | Single-run driver and W&B logging |

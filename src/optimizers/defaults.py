@@ -20,10 +20,68 @@ DEFAULT_OPTIMIZER_KWARGS: dict[str, dict[str, Any]] = {
 
     "ssbfgs": {"verbose": False},
 
+    "adam_lbfgs": {
+        "learning_rate": 0.001,
+        "adam_fraction": 0.5,
+        "lbfgs_learning_rate": 1.0,
+        "history_size": 10,
+        "verbose": False,
+    },
+
+    # Wang et al. 2022, Section 6.1.
+    "adam_adversarial": {
+        "learning_rate": 7e-4,
+        "inner_steps": 20,
+        "inner_step_size": 0.05,
+        "n_domain": 100,
+        "n_initial": 100,
+        "verbose": False,
+    },
+
     "cmaes": {
         "init_low": INIT_LOW,
         "init_high": INIT_HIGH,
         "sigma_init": 0.1,
+    },
+
+    "xnes": {
+        "init_low": INIT_LOW,
+        "init_high": INIT_HIGH,
+        "sigma_init": 0.1,
+        "learning_rate_mean": 1.0,
+        "std_lr_scale": 1.0,
+    },
+
+    "sep_cmaes": {
+        "init_low": INIT_LOW,
+        "init_high": INIT_HIGH,
+        "sigma_init": 0.1,
+        "cov_lr_power": 0.0,
+    },
+
+    "snes": {
+        "init_low": INIT_LOW,
+        "init_high": INIT_HIGH,
+        "sigma_init": 0.1,
+        "learning_rate_mean": 1.0,
+        "std_lr_scale": 1.0,
+    },
+
+    "pgpe": {
+        "init_low": INIT_LOW,
+        "init_high": INIT_HIGH,
+        "sigma_init": 0.1,
+        "learning_rate": 0.01,
+        "max_velocity": 0.02,
+        "std_lr": 0.1,
+        "std_max_change": 0.2,
+    },
+
+    "lm_maes": {
+        "init_low": INIT_LOW,
+        "init_high": INIT_HIGH,
+        "sigma_init": 0.1,
+        "max_c_c": 1.0,
     },
 
     "openes": {
@@ -73,6 +131,11 @@ DEFAULT_OPTIMIZER_KWARGS: dict[str, dict[str, Any]] = {
         "cognitive": 1.5,
         "social": 2.0,
 
+    },
+
+    "random_search": {
+        "init_low": INIT_LOW,
+        "init_high": INIT_HIGH,
     },
 
     "nsga2": {

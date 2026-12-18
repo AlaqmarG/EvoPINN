@@ -9,6 +9,7 @@ import jinns
 from jaxtyping import Array, Float
 
 from src.networks.mlp import create_pinn_mlp
+from src.problems._reference import allen_cahn_reference
 from src.problems.base import ProblemBundle, ProblemConfig
 
 
@@ -19,6 +20,8 @@ class AllenCahnEquation(jinns.loss.PDENonStatio):
     .. math::
 
         u_t - \varepsilon^2 u_{xx} + 5 u^3 - 5 u = 0
+
+    Time is not rescaled (the data samples t in [tmin, tmax]), so ``Tmax`` is not used.
     """
 
     eps: Float[Array, ""] = eqx.field(converter=jnp.asarray, default=0.01, kw_only=True)
@@ -35,9 +38,7 @@ class AllenCahnEquation(jinns.loss.PDENonStatio):
         du_vals = du(t_x)
         eps2 = self.eps**2
         uu = u_(t_x)
-        return du_vals[0:1] + self.Tmax * (
-            -eps2 * d2u_dx(t_x)[1:2] + 5.0 * uu**3 - 5.0 * uu
-        )
+        return du_vals[0:1] - eps2 * d2u_dx(t_x)[1:2] + 5.0 * uu**3 - 5.0 * uu
 
 
 class AllenCahnBoundary(jinns.loss.BoundaryConditionAbstract):
@@ -52,7 +53,13 @@ class AllenCahnBoundary(jinns.loss.BoundaryConditionAbstract):
 
 
 class AllenCahn1D:
-    """Allen–Cahn on [0,T] x [-1,1] with cubic nonlinearity."""
+    """Allen–Cahn on [0,T] x [-1,1] with cubic nonlinearity.
+
+    The boundary condition is u = -1 at both walls. The common benchmark (Wang et al.,
+    arXiv:2308.08468) uses periodic u and u_x instead. The two solutions differ by about
+    2.5e-4 in relative L2 (at most 3e-3, at the walls), so errors near 1e-4 cannot be
+    compared directly with published ones.
+    """
 
     name = "allen_cahn1d"
 
@@ -108,7 +115,7 @@ class AllenCahn1D:
         loss = jinns.loss.LossPDENonStatio(
             u=u,
             loss_weights=loss_weights,
-            dynamic_loss=AllenCahnEquation(Tmax=tmax, eps=jnp.asarray(eps)),
+            dynamic_loss=AllenCahnEquation(eps=jnp.asarray(eps)),
             boundary_condition=AllenCahnBoundary(),
             initial_condition_fun=u0,
             params=params,
@@ -122,6 +129,6 @@ class AllenCahn1D:
             loss=loss,
             config=config,
             eq_param_names=(),
-            u_ref=None,
+            u_ref=allen_cahn_reference(eps, tmax),
             domain={"xmin": xmin, "xmax": xmax, "tmin": tmin, "tmax": tmax},
         )

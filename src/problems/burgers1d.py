@@ -13,7 +13,10 @@ from src.problems.base import ProblemBundle, ProblemConfig
 
 
 class BurgersEquation(jinns.loss.PDENonStatio):
-    r"""Burgers dynamics with viscosity stored on the loss module."""
+    r"""Burgers dynamics with viscosity stored on the loss module.
+
+    Time is not rescaled (the data samples t in [tmin, tmax]), so ``Tmax`` is not used.
+    """
 
     nu: Float[Array, ""] = eqx.field(converter=jnp.asarray, default=0.01 / jnp.pi, kw_only=True)
 
@@ -27,9 +30,30 @@ class BurgersEquation(jinns.loss.PDENonStatio):
         du = jax.grad(u_)
         d2u_dx = jax.grad(lambda z: du(z)[1])
         du_vals = du(t_x)
-        return du_vals[0:1] + self.Tmax * (
-            u_(t_x) * du_vals[1:2] - self.nu * d2u_dx(t_x)[1:2]
-        )
+        return du_vals[0:1] + u_(t_x) * du_vals[1:2] - self.nu * d2u_dx(t_x)[1:2]
+
+
+def burgers_exact(
+    t_x: jnp.ndarray, nu: float, tmax: float = 1.0, n_quad: int = 4001
+) -> jnp.ndarray:
+    r"""Exact solution for u(0, x) = -sin(pi x), by the Cole-Hopf transformation.
+
+    With y = x - sqrt(4 nu t) s and f(y) = exp(-cos(pi y) / (2 pi nu)):
+
+    .. math::
+
+        u(t, x) = -\frac{\int \sin(\pi y) f(y) e^{-s^2} ds}{\int f(y) e^{-s^2} ds}
+
+    ``t_x`` has shape ``(..., 2)`` and the result ``(..., 1)``. Needs float64.
+    """
+    t, x = t_x[..., 0:1], t_x[..., 1:2]
+    # |u| <= 1, so y stays within t of x: at most sqrt(tmax / (4 nu)) in units of s.
+    s_max = (tmax / (4.0 * nu)) ** 0.5 + 6.0
+    s = jnp.linspace(-s_max, s_max, n_quad)
+    y = x - jnp.sqrt(4.0 * nu * t) * s
+    # softmax normalizes the weights without overflow (the exponents reach about 50).
+    w = jax.nn.softmax(-jnp.cos(jnp.pi * y) / (2.0 * jnp.pi * nu) - s**2, axis=-1)
+    return -jnp.sum(w * jnp.sin(jnp.pi * y), axis=-1, keepdims=True)
 
 
 class Burgers1D:
@@ -91,16 +115,14 @@ class Burgers1D:
         loss = jinns.loss.LossPDENonStatio(
             u=u,
             loss_weights=loss_weights,
-            dynamic_loss=BurgersEquation(Tmax=tmax, nu=jnp.asarray(nu)),
+            dynamic_loss=BurgersEquation(nu=jnp.asarray(nu)),
             boundary_condition=jinns.loss.Dirichlet(),
             initial_condition_fun=u0,
             params=params,
         )
 
         def u_ref(t_x: jnp.ndarray) -> jnp.ndarray:
-            t = t_x[..., 0]
-            x = t_x[..., 1]
-            return (-jnp.sin(jnp.pi * x) * jnp.exp(-nu * (jnp.pi**2) * t))[..., None]
+            return burgers_exact(t_x, nu, tmax)
 
         return ProblemBundle(
             name=self.name,

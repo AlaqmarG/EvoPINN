@@ -14,10 +14,25 @@ Objective = Literal["soo", "moo"]
 Paradigm = Literal["bp", "bp_free"]
 
 # Backprop optimizers shared by SOO/BP and MOO/BP (one weighted-sum loop); the
-# config's ``mode`` decides. NGD and ssBFGS (jinns) are SOO-only baselines.
+# config's ``mode`` decides. NGD and ssBFGS (jinns) and Adam+L-BFGS are SOO-only.
 SHARED_BP = frozenset({"adam", "sgd", "sgd_nesterov", "lbfgs"})
-SOO_BP = SHARED_BP | {"ngd", "ssbfgs"}
-SOO_BP_FREE = frozenset({"cmaes", "openes", "de", "ga", "ga_sbxpm", "pso"})
+SOO_BP = SHARED_BP | {"ngd", "ssbfgs", "adam_lbfgs", "adam_adversarial"}
+SOO_BP_FREE = frozenset(
+    {
+        "cmaes",
+        "xnes",
+        "sep_cmaes",
+        "snes",
+        "openes",
+        "pgpe",
+        "lm_maes",
+        "de",
+        "ga",
+        "ga_sbxpm",
+        "pso",
+        "random_search",
+    }
+)
 MOO_BP = SHARED_BP
 MOO_BP_FREE = frozenset({"nsga2", "nsga3", "mopso"})
 
@@ -40,12 +55,20 @@ OPTIMIZER_DISPLAY_NAMES: dict[str, str] = {
     "lbfgs": "L-BFGS",
     "ngd": "NGD",
     "ssbfgs": "ssBFGS",
+    "adam_lbfgs": "Adam+L-BFGS",
+    "adam_adversarial": "Adversarial Adam",
     "cmaes": "CMA-ES",
+    "xnes": "xNES",
+    "sep_cmaes": "Sep-CMA-ES",
+    "snes": "SNES",
     "openes": "Open-ES",
+    "pgpe": "PGPE",
+    "lm_maes": "LM-MA-ES",
     "de": "DE",
     "ga": "GA (UC+GM)",
     "ga_sbxpm": "GA (SBX+PM)",
     "pso": "PSO",
+    "random_search": "Random search",
     "nsga2": "NSGA-II",
     "nsga3": "NSGA-III",
     "mopso": "MOPSO-CD",
@@ -54,6 +77,14 @@ OPTIMIZER_DISPLAY_NAMES: dict[str, str] = {
 PROBLEM_DISPLAY_NAMES: dict[str, str] = {
     "burgers1d": "Burgers 1D",
     "allen_cahn1d": "Allen--Cahn 1D",
+    "convection1d": "Convection 1D",
+    "reaction1d": "Reaction 1D",
+    "helmholtz2d": "Helmholtz 2D",
+    "convection_diffusion1d": "Convection--Diffusion 1D",
+    "inviscid_burgers1d": "Inviscid Burgers 1D",
+    "buckley_leverett1d": "Buckley--Leverett 1D",
+    "hjb2d": "HJB 2D",
+    "hjb10d": "HJB 10D",
 }
 
 

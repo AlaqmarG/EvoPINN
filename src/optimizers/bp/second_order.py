@@ -1,4 +1,9 @@
-"""jinns second-order / natural-gradient baselines."""
+"""jinns second-order / natural-gradient baselines.
+
+``jinns.solve`` runs the whole training in one call and returns only its last weights and
+the loss of each step. ``_tracked`` wraps the optimizer so that its state also keeps the
+best weights seen, the number of steps made and the line-search trials.
+"""
 
 from __future__ import annotations
 
@@ -6,8 +11,12 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
+import equinox as eqx
 import jax
+import jax.numpy as jnp
 import numpy as np
+import optax
+from jinns.optimizers._natural_gradient import NGDState
 
 from src.networks.params import flatten_params
 from src.optimizers.base import Budget, RunResult
@@ -35,12 +44,65 @@ def _ssbfgs_extra_args():
     }
 
 
+class _Tracking(eqx.Module):
+    best_params: Any
+    best_loss: jax.Array
+    steps: jax.Array
+    trials: jax.Array  # line-search trials of all steps
+
+
+class _TrackedState(eqx.Module):
+    tx_state: Any
+    tracking: _Tracking
+
+
+class _TrackedNGDState(NGDState):  # jinns takes the NGD path only for an NGDState
+    tracking: _Tracking
+
+
+def _tracked(tx: Any, loss_name: str) -> optax.GradientTransformationExtraArgs:
+    """``tx`` that also records a ``_Tracking``. ``loss_name`` is the keyword in which jinns
+    passes the loss at the current weights."""
+
+    def init(params):
+        state = tx.init(params)
+        zero = jnp.zeros((), dtype=int)
+        tracking = _Tracking(params, jnp.asarray(jnp.inf), zero, zero)
+        cls = _TrackedNGDState if isinstance(state, NGDState) else _TrackedState
+        return cls(tx_state=state, tracking=tracking)
+
+    def update(updates, state, params, **extra):
+        old = state.tracking
+        loss = extra[loss_name]
+        better = loss < old.best_loss  # NaN is never better
+        updates, tx_state = tx.update(updates, state.tx_state, params, **extra)
+        found = optax.tree_utils.tree_get_all_with_path(tx_state, "num_linesearch_steps")
+        tracking = _Tracking(
+            best_params=jax.tree.map(
+                lambda new, best: jnp.where(better, new, best), params, old.best_params
+            ),
+            best_loss=jnp.where(better, loss, old.best_loss),
+            steps=old.steps + 1,
+            trials=old.trials + sum(n for _, n in found),
+        )
+        return updates, type(state)(tx_state=tx_state, tracking=tracking)
+
+    return optax.GradientTransformationExtraArgs(init, update)
+
+
 @dataclass
 class SecondOrderOptimizer:
-    """Natural gradient (NGD) or ssBFGS via jinns.optimizers."""
+    """Natural gradient (NGD) or ssBFGS via jinns.optimizers.
+
+    Returns the best weights of the run, like the other families, and the last ones in
+    ``extras``. ``n_evals`` counts one evaluation per step plus the line-search trials. jinns
+    stops a run whose weights become NaN; the history then ends at that step.
+    """
 
     variant: str = "ngd"  # ngd | ssbfgs
     name: str = "ngd"
+    learning_rate: float = 1.0  # NGD only: step before the line search (jinns default)
+    gram_reg: float = 1e-5  # NGD only: ridge on the Gram matrix (jinns default)
     print_loss_every: int | None = None
     verbose: bool = False
 
@@ -51,14 +113,17 @@ class SecondOrderOptimizer:
         import jinns
 
         if self.variant == "ssbfgs":
-            return jinns.optimizers.self_scaled_bfgs_or_broyden(broyden=False)
-        return jinns.optimizers.vanilla_ngd()
+            return jinns.optimizers.scale_by_SSBroyden_family(method="SSBFGS")
+        return jinns.optimizers.vanilla_ngd(
+            sgd_learning_rate=float(self.learning_rate), gram_reg=float(self.gram_reg)
+        )
 
     def minimize_problem(self, problem: ProblemBundle, budget: Budget, key: jax.Array) -> RunResult:
         import jinns
 
         n_iter = budget.resolved_steps()
-        optimizer = self._make_optimizer()
+        loss_name = "value" if self.variant == "ssbfgs" else "loss_value"
+        optimizer = _tracked(self._make_optimizer(), loss_name)
         extra = _ssbfgs_extra_args() if self.variant == "ssbfgs" else None
         t0 = time.perf_counter()
         (
@@ -67,6 +132,7 @@ class SecondOrderOptimizer:
             loss_by_term,
             data,
             loss,
+            opt_state,
             *_rest,
         ) = jinns.solve(
             init_params=problem.params,
@@ -79,35 +145,56 @@ class SecondOrderOptimizer:
             key=key,
             extra_optax_args_and_kwargs=extra,
         )
+        tracking = opt_state.tracking
+        steps, trials = int(tracking.steps), int(tracking.trials)
+
+        # The loss of the last weights is not in jinns's list, so both candidates are scored.
+        _, batch = data.get_batch()
+        total_loss = jax.jit(lambda p: loss.evaluate(p, batch)[0])
+        final_fitness = float(total_loss(params))
+        best_fitness = float(total_loss(tracking.best_params))
+        final_theta, _ = flatten_params(params.nn_params)
+        if best_fitness < final_fitness or not np.isfinite(final_fitness):
+            params = tracking.best_params
+        else:
+            best_fitness = final_fitness
         wall = time.perf_counter() - t0
         problem.params = params
         problem.data = data
         problem.loss = loss
 
-        total_hist = [float(x) for x in np.asarray(total_loss_list)]
+        # jinns leaves zeros after an early stop.
+        total_hist = [float(x) for x in np.asarray(total_loss_list)[:steps]]
         history: dict[str, list] = {"total_loss": total_hist}
         if loss_by_term is not None:
             for term_name in ("dyn_loss", "initial_condition", "boundary_loss"):
                 vals = getattr(loss_by_term, term_name, None)
                 if vals is None:
                     continue
-                arr = np.asarray(vals)
+                arr = np.asarray(vals)[:steps]
                 if arr.ndim > 1:
                     arr = arr.reshape(arr.shape[0], -1).sum(axis=1)
                 history[term_name] = [float(x) for x in arr]
+            # Steady problems have no initial condition: that loss is 0, as elsewhere.
+            history.setdefault("initial_condition", [0.0] * len(total_hist))
 
         emit_history(budget, history)
 
         best_theta, _ = flatten_params(params.nn_params)
         return RunResult(
             best_theta=np.asarray(best_theta),
-            best_fitness=total_hist[-1] if total_hist else float("nan"),
+            best_fitness=best_fitness,
             history=history,
-            n_evals=n_iter,
+            n_evals=steps + trials,
             wall_time_s=wall,
             optimizer_name=self.name,
             mode="soo",
-            extras={"params": params, "steps": n_iter},
+            extras={
+                "params": params,
+                "steps": steps,
+                "final_theta": np.asarray(final_theta),
+                "final_fitness": final_fitness,
+            },
         )
 
     def minimize(self, fitness: Any, x0: np.ndarray, budget: Budget) -> RunResult:
