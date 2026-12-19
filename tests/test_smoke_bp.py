@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import jax
+import jax.numpy as jnp
 import matplotlib
 import numpy as np
 import pytest
@@ -39,9 +40,9 @@ def test_soo_bp_trains_one_network_on_unweighted_sum(name: str) -> None:
     assert result.n_evals == 20
     assert len(result.history["total_loss"]) == 20
     assert result.best_theta.shape == x0.shape
-    F_end = np.asarray(fit.loss_vector(result.best_theta))
+    F_end = np.asarray(fit.loss_vector(jnp.asarray(result.best_theta)))
     np.testing.assert_allclose(float(result.best_fitness), F_end.sum(), rtol=1e-6)
-    assert F_end.sum() < float(np.asarray(fit.loss_vector(x0)).sum())
+    assert F_end.sum() < float(np.asarray(fit.loss_vector(jnp.asarray(x0))).sum())
 
 
 @pytest.mark.parametrize("name", sorted(BP_REGISTRY))
@@ -69,7 +70,7 @@ def test_moo_bp_members_diverge_and_improve() -> None:
     F_pop = np.asarray(result.extras["population_F"])
     # Different scalarizations lead to different solutions from the same start.
     assert np.unique(np.round(F_pop, 12), axis=0).shape[0] > 1
-    start_total = float(np.asarray(fit.loss_vector(x0)).sum())
+    start_total = float(np.asarray(fit.loss_vector(jnp.asarray(x0))).sum())
     assert result.history["total_loss"][-1] < start_total
 
 

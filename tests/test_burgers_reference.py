@@ -17,8 +17,9 @@ NU = 0.01 / jnp.pi
 
 @pytest.fixture(scope="module")
 def u_ref():
-    problem = build_problem("burgers1d", ProblemConfig(width=8, depth=2))
-    return lambda t, x: problem.u_ref(jnp.array([t, x])).reshape(())
+    ref = build_problem("burgers1d", ProblemConfig(width=8, depth=2)).u_ref
+    assert ref is not None
+    return lambda t, x: ref(jnp.array([t, x])).reshape(())
 
 
 def test_reference_satisfies_pde(u_ref):

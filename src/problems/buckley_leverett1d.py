@@ -77,7 +77,7 @@ class InletBoundary(jinns.loss.BoundaryConditionAbstract):
     def equation_u(self, inputs, u, params):
         return (u(inputs[..., 0], params),)
 
-    def equation_f(self, inputs, params, **kwargs):
+    def equation_f(self, inputs, params, gridify: bool = False):
         return (jnp.ones((1,)),)
 
 

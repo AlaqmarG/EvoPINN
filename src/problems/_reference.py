@@ -26,6 +26,7 @@ import sys
 import uuid
 import warnings
 from pathlib import Path
+from typing import Any
 
 import jax
 import jax.numpy as jnp
@@ -138,7 +139,10 @@ def solve_fd(
     Returns ``t``, ``x`` (n + 1,) and u (len(t), n + 1).
     """
     from scipy.integrate import solve_ivp
-    from scipy.sparse import diags
+    from scipy.sparse import diags as _diags
+
+    # scipy leaves ``offsets`` unannotated with default 0, so type checkers read an int.
+    diags: Any = _diags
 
     x = np.linspace(-1.0, 1.0, n + 1)
     h = x[1] - x[0]

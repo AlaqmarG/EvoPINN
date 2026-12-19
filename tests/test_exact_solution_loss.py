@@ -39,6 +39,7 @@ def losses_of_reference(name, settings):
     net = problem.loss.u
     # An HJB problem's u_ref is its solution on a line through space, for the plots.
     u_ref = hjb_exact if name.startswith("hjb") else problem.u_ref
+    assert u_ref is not None
 
     class Reference(type(net)):  # jinns only accepts its own network classes
         def __call__(self, z, params, *args, **kwargs):

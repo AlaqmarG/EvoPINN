@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import os
 import time
-from dataclasses import asdict, fields
+from dataclasses import asdict, dataclass, fields
 from pathlib import Path
 from typing import Any
 
@@ -16,11 +16,11 @@ import yaml
 
 from src.metrics.archive import hv_archive_mask
 from src.metrics.front_history import HISTORY_FILE, front_recorder_from_config
-from src.metrics.heldout import HeldoutConfig, heldout_losses
 from src.metrics.knee_solution import evaluate_knee_solution
 from src.metrics.nadir import load_nadir
 from src.metrics.pareto import mo_front_metrics, nondominated_mask, pick_min_total
 from src.metrics.residual import residual_on_grid
+from src.metrics.testset import TestSetConfig, losses_on_test_set
 from src.networks.params import replace_nn_params, unflatten_params
 from src.objectives import PINNObjectives
 from src.optimizers import create_optimizer, is_moo
@@ -101,6 +101,22 @@ def budget_from_dict(cfg: dict[str, Any]) -> Budget:
     if "population_size" in b:
         kwargs["population_size"] = int(b["population_size"])
     return Budget(**kwargs)
+
+
+@dataclass(frozen=True)
+class _ScoredArchive:
+    """End of a MOO run: the final population, its scored archive and the chosen member."""
+
+    pop_F: np.ndarray  # objectives of every member of the final population
+    pop_X: np.ndarray  # their weight vectors
+    in_archive: np.ndarray  # which members the archive keeps
+    knee_x: np.ndarray  # weights of the member chosen from the archive
+    knee_metrics: dict[str, Any]
+
+    @property
+    def F(self) -> np.ndarray:
+        """Objectives of the archive members."""
+        return self.pop_F[self.in_archive]
 
 
 def _apply_theta(problem, fitness: PINNObjectives, theta: np.ndarray):
@@ -216,6 +232,8 @@ def run_experiment(
     elog.info("Problem=%s optimizer=%s mode=%s", problem_name, opt_name, mode)
 
     try:
+        if "heldout" in config:
+            raise ValueError("the config section 'heldout' is now called 'test'")
         pcfg = problem_config_from_dict(config)
         budget = budget_from_dict(config)
         key = jax.random.PRNGKey(seed)
@@ -277,19 +295,23 @@ def run_experiment(
             params = _apply_theta(problem, fitness, result.best_theta)
 
         run_mode = result.mode if result.mode else mode
-        knee_idx: int | None = None
-        metrics_knee: dict[str, Any] | None = None
-        moo_result = (moo or result.mode == "moo") and "population_F" in result.extras
-        if moo_result:
+        archive: _ScoredArchive | None = None  # MOO runs only
+        if (moo or result.mode == "moo") and "population_F" in result.extras:
             # Score the Pareto archive of the final population (at most archive_size
             # members, by hypervolume contribution); the optimizer never saw it.
             pop_F = np.asarray(result.extras["population_F"], dtype=float)
             pop_X = np.asarray(result.extras["population_params"], dtype=float)
             in_archive = hv_archive_mask(pop_F, nadir, budget.resolved_archive_size())
             F, X = pop_F[in_archive], pop_X[in_archive]
-            knee_idx = int(pick_min_total(F))
-            metrics_knee = evaluate_knee_solution(problem, fitness, X, F)
-            params = _apply_theta(problem, fitness, X[knee_idx])
+            knee_x = X[int(pick_min_total(F))]
+            archive = _ScoredArchive(
+                pop_F=pop_F,
+                pop_X=pop_X,
+                in_archive=in_archive,
+                knee_x=knee_x,
+                knee_metrics=evaluate_knee_solution(problem, fitness, X, F),
+            )
+            params = _apply_theta(problem, fitness, knee_x)
 
         residuals = residual_on_grid(problem, params)
         metrics: dict[str, Any] = {
@@ -313,8 +335,8 @@ def run_experiment(
 
         # Scored on fixed points that differ from the training points (the same
         # for every method and seed); problem.data is not touched.
-        metrics["heldout"] = heldout_losses(
-            problem, params, HeldoutConfig.from_dict(config.get("heldout"))
+        metrics["test"] = losses_on_test_set(
+            problem, params, TestSetConfig.from_dict(config.get("test"))
         )
 
         elog.info(
@@ -329,14 +351,25 @@ def run_experiment(
         # whose weights ``params`` now holds).
         metrics.update(problem.solution_metrics(params))
 
-        if moo_result:
-            metrics["single_solution"] = metrics_knee
-            mo_metrics = mo_front_metrics(F, random_ref_obj)  # on the archive
+        # Front metrics, then the fronts during training plus the end of the run, with
+        # weights: for MOO the final population's non-dominated members with the
+        # archive marked, for SOO the single solution.
+        end_step = int(result.extras.get("steps") or 0)
+        if archive is not None:
+            metrics["single_solution"] = archive.knee_metrics
+            mo_metrics = mo_front_metrics(archive.F, random_ref_obj)  # on the archive
             metrics.update(mo_metrics)
             metrics["archive_size"] = int(budget.resolved_archive_size())
-            metrics["front_size"] = int(nondominated_mask(pop_F).sum())
-            metrics["selected_objectives"] = metrics_knee["objectives"]
-            np.save(run_dir / "knee_params.npy", np.asarray(X[knee_idx]))
+            metrics["front_size"] = int(nondominated_mask(archive.pop_F).sum())
+            metrics["selected_objectives"] = archive.knee_metrics["objectives"]
+            np.save(run_dir / "knee_params.npy", np.asarray(archive.knee_x))
+            budget.front_recorder.finalize(
+                step=end_step,
+                evals=int(result.n_evals),
+                F=archive.pop_F,
+                params=archive.pop_X,
+                in_archive=archive.in_archive,
+            )
         else:
             # SOO: treat the single solution as a 1-point front of the problem's objectives.
             F = np.asarray(
@@ -345,19 +378,10 @@ def run_experiment(
             mo_metrics = mo_front_metrics(F, random_ref_obj)
             metrics.update(mo_metrics)
             metrics["selected_objectives"] = F[0].tolist()
-
-        # Fronts during training plus the end of the run, with weights: for MOO the
-        # final population's non-dominated members with the archive marked; for SOO
-        # the single solution.
-        end_step = int(result.extras.get("steps") or 0)
-        if moo_result:
             budget.front_recorder.finalize(
-                step=end_step, evals=int(result.n_evals), F=pop_F, params=pop_X,
-                in_archive=in_archive,
-            )
-        else:
-            budget.front_recorder.finalize(
-                step=end_step, evals=int(result.n_evals), F=F,
+                step=end_step,
+                evals=int(result.n_evals),
+                F=F,
                 params=np.asarray(result.best_theta)[None, :],
             )
         budget.front_recorder.save(run_dir / HISTORY_FILE)
@@ -374,16 +398,17 @@ def run_experiment(
 
         np.save(
             run_dir / "best_params.npy",
-            np.asarray(X[knee_idx] if knee_idx is not None else result.best_theta),
+            np.asarray(archive.knee_x if archive is not None else result.best_theta),
         )
         # Per-step losses of the problem's objectives and their total, saved here too
         # because W&B may be off.
-        loss_history = {
+        loss_history: dict[str, Any] = {
             k: np.asarray(result.history[k], dtype=float)
             for k in (*problem.objective_names, TOTAL_KEY)
             if result.history.get(k)
         }
         if loss_history:
+            # numpy's stub could match a key to ``allow_pickle: bool``, hence ``Any``.
             np.savez(run_dir / "loss_history.npz", **loss_history)
         metrics["run_dir"] = str(run_dir)
         metrics["log_path"] = str(elog.log_path)

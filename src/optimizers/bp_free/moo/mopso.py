@@ -30,14 +30,17 @@ class MOPSOCD(MOPSO_CD):
     """pymoo's MOPSO-CD with the personal-best tie broken at random."""
 
     def _update_pbest(self, new_pop):
+        pbest, pbest_f, rng = self.pbest, self.pbest_f, self.random_state
+        if pbest is None or pbest_f is None or rng is None:
+            raise RuntimeError("personal bests are updated only after the swarm is set up")
         for i in range(len(new_pop)):
-            f_new, f_old = new_pop[i].F, self.pbest_f[i]
+            f_new, f_old = new_pop[i].F, pbest_f[i]
             if self._dominates(f_old, f_new):
                 continue  # the personal best dominates: keep it
             # The new position dominates, or neither dominates (coin flip).
-            if self._dominates(f_new, f_old) or self.random_state.random() < 0.5:
-                self.pbest[i] = new_pop[i].copy()
-                self.pbest_f[i] = f_new.copy()
+            if self._dominates(f_new, f_old) or rng.random() < 0.5:
+                pbest[i] = new_pop[i].copy()
+                pbest_f[i] = f_new.copy()
 
 
 @dataclass

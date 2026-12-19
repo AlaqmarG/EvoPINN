@@ -92,8 +92,8 @@ Each file sets:
 ### Fixed nadir for NHV
 
 NHV is the hypervolume of the front after dividing each loss by a nadir point, with reference
-point (1, 1, 1). The nadir is the worst value of each loss
-$(\mathcal{L}_{pde}, \mathcal{L}_{ic}, \mathcal{L}_{bc})$ over 100 randomly initialized networks.
+point (1, ..., 1). The nadir is the worst value of each objective of the problem over 100
+randomly initialized networks.
 It is computed once per problem and architecture (width, depth) with a fixed key and stored in
 `configs/nadir.json`, so every seed and method of a problem uses the same scale. A run stops with
 an error if its problem and architecture have no entry. Add missing entries with:
@@ -112,19 +112,20 @@ python -m scripts.run --config configs/burgers1d/soo/bp_free/cmaes/cmaes_seed0.y
 
 - Results → `results/<problem>/<mode>/<paradigm>/<method>/<method>_seed<N>/`
   - `run.log` (text log), `metrics.json`, `config.yaml` (the config as run), `solution.png` (the trained u(t, x))
-  - In `metrics.json`: `relative_l2` against the reference on a 40 x 80 grid, and `heldout` with
-    the `pde`, `ic`, `bc` and `total` losses on points not used for training (also in W&B as
-    `heldout/<name>`)
+  - In `metrics.json`: `relative_l2` against the reference on a 40 x 80 grid (HJB adds the
+    paper's relative L1 and W1,1 errors and the largest error), and `test` with one loss per
+    objective of the problem (`pde`, `ic`, `bc` or `tc`) and the `total` on points not used for
+    training (also in W&B as `test/<name>`)
   - `pareto_history.npz`: the non-dominated members of the population, their losses
-    $(\mathcal{L}_{pde}, \mathcal{L}_{ic}, \mathcal{L}_{bc})$ and weights, every
+    (one per objective of the problem) and weights, every
     `front_snapshots.every_steps` steps (default: a tenth of the run) plus the end of the run
     (one row for SOO). For MOO runs `in_archive` marks the 9-member Pareto archive.
     `front_snapshots.weights: false` keeps weights for the end of the run only. Load with
     `load_front_history(path)` or `load_final_front(run_dir)` (the archive, for MOO) from
     `src.metrics.front_history`.
   - `best_params.npy` (and `knee_params.npy` for MOO): flat weights of the selected network
-  - `loss_history.npz`: the `dyn_loss`, `initial_condition`, `boundary_loss` and `total_loss`
-    the optimizer recorded at each step (for evolution strategies, the best member of each
+  - `loss_history.npz`: the loss of each objective of the problem and `total_loss`, as the
+    optimizer recorded them at each step (for evolution strategies, the best member of each
     generation), saved with or without W&B
 - W&B → the project and entity you set (see below). Besides the losses and front metrics,
   each logged step has `time/elapsed_s` (wall-clock seconds since training started, compile
@@ -137,11 +138,20 @@ recalculating. Their training losses are valid. Allen–Cahn errors exist only f
 and `tmax` = 1, the settings of its numerical reference. The first Allen–Cahn run solves for that
 reference (a few seconds) and saves it in `src/problems/data/`, which git ignores.
 
-The held-out points are the same for every method and seed. By default there are 4 times as many
+The test points are the same for every method and seed. By default there are 4 times as many
 as training points, and at least 4096 interior, 1024 boundary and 1024 initial points. An
-optional `heldout:` section in the config sets `n_domain`, `n_boundary`, `n_initial` and `seed`.
-The boundary of `convection_diffusion1d` is only x = 0 and x = 1, so its held-out `bc` uses the
-two training points. It and `helmholtz2d` have no initial condition, so their `ic` is 0.
+optional `test:` section in the config sets `n_domain`, `n_boundary`, `n_initial` and `seed`.
+The boundary of `convection_diffusion1d` is only x = 0 and x = 1, so its test `bc` uses the
+two training points.
+
+Each problem belongs to a class that sets its objectives, the loss terms it is trained and
+scored on:
+
+| Class | Objectives | Problems |
+|---|---|---|
+| `EvolutionProblem` | PDE, IC, BC (`dyn_loss`, `initial_condition`, `boundary_loss`) | Burgers, inviscid Burgers, Allen–Cahn, convection, reaction, Buckley–Leverett |
+| `SteadyProblem` | PDE, BC (`dyn_loss`, `boundary_loss`) | Helmholtz, convection–diffusion |
+| `TerminalValueProblem` | PDE, TC (`dyn_loss`, `terminal_condition`) | HJB in 2 and 10 dimensions |
 
 ### W&B settings from the shell
 

@@ -1,10 +1,11 @@
-"""Held-out evaluation uses fixed points that no training batch contains."""
+"""Test losses use fixed points that no training batch contains."""
 
 # ruff: noqa: E402
 
 from __future__ import annotations
 
 import json
+from typing import Any
 
 import jax
 import numpy as np
@@ -13,17 +14,17 @@ import yaml
 
 jax.config.update("jax_enable_x64", True)
 
-from src.metrics.heldout import (
-    HELDOUT_SEED,
-    HeldoutConfig,
-    heldout_batch,
-    heldout_losses,
-    heldout_problem_config,
+from src.metrics.testset import (
+    TEST_SEED,
+    TestSetConfig,
+    batch_for_test_set,
+    losses_on_test_set,
+    config_for_test_set,
 )
 from src.problems import PROBLEM_REGISTRY
 from src.problems.base import ProblemConfig, build_problem
 
-SMALL = dict(width=8, depth=2, n_domain=64, n_boundary=32, n_initial=32)
+SMALL: dict[str, Any] = dict(width=8, depth=2, n_domain=64, n_boundary=32, n_initial=32)
 SMOKE_CONFIG = "configs/smoke/burgers1d/soo/bp/adam/adam_seed2.yaml"
 PROBLEMS = ["burgers1d", "allen_cahn1d", "helmholtz2d"]
 
@@ -42,16 +43,16 @@ def _need(name: str) -> None:
         pytest.skip(f"{name} is not registered")
 
 
-def test_heldout_key_differs_from_training_keys():
+def test_key_for_test_set_differs_from_training_keys():
     for seed in range(1000):
         assert not np.array_equal(
-            jax.random.PRNGKey(seed), jax.random.PRNGKey(HELDOUT_SEED)
+            jax.random.PRNGKey(seed), jax.random.PRNGKey(TEST_SEED)
         )
 
 
-def test_heldout_config_is_larger_and_uses_default_batches():
+def test_test_set_config_is_larger_and_uses_default_batches():
     train = ProblemConfig(seed=3, domain_batch_size=16, border_batch_size=8, **SMALL)
-    cfg = heldout_problem_config(train)
+    cfg = config_for_test_set(train)
     assert cfg.n_domain > train.n_domain
     assert cfg.n_boundary > train.n_boundary and cfg.n_boundary % 4 == 0
     assert cfg.n_initial > train.n_initial
@@ -63,7 +64,7 @@ def test_heldout_config_is_larger_and_uses_default_batches():
 def test_no_interior_point_is_shared_with_training(name):
     _need(name)
     problem = _train(name, seed=0)
-    held = heldout_batch(name, problem.config)
+    held = batch_for_test_set(name, problem.config)
     assert held.domain_batch.shape[0] > problem.config.n_domain
 
     train_points = _rows(problem.data.get_batch()[1].domain_batch)
@@ -77,10 +78,10 @@ def test_no_interior_point_is_shared_with_training(name):
 
 
 @pytest.mark.parametrize("name", PROBLEMS)
-def test_heldout_points_are_the_same_for_every_seed(name):
+def test_test_set_points_are_the_same_for_every_seed(name):
     _need(name)
-    a = heldout_batch(name, _train(name, seed=0).config)
-    b = heldout_batch(name, _train(name, seed=7).config)
+    a = batch_for_test_set(name, _train(name, seed=0).config)
+    b = batch_for_test_set(name, _train(name, seed=7).config)
     np.testing.assert_array_equal(
         np.asarray(a.domain_batch), np.asarray(b.domain_batch)
     )
@@ -93,18 +94,18 @@ def test_heldout_points_are_the_same_for_every_seed(name):
         )
 
 
-def test_heldout_points_depend_on_the_heldout_seed_only():
+def test_test_set_points_depend_on_the_test_set_seed_only():
     cfg = _train("burgers1d", seed=0).config
-    a = heldout_batch("burgers1d", cfg)
-    b = heldout_batch("burgers1d", cfg, HeldoutConfig(seed=HELDOUT_SEED + 1))
+    a = batch_for_test_set("burgers1d", cfg)
+    b = batch_for_test_set("burgers1d", cfg, TestSetConfig(seed=TEST_SEED + 1))
     assert not np.array_equal(np.asarray(a.domain_batch), np.asarray(b.domain_batch))
 
 
 @pytest.mark.parametrize("name", PROBLEMS)
-def test_heldout_losses_have_all_terms_and_do_not_touch_training_data(name):
+def test_losses_on_test_set_have_all_terms_and_do_not_touch_training_data(name):
     _need(name)
     touched, untouched = _train(name, seed=1), _train(name, seed=1)
-    out = heldout_losses(touched, touched.params)
+    out = losses_on_test_set(touched, touched.params)
     # One loss per objective of the problem, and no other.
     shorts = [o.short for o in touched.objectives]
     assert {"pde", "ic", "bc", "tc"} & set(out) == set(shorts)
@@ -120,11 +121,11 @@ def test_heldout_losses_have_all_terms_and_do_not_touch_training_data(name):
     )
 
 
-def test_heldout_loss_is_the_same_for_the_same_params_across_seeds():
+def test_test_set_loss_is_the_same_for_the_same_params_across_seeds():
     p0, p1 = _train("burgers1d", seed=0), _train("burgers1d", seed=1)
-    # Same weights in both problems, so only the held-out points could differ.
-    a = heldout_losses(p0, p0.params)
-    b = heldout_losses(p1, p0.params)
+    # Same weights in both problems, so only the test points could differ.
+    a = losses_on_test_set(p0, p0.params)
+    b = losses_on_test_set(p1, p0.params)
     assert a["total"] == b["total"]
 
 
@@ -145,7 +146,7 @@ RUNS += [
 
 
 @pytest.mark.parametrize(("name", "method", "mode", "paradigm"), RUNS)
-def test_run_saves_heldout_losses(tmp_path, name, method, mode, paradigm):
+def test_run_saves_losses_on_test_set(tmp_path, name, method, mode, paradigm):
     from src.train.runner import run_experiment
 
     with open(SMOKE_CONFIG, encoding="utf-8") as f:
@@ -162,9 +163,9 @@ def test_run_saves_heldout_losses(tmp_path, name, method, mode, paradigm):
     assert saved["objectives"] == [o.key for o in objectives]
     assert np.isfinite(saved["relative_l2"])
     shorts = [o.short for o in objectives]
-    assert {"pde", "ic", "bc", "tc"} & set(saved["heldout"]) == set(shorts)
-    assert all(np.isfinite(saved["heldout"][k]) for k in (*shorts, "total"))
-    assert saved["heldout"]["n_domain"] > cfg["problem"]["n_domain"]
+    assert {"pde", "ic", "bc", "tc"} & set(saved["test"]) == set(shorts)
+    assert all(np.isfinite(saved["test"][k]) for k in (*shorts, "total"))
+    assert saved["test"]["n_domain"] > cfg["problem"]["n_domain"]
     assert len(saved["selected_objectives"]) == len(objectives)
     assert set(saved["residuals"]) == {"total", *saved["objectives"]}
     history = np.load(tmp_path / "run" / "loss_history.npz")

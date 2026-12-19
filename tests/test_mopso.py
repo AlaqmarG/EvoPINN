@@ -29,6 +29,7 @@ def test_pbest_takes_mutually_nondominated_positions_about_half_the_time():
     a = _algo_with_pbest(np.tile([1.0, 2.0, 3.0], (n, 1)))
     new = Population.new("X", np.ones((n, 2)), "F", np.tile([3.0, 2.0, 1.0], (n, 1)))
     a._update_pbest(new)
+    assert a.pbest_f is not None
     taken = (a.pbest_f[:, 0] == 3.0).mean()
     assert 0.35 < taken < 0.65  # pymoo's own update never takes them
 

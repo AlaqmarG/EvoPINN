@@ -116,6 +116,7 @@ def test_v_k_override():
     p = ConvectionDiffusion1D().build(
         ProblemConfig(width=8, depth=2, extra={"v": 3.0, "k": 0.5}), jax.random.PRNGKey(0)
     )
+    assert p.u_ref is not None
     x = 0.4
     expected = (float(jnp.exp(6.0 * x)) - 1.0) / (float(jnp.exp(6.0)) - 1.0)
     assert float(p.u_ref(jnp.array([0.0, x]))[0]) == pytest.approx(expected, rel=1e-12)

@@ -367,26 +367,26 @@ def wandb_time_metrics(metrics: dict[str, Any]) -> dict[str, float]:
     return out
 
 
-def wandb_heldout_metrics(metrics: dict[str, Any]) -> dict[str, float]:
-    """Losses on the held-out points for W&B (from ``metrics['heldout']``): one per
+def wandb_test_metrics(metrics: dict[str, Any]) -> dict[str, float]:
+    """Losses on the test points for W&B (from ``metrics['test']``): one per
     objective of the problem (``pde``, ``ic``, ``bc``, ``tc``) and the ``total``."""
-    heldout = metrics.get("heldout")
-    if not isinstance(heldout, dict):
+    test = metrics.get("test")
+    if not isinstance(test, dict):
         return {}
     return {
-        f"heldout/{name}": float(v)
-        for name, v in heldout.items()
+        f"test/{name}": float(v)
+        for name, v in test.items()
         if name != "seed" and not name.startswith("n_")
         and isinstance(v, (int, float)) and not isinstance(v, bool)
     }
 
 
 def wandb_final_metrics(metrics: dict[str, Any]) -> dict[str, float]:
-    """All end-of-run W&B scalars: loss ``/eval``, held-out losses, MOO ``/eval``
+    """All end-of-run W&B scalars: loss ``/eval``, test losses, MOO ``/eval``
     hypervolume, times."""
     return {
         **wandb_eval_metrics(metrics),
-        **wandb_heldout_metrics(metrics),
+        **wandb_test_metrics(metrics),
         **wandb_mo_eval_metrics(metrics),
         **wandb_time_metrics(metrics),
     }

@@ -119,7 +119,8 @@ class FrontRecorder:
         if not self.snapshots:
             return
         snaps = self.snapshots
-        arrays: dict[str, np.ndarray] = {
+        # Any: numpy's stub could match a key to ``allow_pickle: bool`` in savez.
+        arrays: dict[str, Any] = {
             "step": np.asarray([s.step for s in snaps], dtype=np.int64),
             "evals": np.asarray([s.evals for s in snaps], dtype=np.int64),
             "F": np.concatenate([s.F for s in snaps], axis=0),

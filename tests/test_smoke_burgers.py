@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import jax
 import jax.numpy as jnp
+import numpy as np
 
 jax.config.update("jax_enable_x64", True)
 
@@ -23,7 +24,7 @@ def test_smoke_adam_burgers():
     )
     fit = PINNObjectives.from_problem(problem).with_weights(jnp.ones(3))
     opt = AdamOptimizer(learning_rate=1e-2, verbose=False)
-    result = opt.minimize(fit, fit.initial_vector(), Budget(max_steps=5))
+    result = opt.minimize(fit, np.asarray(fit.initial_vector()), Budget(max_steps=5))
     assert result.n_evals == 5
     assert result.best_theta.size == fit.vector_dim()
     assert len(result.history["total_loss"]) == 5
@@ -37,7 +38,7 @@ def test_smoke_cmaes_burgers():
         key,
     )
     fit = PINNObjectives.from_problem(problem).with_weights(jnp.ones(3))
-    x0 = fit.initial_vector()
+    x0 = np.asarray(fit.initial_vector())
     opt = CMAESOptimizer(seed=3)
     result = opt.minimize(
         fit,

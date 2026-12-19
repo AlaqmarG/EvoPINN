@@ -36,7 +36,7 @@ class ConvectionDiffusionBoundary(jinns.loss.BoundaryConditionAbstract):
     def equation_u(self, inputs, u, params):
         return (u(inputs[..., 0], params), u(inputs[..., 1], params))
 
-    def equation_f(self, inputs, params, **kwargs):
+    def equation_f(self, inputs, params, gridify: bool = False):
         return (jnp.zeros((1,)), jnp.ones((1,)))
 
 

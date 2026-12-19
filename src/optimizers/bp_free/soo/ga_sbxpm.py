@@ -9,12 +9,11 @@ from typing import Any
 
 import numpy as np
 from pymoo.algorithms.soo.nonconvex.ga import GA
-from pymoo.operators.crossover.sbx import SBX
-from pymoo.operators.mutation.pm import PM
 
 from src.optimizers.base import Budget, RunResult
 from src.optimizers.bp_free.init import INIT_HIGH, INIT_LOW
 from src.optimizers.bp_free.moo._pymoo_loop import run_pymoo_soo
+from src.optimizers.bp_free.operators import pm, sbx
 
 
 @dataclass
@@ -47,9 +46,9 @@ class GASBXPMOptimizer:
 
             pop_size=budget.population_size,
 
-            crossover=SBX(eta=self.crossover_eta, prob_var=self.crossover_prob),
+            crossover=sbx(eta=self.crossover_eta, prob_var=self.crossover_prob),
 
-            mutation=PM(eta=self.mutation_eta, prob=self.mutation_prob),
+            mutation=pm(eta=self.mutation_eta, prob=self.mutation_prob),
 
         )
 

@@ -139,8 +139,9 @@ class AdamLBFGSOptimizer:
             f_l = float(res_l.best_fitness)
             if res_a is None or (np.isfinite(f_l) and f_l <= float(res_a.best_fitness)):
                 chosen, source = res_l, "lbfgs"
-
-        last = res_l if res_l is not None else res_a
+        if chosen is None:
+            raise ValueError("neither the Adam nor the L-BFGS phase ran")
+        last = res_l if res_l is not None else chosen
         return RunResult(
             best_theta=np.asarray(chosen.best_theta),
             best_fitness=np.asarray(chosen.best_fitness),

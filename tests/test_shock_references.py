@@ -37,7 +37,7 @@ def _buckley_upwind(t_end, m, n=2000):
     s, t = np.zeros(n), 0.0
     while t < t_end:
         dt = min(0.3 * dx, t_end - t)
-        s = s - dt / dx * np.diff(np.asarray(fractional_flow(np.append(1.0, s), m)))
+        s = s - dt / dx * np.diff(np.asarray(fractional_flow(jnp.asarray(np.append(1.0, s)), m)))
         t += dt
     return x, s
 
@@ -93,6 +93,7 @@ def test_reference_ignores_added_viscosity_and_is_finite(name):
             jnp.linspace(d["tmin"], d["tmax"], 40), jnp.linspace(d["xmin"], d["xmax"], 80), indexing="ij"
         )
         grid = jnp.stack([t.ravel(), x.ravel()], axis=-1)
+        assert problem.u_ref is not None
         refs.append(np.asarray(jax.vmap(problem.u_ref)(grid)))
     assert np.all(np.isfinite(refs[0]))
     np.testing.assert_array_equal(*refs)
@@ -102,7 +103,9 @@ def test_reference_ignores_added_viscosity_and_is_finite(name):
 def test_reference_satisfies_the_coded_equation_without_viscosity(name, t, x):
     problem = build_problem(name, ProblemConfig(width=4, depth=1, n_domain=16, n_boundary=8, n_initial=8))
     h = 1e-5
-    at = lambda a, b: float(problem.u_ref(jnp.array([a, b]))[0])
+    ref = problem.u_ref
+    assert ref is not None
+    at = lambda a, b: float(ref(jnp.array([a, b]))[0])
     u = at(t, x)
     u_t = (at(t + h, x) - at(t - h, x)) / (2 * h)
     u_x = (at(t, x + h) - at(t, x - h)) / (2 * h)

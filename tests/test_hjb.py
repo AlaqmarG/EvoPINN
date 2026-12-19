@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 import jax
 import jax.numpy as jnp
 import numpy as np
@@ -21,6 +23,9 @@ def _config(**kw):
     return ProblemConfig(**sizes)
 
 
+NO_PARAMS: Any = None  # the stand-in network has no weights
+
+
 class _Exact:
     slice_solution = jnp.s_[:]
 
@@ -33,7 +38,8 @@ def test_exact_solution_solves_the_equation(dim):
     x = jax.random.normal(jax.random.PRNGKey(0), (20, dim))
     tau = jnp.linspace(0.05, 1.0, 20)[:, None]
     pts = jnp.concatenate([tau, x], axis=1)
-    r = jax.vmap(lambda z: HJBEquation().equation(z, _Exact(), None))(pts)
+    exact: Any = _Exact()  # a stand-in network, not a jinns PINN
+    r = jax.vmap(lambda z: HJBEquation().equation(z, exact, NO_PARAMS))(pts)
     assert float(jnp.abs(r).max()) < 1e-9
     at_start = hjb_exact(pts.at[:, 0].set(0.0))
     np.testing.assert_allclose(at_start, terminal_cost(x), atol=1e-12)

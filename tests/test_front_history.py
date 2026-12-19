@@ -56,9 +56,12 @@ def test_recorder_marks_the_archive_and_final_front_returns_it(tmp_path):
 
     snaps = load_front_history(tmp_path / HISTORY_FILE)
     assert all(s["in_archive"].sum() == 9 for s in snaps)
-    arch_F, arch_X = load_final_front(tmp_path)
+    archive, everything = load_final_front(tmp_path), load_final_front(tmp_path, archive=False)
+    assert archive is not None and everything is not None
+    arch_F, arch_X = archive
+    assert arch_X is not None
     assert arch_F.shape == (9, 3) and arch_X.shape == (9, 4)
-    all_F, _ = load_final_front(tmp_path, archive=False)
+    all_F, _ = everything
     assert len(all_F) == len(snaps[-1]["F"]) > 9
 
 
@@ -94,7 +97,9 @@ def test_final_front_keeps_weights_when_weights_are_off(tmp_path):
 
     snaps = load_front_history(tmp_path / HISTORY_FILE)
     assert snaps[0]["params"] is None
-    final_F, final_params = load_final_front(tmp_path)
+    final = load_final_front(tmp_path)
+    assert final is not None
+    final_F, final_params = final
     np.testing.assert_array_equal(final_F, F[:1])
     np.testing.assert_array_equal(final_params, X[:1])
 
@@ -104,5 +109,7 @@ def test_load_final_front_reads_old_result_folders(tmp_path):
 
     assert load_final_front(tmp_path) is None
     np.save(tmp_path / "pareto_F.npy", np.ones((2, 3)))
-    F, X = load_final_front(tmp_path)
+    old = load_final_front(tmp_path)
+    assert old is not None
+    F, X = old
     assert F.shape == (2, 3) and X is None

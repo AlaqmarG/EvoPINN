@@ -165,7 +165,7 @@ def hypervolume_nd(F: np.ndarray, ref_point: np.ndarray | None = None) -> float:
     ref_point = np.asarray(ref_point, dtype=float)
     from pymoo.indicators.hv import HV
 
-    return float(HV(ref_point=ref_point).do(nd))
+    return _indicator(HV(ref_point=ref_point).do(nd))
 
 
 DEFAULT_RANDOM_REFERENCE_SAMPLES = 16
@@ -303,7 +303,7 @@ def inverted_generational_distance(F: np.ndarray, reference: np.ndarray) -> floa
         reference = reference.reshape(1, -1)
     from pymoo.indicators.igd import IGD
 
-    return float(IGD(reference).do(F))
+    return _indicator(IGD(reference).do(F))
 
 
 def spacing_metric(F: np.ndarray) -> float:
@@ -318,4 +318,9 @@ def spacing_metric(F: np.ndarray) -> float:
         return 0.0
     from pymoo.indicators.spacing import SpacingIndicator
 
-    return float(SpacingIndicator().do(nd))
+    return _indicator(SpacingIndicator().do(nd))
+
+
+def _indicator(value: float | None) -> float:
+    """A pymoo indicator value as a float (pymoo returns None when it has nothing to score)."""
+    return float("nan") if value is None else float(value)

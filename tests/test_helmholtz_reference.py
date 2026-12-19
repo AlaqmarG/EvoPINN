@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 import jax
 import jax.numpy as jnp
 import numpy as np
@@ -27,6 +29,9 @@ def _build(**kwargs):
     return Helmholtz2D().build(cfg, jax.random.PRNGKey(0))
 
 
+NO_PARAMS: Any = None  # the stand-in network has no weights
+
+
 class _Exact:
     """Stand-in network that returns the exact solution."""
 
@@ -42,10 +47,10 @@ class _Exact:
 @pytest.mark.parametrize("a1, a2, k", CASES)
 def test_exact_solution_has_zero_residual(a1, a2, k):
     eq = HelmholtzEquation(a1=a1, a2=a2, k=k)
-    u = _Exact(a1, a2)
+    u: Any = _Exact(a1, a2)  # a stand-in network, not a jinns PINN
     for x in (-0.8, -0.1, 0.35, 0.9):
         for y in (-0.6, 0.0, 0.45, 0.95):
-            res = eq.equation(jnp.array([x, y]), u, None)
+            res = eq.equation(jnp.array([x, y]), u, NO_PARAMS)
             assert res.shape == (1,)
             assert abs(float(res[0])) < 1e-9
 
@@ -86,6 +91,7 @@ def test_problem_builds_with_expected_fields():
 
 def test_reference_shapes():
     problem = _build()
+    assert problem.u_ref is not None
     assert problem.u_ref(jnp.array([0.3, -0.2])).shape == (1,)
     assert problem.u_ref(jnp.zeros((5, 2))).shape == (5, 1)
     assert problem.predict(jnp.array([0.3, -0.2])).shape == (1,)
@@ -112,6 +118,7 @@ def test_loss_vector_is_differentiable():
 
 def test_u_ref_works_with_relative_l2_error():
     problem = _build()
+    assert problem.u_ref is not None
     t = jnp.linspace(problem.domain["tmin"], problem.domain["tmax"], 17)
     x = jnp.linspace(problem.domain["xmin"], problem.domain["xmax"], 23)
     assert relative_l2_error(problem.u_ref, problem.u_ref, t, x) == pytest.approx(0.0, abs=1e-12)
@@ -129,6 +136,7 @@ def test_u_ref_works_with_relative_l2_error():
 
 def test_extra_changes_the_reference():
     problem = _build(extra={"a1": 2.0, "a2": 3.0, "k": 2.5})
+    assert problem.u_ref is not None
     z = jnp.array([0.2, 0.1])
     expected = jnp.sin(2.0 * jnp.pi * 0.2) * jnp.sin(3.0 * jnp.pi * 0.1)
     assert float(problem.u_ref(z)[0]) == pytest.approx(float(expected), abs=1e-12)

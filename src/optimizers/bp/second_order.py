@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, cast
 
 import equinox as eqx
 import jax
@@ -64,14 +64,15 @@ def _tracked(tx: Any, loss_name: str) -> optax.GradientTransformationExtraArgs:
     """``tx`` that also records a ``_Tracking``. ``loss_name`` is the keyword in which jinns
     passes the loss at the current weights."""
 
-    def init(params):
+    def init(params) -> Any:  # an eqx.Module, which optax's OptState does not name
         state = tx.init(params)
         zero = jnp.zeros((), dtype=int)
         tracking = _Tracking(params, jnp.asarray(jnp.inf), zero, zero)
         cls = _TrackedNGDState if isinstance(state, NGDState) else _TrackedState
-        return cls(tx_state=state, tracking=tracking)
+        # jinns types tx_state as an optax state, which the nested NGD state is not.
+        return cls(tx_state=cast(Any, state), tracking=tracking)
 
-    def update(updates, state, params, **extra):
+    def update(updates, state, params=None, **extra):
         old = state.tracking
         loss = extra[loss_name]
         better = loss < old.best_loss  # NaN is never better
@@ -145,7 +146,7 @@ class SecondOrderOptimizer:
             key=key,
             extra_optax_args_and_kwargs=extra,
         )
-        tracking = opt_state.tracking
+        tracking = cast("_TrackedState | _TrackedNGDState", opt_state).tracking
         steps, trials = int(tracking.steps), int(tracking.trials)
 
         # The loss of the last weights is not in jinns's list, so both candidates are scored.

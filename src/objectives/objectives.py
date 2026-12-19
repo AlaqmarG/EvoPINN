@@ -141,10 +141,10 @@ class PINNObjectives:
             def _vector(theta):
                 return self(theta)
 
-            def fn(x: np.ndarray) -> np.ndarray:
+            def vector_fn(x: np.ndarray) -> np.ndarray:
                 return np.asarray(_vector(jnp.asarray(x)), dtype=float)
 
-            return fn
+            return vector_fn
 
         w_arr = jnp.asarray(w, dtype=jnp.float64)
 
@@ -152,10 +152,10 @@ class PINNObjectives:
         def _scalar(theta):
             return self(theta, weights=w_arr)
 
-        def fn(x: np.ndarray) -> float:
+        def scalar_fn(x: np.ndarray) -> float:
             return float(_scalar(jnp.asarray(x)))
 
-        return fn
+        return scalar_fn
 
 
 def _batched(objectives: Any, kind: str) -> Callable:

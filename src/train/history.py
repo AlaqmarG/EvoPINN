@@ -7,6 +7,7 @@ from typing import Any
 
 import jax.numpy as jnp
 import numpy as np
+from numpy.typing import ArrayLike
 
 TOTAL_KEY = "total_loss"
 
@@ -25,9 +26,8 @@ def objective_keys_of(fitness: Any) -> tuple[str, ...]:
     names = getattr(fitness, "objective_names", None)
     if names:
         return tuple(names)
-    n_objectives = getattr(fitness, "n_objectives", None)
-    if callable(n_objectives):
-        return tuple(f"f{i}" for i in range(int(n_objectives())))
+    if callable(getattr(fitness, "n_objectives", None)):
+        return tuple(f"f{i}" for i in range(int(fitness.n_objectives())))
     return ()
 
 
@@ -76,7 +76,7 @@ def append_terms_to_history(history: dict[str, list], terms: dict[str, float]) -
     history[TOTAL_KEY].append(float(total))
 
 
-def append_objectives_to_history(history: dict[str, list], objectives: np.ndarray) -> None:
+def append_objectives_to_history(history: dict[str, list], objectives: ArrayLike) -> None:
     """Append one objective vector, ordered as the history's objectives."""
     obj = np.asarray(objectives, dtype=float).reshape(-1)
     keys = history_objective_keys(history)

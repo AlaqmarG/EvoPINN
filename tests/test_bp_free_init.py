@@ -53,7 +53,9 @@ def test_pymoo_algorithms_use_the_uniform_start(algo):
 
     x0 = np.linspace(-0.2, 0.2, 6)
     _use_shared_init(a, x0=x0, seed=5, low=INIT_LOW, high=INIT_HIGH)
-    sampling = a.initialization.sampling if hasattr(a, "initialization") else a.sampling
+    owner = getattr(a, "initialization", None) or a  # MOPSO-CD has no initialization
+    sampling = getattr(owner, "sampling", None)
+    assert sampling is not None
     prob = Problem(n_var=6, n_obj=1, xl=-2.0, xu=2.0)
     X = sampling(prob, 8).get("X")
     np.testing.assert_allclose(X, initial_population(x0, 5, 8))

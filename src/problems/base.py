@@ -9,7 +9,7 @@ Every problem belongs to one class, which fixes the loss terms it is trained on:
   PDE and terminal condition.
 
 The objective vector, its weights, the nadir, the hypervolume, the loss histories and the
-held-out losses all follow ``objectives``. A problem adds its own measures of the solution
+test losses all follow ``objectives``. A problem adds its own measures of the solution
 by overriding ``solution_metrics``.
 """
 
@@ -27,7 +27,7 @@ class Objective:
     """One loss term the optimizers minimize.
 
     ``key`` names it in loss histories, ``metrics.json``, W&B and ``loss_history.npz``.
-    ``term`` is the field of jinns' loss terms that holds it. ``short`` names its held-out
+    ``term`` is the field of jinns' loss terms that holds it. ``short`` names its test
     loss and report column, and ``label`` is its name in plots and tables.
     """
 

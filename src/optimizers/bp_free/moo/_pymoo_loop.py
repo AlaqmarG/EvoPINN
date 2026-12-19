@@ -27,6 +27,8 @@ class _PymooTrainingCallback(Callback):
         self.last_gen = 0  # generations completed after the initial population
 
     def notify(self, algorithm) -> None:
+        from pymoo.core.termination import Termination
+
         from src.metrics.front_history import front_snapshot_due, record_front_snapshot
         from src.objectives import population_objectives
         from src.train.history import (
@@ -38,12 +40,15 @@ class _PymooTrainingCallback(Callback):
         )
 
         pop = algorithm.pop
+        if pop is None:
+            return
         pop_f = pop.get("F")
         if pop_f is None:
             return
         pop_x = np.asarray(pop.get("X"), dtype=float).reshape(len(pop), -1)
         # Generations completed after the initial population (which is generation 0).
-        gen, evals = int(algorithm.n_gen) - 1, int(algorithm.evaluator.n_eval)
+        gen = int(algorithm.n_gen or 0) - 1
+        evals = int(algorithm.evaluator.n_eval or 0)
         self.last_gen = gen
         if self.moo:
             pop_f = np.asarray(pop_f, dtype=float).reshape(len(pop), -1)
@@ -66,7 +71,7 @@ class _PymooTrainingCallback(Callback):
                 )
             record_best_in_population(self.history, self.fitness, pop_x, pop_f)
             emit_training_step(self.budget, self.history)
-        if self.budget.time_is_up(self.t0):
+        if self.budget.time_is_up(self.t0) and isinstance(algorithm.termination, Termination):
             algorithm.termination.force_termination = True
 
 
@@ -81,7 +86,10 @@ def _use_shared_init(
     from pymoo.core.sampling import Sampling
 
     class SharedInit(Sampling):
-        def _do(self, problem, n_samples, **kwargs):
+        # pymoo's abstract _do has an empty body, so its return type reads as None.
+        def _do(  # pyright: ignore[reportIncompatibleMethodOverride]
+            self, problem, n_samples, *args, random_state=None, **kwargs
+        ):
             X = initial_population(x0, seed, n_samples, low, high)
             return np.clip(X, problem.xl, problem.xu)
 

@@ -38,7 +38,7 @@ def plot_solution_field(
     fig, ax = plt.subplots(figsize=(6, 4))
     im = ax.imshow(
         U.T,
-        extent=[domain["tmin"], domain["tmax"], domain["xmin"], domain["xmax"]],
+        extent=(domain["tmin"], domain["tmax"], domain["xmin"], domain["xmax"]),
         origin="lower",
         aspect="auto",
         cmap="viridis",

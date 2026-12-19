@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Sequence
-from typing import TYPE_CHECKING, Any, cast
+from collections.abc import Callable
+from typing import TYPE_CHECKING, Any, Literal, cast
 
 import equinox as eqx
 import jax
@@ -35,13 +35,13 @@ def default_eqx_list(
 def create_pinn_mlp(
     key: jax.Array,
     *,
-    eq_type: str = "PDENonStatio",
+    eq_type: Literal["ODE", "PDEStatio", "PDENonStatio"] = "PDENonStatio",
     in_size: int = 2,
     width: int = 32,
     depth: int = 3,
     out_size: int = 1,
     activation: Any = jax.nn.tanh,
-    eqx_list: Sequence | None = None,
+    eqx_list: tuple | None = None,
 ):
     """Create a jinns PINN MLP and its initial parameters."""
     import jinns

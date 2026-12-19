@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -51,10 +52,8 @@ def resolve_run_dir(
     return root / resolve_result_subdir(config, config_path=config_path, run_name=run_name)
 
 
-def report_snapshot_dir(reports_root: str | Path, when: Any | None = None) -> Path:
+def report_snapshot_dir(reports_root: str | Path, when: datetime | None = None) -> Path:
     """``reports/YYYY-MM-DD/HH-MM-SS`` directory for one report generation."""
-    from datetime import datetime, timezone
-
     when = when or datetime.now(timezone.utc)
     root = Path(reports_root)
     return root / when.strftime("%Y-%m-%d") / when.strftime("%H-%M-%S")

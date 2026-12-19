@@ -111,6 +111,7 @@ def test_rho_override():
         ProblemConfig(width=8, depth=2, extra={"rho": 2.0}), jax.random.PRNGKey(0)
     )
     z = jnp.array([0.5, 3.0])
+    assert p.u_ref is not None
     h = float(reaction_initial(3.0))
     expected = h * float(jnp.exp(1.0)) / (h * float(jnp.exp(1.0)) + 1.0 - h)
     assert float(p.u_ref(z)[0]) == pytest.approx(expected, rel=1e-12)

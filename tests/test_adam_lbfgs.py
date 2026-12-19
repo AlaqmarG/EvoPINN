@@ -148,7 +148,7 @@ def test_tiny_burgers_run():
         key,
     )
     fit = PINNObjectives.from_problem(problem).with_weights(jnp.ones(3))
-    x0 = fit.initial_vector()
+    x0 = np.asarray(fit.initial_vector())
     opt = AdamLBFGSOptimizer(learning_rate=1e-2)
     result = opt.minimize(fit, x0, Budget(max_steps=8))
     assert result.best_theta.size == fit.vector_dim()

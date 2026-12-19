@@ -99,5 +99,6 @@ def test_beta_override():
         ProblemConfig(width=8, depth=2, extra={"beta": 10.0}), jax.random.PRNGKey(0)
     )
     z = jnp.array([0.4, 1.3])
+    assert p.u_ref is not None
     assert float(p.u_ref(z)[0]) == pytest.approx(float(jnp.sin(1.3 - 4.0)), abs=1e-12)
     assert float(p.loss.dynamic_loss[0].beta) == 10.0

@@ -107,7 +107,8 @@ def run_weighted_gd(
 
         (value, objs), grad = jax.value_and_grad(value_and_aux, has_aux=True)(theta)
         if uses_linesearch:
-            updates, state = tx.update(
+            # L-BFGS already takes extra arguments, so this returns it unchanged.
+            updates, state = optax.with_extra_args_support(tx).update(
                 grad, state, theta, value=value, grad=grad, value_fn=scalarized
             )
         else:

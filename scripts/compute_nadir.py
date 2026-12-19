@@ -34,7 +34,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     from src.train.runner import problem_config_from_dict
 
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(description=(__doc__ or "").partition("\n")[0])
     parser.add_argument("paths", nargs="*", default=[str(ROOT / "configs")])
     parser.add_argument("--samples", type=int, default=NADIR_SAMPLES)
     parser.add_argument("--force", action="store_true", help="Recompute existing entries")

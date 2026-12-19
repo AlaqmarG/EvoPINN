@@ -7,13 +7,12 @@ from typing import Any
 
 import numpy as np
 from pymoo.algorithms.moo.nsga3 import NSGA3
-from pymoo.operators.crossover.sbx import SBX
-from pymoo.operators.mutation.pm import PM
 from pymoo.util.ref_dirs import get_reference_directions
 
 from src.optimizers.base import Budget, RunResult
 from src.optimizers.bp_free.init import INIT_HIGH, INIT_LOW
 from src.optimizers.bp_free.moo._pymoo_loop import run_pymoo
+from src.optimizers.bp_free.operators import pm, sbx
 
 
 @dataclass
@@ -38,8 +37,8 @@ class NSGA3Optimizer:
         algorithm = NSGA3(
             ref_dirs=ref_dirs,
             pop_size=budget.population_size,
-            crossover=SBX(eta=self.crossover_eta, prob=self.crossover_prob),
-            mutation=PM(eta=self.mutation_eta, prob=self.mutation_prob),
+            crossover=sbx(eta=self.crossover_eta, prob=self.crossover_prob),
+            mutation=pm(eta=self.mutation_eta, prob=self.mutation_prob),
         )
         return run_pymoo(
             name=self.name,
