@@ -1,0 +1,40 @@
+seed: 0
+mode: soo
+run_name: burgers1d_openes_adam_seed0
+group: burgers1d_openes_adam
+output_dir: results
+problem:
+  name: burgers1d
+  width: 20
+  depth: 3
+  n_domain: 256
+  n_boundary: 128
+  n_initial: 128
+  tmax: 1.0
+  extra:
+    nu: 0.003183098861837907
+budget:
+  max_steps: 64000
+  population_size: 128
+optimizer:
+  name: openes
+  kwargs:
+    init_low: -0.5
+    init_high: 0.5
+    sigma_init: 0.01
+    learning_rate: 0.001
+    optimizer: adam
+    use_antithetic_sampling: true
+wandb:
+  enabled: true
+  group: burgers1d_openes_adam
+  name: burgers1d_openes_adam_seed0
+  mode: online
+  tags:
+  - burgers1d
+  - openes
+  - adam
+  - soo
+  - bp_free
+  - seed0
+result_subdir: burgers1d/soo/bp_free/openes_adam/openes_adam_seed0

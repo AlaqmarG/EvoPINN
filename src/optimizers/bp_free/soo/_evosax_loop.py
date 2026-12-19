@@ -16,6 +16,7 @@ from src.optimizers.bp_free.init import INIT_HIGH, INIT_LOW, initial_population
 from src.train.history import (
     emit_training_step,
     empty_loss_history,
+    objective_keys_of,
     record_best_in_population,
 )
 
@@ -83,7 +84,7 @@ def run_distribution_based(
 
     n_gen = budget.resolved_steps()
     pop_size = budget.population_size
-    history: dict[str, list] = empty_loss_history()
+    history: dict[str, list] = empty_loss_history(objective_keys_of(fitness_fn))
     n_evals = 0
     t0 = time.perf_counter()
 
@@ -150,7 +151,7 @@ def run_population_based(
     state = es.init(subkey, population, fitness, params)
 
     n_gen = budget.resolved_steps()
-    history: dict[str, list] = empty_loss_history()
+    history: dict[str, list] = empty_loss_history(objective_keys_of(fitness_fn))
     n_evals = int(pop_size)
     t0 = time.perf_counter()
     record_best_in_population(history, fitness_fn, population, fitness)

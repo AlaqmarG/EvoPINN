@@ -71,18 +71,19 @@ def test_boundary_class_accepts_reference(problem):
 
 def test_problem_builds_and_loss_is_finite(problem):
     assert problem.name == "convection_diffusion1d"
-    assert problem.objective_names == ("dyn_loss", "initial_condition", "boundary_loss")
+    # A steady problem: PDE and boundary losses only.
+    assert problem.objective_names == ("dyn_loss", "boundary_loss")
     # The scoring code builds a (t, x) grid from these keys.
     assert problem.domain == {"xmin": 0.0, "xmax": 1.0, "tmin": 0.0, "tmax": 1.0}
     _, batch = problem.data.get_batch()
     total, terms = problem.loss.evaluate(problem.params, batch=batch)
     assert bool(jnp.isfinite(total))
     assert terms.dyn_loss is not None and terms.boundary_loss is not None
-    # No time, so no initial condition: that objective is always 0.
+    # No time, so no initial condition, and no objective for it.
     assert not hasattr(terms, "initial_condition")
     objectives = PINNObjectives.from_problem(problem)
     losses = objectives.loss_vector(objectives.initial_vector())
-    assert losses.shape == (3,) and float(losses[1]) == 0.0
+    assert losses.shape == (2,) and bool(jnp.all(losses > 0.0))
 
 
 def test_bundle_u_takes_t_x_and_ignores_t(problem):

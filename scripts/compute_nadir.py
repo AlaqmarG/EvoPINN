@@ -28,6 +28,7 @@ def main(argv: list[str] | None = None) -> int:
         NADIR_SAMPLES,
         compute_nadir,
         nadir_entry_key,
+        objective_labels,
         read_nadir_table,
         write_nadir_table,
     )
@@ -64,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
         settings = {k: v for k, v in cfg["problem"].items() if k not in ("name", "width", "depth")}
         table[key] = {
             "nadir": [float(v) for v in nadir],
-            "objectives": ["PDE", "IC", "BC"],
+            "objectives": objective_labels(name),
             "n_samples": int(args.samples),
             "key_seed": NADIR_KEY_SEED,
             "problem_settings": settings,

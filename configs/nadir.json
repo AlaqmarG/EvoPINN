@@ -118,12 +118,10 @@
   "convection_diffusion1d/width20_depth3": {
     "nadir": [
       1.3007313262809885,
-      0.0,
       1.9196179761186831
     ],
     "objectives": [
       "PDE",
-      "IC",
       "BC"
     ],
     "n_samples": 100,
@@ -142,12 +140,10 @@
   "helmholtz2d/width20_depth3": {
     "nadir": [
       5764.125698899728,
-      0.0,
       0.550574512108534
     ],
     "objectives": [
       "PDE",
-      "IC",
       "BC"
     ],
     "n_samples": 100,
@@ -167,13 +163,11 @@
   "hjb10d/width20_depth3": {
     "nadir": [
       0.008548840836818448,
-      4.061861259018923,
-      0.0
+      4.061861259018923
     ],
     "objectives": [
       "PDE",
-      "IC",
-      "BC"
+      "TC"
     ],
     "n_samples": 100,
     "key_seed": 0,
@@ -188,13 +182,11 @@
   "hjb2d/width20_depth3": {
     "nadir": [
       0.026544273601266224,
-      0.6062897143223209,
-      0.0
+      0.6062897143223209
     ],
     "objectives": [
       "PDE",
-      "IC",
-      "BC"
+      "TC"
     ],
     "n_samples": 100,
     "key_seed": 0,

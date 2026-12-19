@@ -23,7 +23,15 @@ import numpy as np
 import optax
 
 from src.optimizers.base import Budget, RunResult
-from src.train.history import emit_training_step, empty_loss_history, log_step_due
+from src.train.history import (
+    append_objectives_to_history,
+    emit_training_step,
+    empty_loss_history,
+    log_step_due,
+)
+
+# Terms it can score on the points it draws: interior points and initial (or terminal) ones.
+RESAMPLED_TERMS = ("dyn_loss", "initial_condition")
 
 
 @dataclass
@@ -46,12 +54,19 @@ class AdversarialAdamOptimizer:
             raise ValueError(f"{self.name}: {problem.name} cannot draw new points")
         if int(self.inner_steps) < 1:
             raise ValueError("inner_steps must be at least 1")
+        objectives = problem.objectives
+        other = [o.key for o in objectives if o.term not in RESAMPLED_TERMS]
+        if other:
+            raise ValueError(
+                f"{self.name}: it moves interior and initial points only, so it cannot "
+                f"train {problem.name}'s objectives {other}"
+            )
         tmax = float(problem.domain["tmax"])
         n_steps = budget.resolved_steps()
         tx = optax.adam(optax.linear_schedule(float(self.learning_rate), 0.0, n_steps))
 
         def terms(theta, points):
-            """Mean squared PDE residual and mean squared initial residual."""
+            """Mean squared residual of each objective (PDE, initial or terminal condition)."""
             batch = eqx.tree_at(
                 lambda b: (b.domain_batch, b.initial_batch), fitness.batch, points
             )
@@ -59,7 +74,7 @@ class AdversarialAdamOptimizer:
             return jnp.stack(
                 [
                     sum(jnp.mean(jnp.sum(a**2, axis=-1)) for a in jax.tree.leaves(term))
-                    for term in (r.dyn_loss, r.initial_condition)
+                    for term in (getattr(r, o.term) for o in objectives)
                 ]
             )
 
@@ -86,17 +101,13 @@ class AdversarialAdamOptimizer:
 
         theta = jnp.asarray(x0, dtype=jnp.float64)
         state, key = tx.init(theta), jax.random.PRNGKey(int(self.seed))
-        history = empty_loss_history()
+        history = empty_loss_history(tuple(o.key for o in objectives))
         t0 = time.perf_counter()
         n_done = 0
         for _ in range(n_steps):
             theta, state, key, losses = step(theta, state, key)
-            pde, ini = (float(v) for v in np.asarray(losses, dtype=float))
             n_done += 1
-            history["dyn_loss"].append(pde)
-            history["initial_condition"].append(ini)
-            history["boundary_loss"].append(0.0)
-            history["total_loss"].append(pde + ini)
+            append_objectives_to_history(history, np.asarray(losses, dtype=float))
             if log_step_due(budget, n_done):
                 emit_training_step(budget, history)
             if budget.time_is_up(t0):

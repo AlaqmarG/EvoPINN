@@ -8,8 +8,8 @@ import jax.numpy as jnp
 import jinns
 from jaxtyping import Array, Float
 
-from src.networks.mlp import create_pinn_mlp
-from src.problems.base import ProblemBundle, ProblemConfig
+from src.networks.mlp import create_pinn_mlp, scalar_solution
+from src.problems.base import ProblemBundle, ProblemConfig, SteadyProblem
 
 
 class ConvectionDiffusionEquation(jinns.loss.PDEStatio):
@@ -21,10 +21,10 @@ class ConvectionDiffusionEquation(jinns.loss.PDEStatio):
     def equation(
         self,
         x: Float[Array, "dim"],
-        u: eqx.Module,
+        u: jinns.nn.AbstractPINN,
         params: jinns.parameters.Params,
     ) -> Float[Array, "1"]:
-        u_ = lambda z: jnp.squeeze(u(z, params)[u.slice_solution])
+        u_ = scalar_solution(u, params)
         du = jax.grad(u_)
         d2u = jax.grad(lambda z: du(z)[0])
         return self.v * du(x)[0:1] - self.k * d2u(x)[0:1]
@@ -46,7 +46,7 @@ class SteadyAsSpaceTime:
     The network itself takes only x; t is ignored.
     """
 
-    def __init__(self, u: eqx.Module):
+    def __init__(self, u: jinns.nn.AbstractPINN):
         self.u = u
 
     def __call__(self, t_x: jnp.ndarray, params) -> jnp.ndarray:
@@ -62,7 +62,7 @@ def convection_diffusion_exact(t_x: jnp.ndarray, v: float, k: float) -> jnp.ndar
     return jnp.expm1(v * x / k) / jnp.expm1(v / k)
 
 
-class ConvectionDiffusion1D:
+class ConvectionDiffusion1D(SteadyProblem):
     """Steady convection-diffusion: v u_x - k u_xx = 0 on x in [0,1], u(0)=0, u(1)=1.
 
     Table 1 and Section 4 of Sung et al. (2023, arXiv:2212.07624) give v = 6, k = 1;
@@ -70,9 +70,7 @@ class ConvectionDiffusion1D:
     so the PINN takes x only (jinns stationary classes). ``bundle.u`` and ``bundle.u_ref``
     accept (t, x) and ignore t, and ``domain`` carries a dummy t range [0, 1].
 
-    The objective vector is ``(dyn_loss, initial_condition, boundary_loss)`` as for the
-    other problems; without time there is no initial condition, so that entry is always 0
-    (as for ``helmholtz2d``).
+    The objective vector is ``(dyn_loss, boundary_loss)`` (``SteadyProblem``).
     """
 
     name = "convection_diffusion1d"
@@ -130,6 +128,7 @@ class ConvectionDiffusion1D:
             data=data,
             loss=loss,
             config=config,
+            definition=self,
             eq_param_names=(),
             u_ref=u_ref,
             in_size=1,

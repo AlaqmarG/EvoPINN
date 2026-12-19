@@ -64,7 +64,8 @@ def test_history_length_equals_steps():
     )
     assert res.extras["steps"] == 20
     assert res.extras["adam_steps"] == 5 and res.extras["lbfgs_steps"] == 15
-    for key in ("dyn_loss", "initial_condition", "boundary_loss", "total_loss"):
+    # Unnamed objectives of a plain vector function are recorded as f0, f1, ...
+    for key in ("f0", "f1", "f2", "total_loss"):
         assert len(res.history[key]) == 20
 
 

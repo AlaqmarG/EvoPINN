@@ -22,7 +22,5 @@ def residual_on_grid(problem: Any, params: Any, n_t: int = 20, n_x: int = 50) ->
 
     return {
         "total": float(total),
-        "dyn_loss": _s(getattr(terms, "dyn_loss", None)),
-        "initial_condition": _s(getattr(terms, "initial_condition", None)),
-        "boundary_loss": _s(getattr(terms, "boundary_loss", None)),
+        **{o.key: _s(getattr(terms, o.term, None)) for o in problem.objectives},
     }

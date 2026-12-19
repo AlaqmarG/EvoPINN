@@ -123,6 +123,9 @@ python -m scripts.run --config configs/burgers1d/soo/bp_free/cmaes/cmaes_seed0.y
     `load_front_history(path)` or `load_final_front(run_dir)` (the archive, for MOO) from
     `src.metrics.front_history`.
   - `best_params.npy` (and `knee_params.npy` for MOO): flat weights of the selected network
+  - `loss_history.npz`: the `dyn_loss`, `initial_condition`, `boundary_loss` and `total_loss`
+    the optimizer recorded at each step (for evolution strategies, the best member of each
+    generation), saved with or without W&B
 - W&B → the project and entity you set (see below). Besides the losses and front metrics,
   each logged step has `time/elapsed_s` (wall-clock seconds since training started, compile
   time included; not for NGD/ssBFGS, whose steps are reported after the solve), and the end
@@ -180,8 +183,10 @@ scripts/slurm/submit.sh def-<account> configs/burgers1d/soo -- --time=6:00:00
 
 - Defaults in `scripts/slurm/run_array.sbatch`: 1 GPU, 4 CPUs, 16 GB, 3 h; override with `sbatch`
   options after `--`. At most `MAX_PARALLEL` (20) tasks run at once.
-- Environment settings: `PY_MODULE` (`python/3.12`), `ENV_DIR` (`~/envs/evopinn`), `CUDA_MODULE`
+- Environment settings: `PY_MODULE` (`python/3.13`), `ENV_DIR` (`~/envs/evopinn`), `CUDA_MODULE`
   (empty; set it if the cluster's `jaxlib` needs a CUDA module), `WANDB_MODE` (`offline`).
+  `setup_env.sh` also takes `JAX_VERSION` (`0.10.2`): the newest version for which the
+  wheelhouse has jax, jaxlib and the CUDA 12 plugins (`avail_wheels "jax*"` lists them).
 - Each job log (`logs/slurm/`) prints `jax.devices()`, so you can confirm the GPU is used.
 - W&B: set `WANDB_PROJECT`, `WANDB_ENTITY` or `WANDB_MODE` before `submit.sh`, e.g.
   `WANDB_MODE=disabled scripts/slurm/submit.sh def-<account> configs/burgers1d`.

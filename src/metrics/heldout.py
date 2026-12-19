@@ -131,20 +131,18 @@ def _term_sum(v: Any) -> float:
 def heldout_losses(
     problem: Any, params: Any, cfg: HeldoutConfig | None = None
 ) -> dict[str, Any]:
-    """Held-out ``pde``/``ic``/``bc``/``total`` losses of ``params`` on ``problem``.
+    """Held-out loss of each objective of ``problem`` (named by its ``short`` name, e.g.
+    ``pde``, ``ic``, ``bc``) and the ``total``, for ``params``.
 
     Uses the problem's loss with the held-out batch. ``problem.data`` and its random
-    state are not touched, so training is unaffected. Stationary problems have no
-    initial condition, so ``ic`` is 0. The sizes used are recorded under ``n_*``
-    (``n_border`` counts points per facet).
+    state are not touched, so training is unaffected. The sizes used are recorded under
+    ``n_*`` (``n_border`` counts points per facet).
     """
     cfg = cfg or HeldoutConfig()
     batch = heldout_batch(problem.name, problem.config, cfg)
     total, terms = problem.loss.evaluate(params, batch=batch)
     return {
-        "pde": _term_sum(getattr(terms, "dyn_loss", None)),
-        "ic": _term_sum(getattr(terms, "initial_condition", None)),
-        "bc": _term_sum(getattr(terms, "boundary_loss", None)),
+        **{o.short: _term_sum(getattr(terms, o.term, None)) for o in problem.objectives},
         "total": float(total),
         "n_domain": int(batch.domain_batch.shape[0]),
         "n_border": _n_rows(getattr(batch, "border_batch", None)),

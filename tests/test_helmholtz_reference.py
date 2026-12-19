@@ -78,7 +78,7 @@ def test_exact_solution_is_zero_on_boundary():
 def test_problem_builds_with_expected_fields():
     problem = _build()
     assert problem.name == "helmholtz2d"
-    assert problem.objective_names == ("dyn_loss", "initial_condition", "boundary_loss")
+    assert problem.objective_names == ("dyn_loss", "boundary_loss")  # steady
     assert problem.domain == {"xmin": -1.0, "xmax": 1.0, "tmin": -1.0, "tmax": 1.0}
     assert problem.u_ref is not None
     assert problem.u.eq_type == "PDEStatio"
@@ -91,21 +91,20 @@ def test_reference_shapes():
     assert problem.predict(jnp.array([0.3, -0.2])).shape == (1,)
 
 
-def test_loss_vector_is_finite_with_zero_initial_condition():
+def test_loss_vector_has_the_pde_and_boundary_losses():
     problem = _build()
     fit = PINNObjectives.from_problem(problem)
     vec = np.asarray(fit(fit.initial_vector()))
-    assert vec.shape == (3,)
-    assert np.all(np.isfinite(vec))
-    assert vec[0] > 0.0 and vec[2] > 0.0
-    assert vec[1] == 0.0
+    assert vec.shape == (2,)
+    assert np.all(np.isfinite(vec)) and np.all(vec > 0.0)
     terms = fit.evaluate_terms(fit.initial_vector())
-    assert terms["initial_condition"] == 0.0
-    assert np.isfinite(terms["total"])
+    assert "initial_condition" not in terms
+    assert terms["total"] == pytest.approx(vec.sum(), rel=1e-12)
 
 
 def test_loss_vector_is_differentiable():
-    fit = PINNObjectives.from_problem(_build()).with_weights(jnp.ones(3))
+    fit = PINNObjectives.from_problem(_build())
+    fit = fit.with_weights(jnp.ones(fit.n_objectives()))
     grad = jax.grad(fit)(fit.initial_vector())
     assert grad.shape == fit.initial_vector().shape
     assert bool(jnp.all(jnp.isfinite(grad)))

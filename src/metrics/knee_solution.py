@@ -9,7 +9,6 @@ import numpy as np
 
 from src.metrics.pareto import pick_min_total
 from src.metrics.residual import residual_on_grid
-from src.metrics.solution_error import relative_l2_error
 
 
 def evaluate_knee_solution(
@@ -18,7 +17,8 @@ def evaluate_knee_solution(
     pareto_params: np.ndarray,
     pareto_F: np.ndarray,
 ) -> dict[str, Any]:
-    """Pick the minimum-$L_\\mathrm{total}$ point on ``pareto_F`` and evaluate residuals / $L_2$."""
+    """Pick the minimum-$L_\\mathrm{total}$ point on ``pareto_F`` and evaluate its residuals
+    and the problem's solution metrics."""
     F = np.asarray(pareto_F, dtype=float)
     X = np.asarray(pareto_params, dtype=float)
     if F.ndim == 1:
@@ -35,14 +35,5 @@ def evaluate_knee_solution(
         "objectives": np.asarray(F[knee_idx], dtype=float).tolist(),
         "residuals": residuals,
     }
-    if problem.u_ref is not None:
-        t_grid = jnp.linspace(problem.domain["tmin"], problem.domain["tmax"], 40)
-        x_grid = jnp.linspace(problem.domain["xmin"], problem.domain["xmax"], 80)
-
-        def predict_fn(z):
-            return problem.u(z, params)
-
-        out["relative_l2"] = float(
-            relative_l2_error(predict_fn, problem.u_ref, t_grid, x_grid)
-        )
+    out.update(problem.solution_metrics(params))
     return out

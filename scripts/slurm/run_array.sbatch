@@ -10,7 +10,7 @@
 set -euo pipefail
 
 cd "$SLURM_SUBMIT_DIR"
-module load StdEnv/2023 "${PY_MODULE:-python/3.12}" ${CUDA_MODULE:-}
+module load StdEnv/2023 "${PY_MODULE:-python/3.13}" ${CUDA_MODULE:-}
 # shellcheck disable=SC1091
 source "${ENV_DIR:-$HOME/envs/evopinn}/bin/activate"
 

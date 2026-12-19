@@ -105,15 +105,13 @@ def test_heldout_losses_have_all_terms_and_do_not_touch_training_data(name):
     _need(name)
     touched, untouched = _train(name, seed=1), _train(name, seed=1)
     out = heldout_losses(touched, touched.params)
-    assert set(("pde", "ic", "bc", "total")) <= set(out)
-    assert all(np.isfinite(out[k]) for k in ("pde", "ic", "bc", "total"))
+    # One loss per objective of the problem, and no other.
+    shorts = [o.short for o in touched.objectives]
+    assert {"pde", "ic", "bc", "tc"} & set(out) == set(shorts)
+    assert all(np.isfinite(out[k]) and out[k] > 0.0 for k in shorts)
     assert out["n_domain"] > touched.config.n_domain
     # Weights are all 1, so the total is the sum of the terms.
-    assert out["total"] == pytest.approx(out["pde"] + out["ic"] + out["bc"], rel=1e-9)
-    if hasattr(touched.data.get_batch()[1], "initial_batch"):
-        assert out["ic"] > 0.0
-    else:
-        assert out["ic"] == 0.0
+    assert out["total"] == pytest.approx(sum(out[k] for k in shorts), rel=1e-9)
     # Training randomness: the next training batch is what it would have been.
     _, b1 = touched.data.get_batch()
     _, b2 = untouched.data.get_batch()
@@ -139,6 +137,10 @@ RUNS += [
     ("convection_diffusion1d", "ngd", "soo", "bp"),
     ("convection_diffusion1d", "adam_lbfgs", "soo", "bp"),
     ("convection_diffusion1d", "nsga3", "moo", "bp_free"),
+    ("helmholtz2d", "adam", "moo", "bp"),
+    ("hjb2d", "adam", "soo", "bp"),
+    ("hjb2d", "adam_adversarial", "soo", "bp"),
+    ("hjb2d", "nsga2", "moo", "bp_free"),
 ]
 
 
@@ -156,9 +158,16 @@ def test_run_saves_heldout_losses(tmp_path, name, method, mode, paradigm):
     run_experiment(cfg, output_dir=tmp_path, wandb_mode="disabled")
 
     saved = json.loads((tmp_path / "run" / "metrics.json").read_text())
+    objectives = PROBLEM_REGISTRY[name].objectives
+    assert saved["objectives"] == [o.key for o in objectives]
     assert np.isfinite(saved["relative_l2"])
-    assert all(np.isfinite(saved["heldout"][k]) for k in ("pde", "ic", "bc", "total"))
+    shorts = [o.short for o in objectives]
+    assert {"pde", "ic", "bc", "tc"} & set(saved["heldout"]) == set(shorts)
+    assert all(np.isfinite(saved["heldout"][k]) for k in (*shorts, "total"))
     assert saved["heldout"]["n_domain"] > cfg["problem"]["n_domain"]
-    assert len(saved["selected_objectives"]) == 3
-    if name in ("helmholtz2d", "convection_diffusion1d"):  # steady
-        assert saved["heldout"]["ic"] == 0.0
+    assert len(saved["selected_objectives"]) == len(objectives)
+    assert set(saved["residuals"]) == {"total", *saved["objectives"]}
+    history = np.load(tmp_path / "run" / "loss_history.npz")
+    assert set(history.files) == {*saved["objectives"], "total_loss"}
+    if name.startswith("hjb"):  # the paper's errors
+        assert {"relative_l1", "relative_w11", "max_abs_error"} <= set(saved)

@@ -2,11 +2,17 @@
 
 from __future__ import annotations
 
-from typing import Any, Sequence
+from collections.abc import Callable, Sequence
+from typing import TYPE_CHECKING, Any, cast
 
 import equinox as eqx
 import jax
 import jax.numpy as jnp
+
+if TYPE_CHECKING:
+    from jaxtyping import Array
+    from jinns.nn import PINN, AbstractPINN
+    from jinns.parameters import Params
 
 
 def default_eqx_list(
@@ -54,3 +60,14 @@ def create_pinn_mlp(
         eq_type=eq_type,
     )
     return u, init_nn_params
+
+
+def scalar_solution(u: AbstractPINN, params: Params[Array]) -> Callable[[Array], Array]:
+    """``z -> u(z, params)`` as a scalar: the output entries jinns treats as the solution.
+
+    jinns hands an equation its network as an ``AbstractPINN``, which does not declare
+    ``slice_solution``. The networks here are jinns ``PINN`` objects, which do, and the
+    stand-ins of the tests have the same two members.
+    """
+    net = cast("PINN", u)
+    return lambda z: jnp.squeeze(net(z, params)[net.slice_solution])

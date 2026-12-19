@@ -17,12 +17,12 @@ class _PymooTrainingCallback(Callback):
 
     def __init__(self, budget: Any, *, fitness: Any, moo: bool = True) -> None:
         super().__init__()
-        from src.train.history import empty_loss_history
+        from src.train.history import empty_loss_history, objective_keys_of
 
         self.budget = budget
         self.fitness = fitness
         self.moo = moo
-        self.history = empty_loss_history()
+        self.history = empty_loss_history(objective_keys_of(fitness))
         self.t0 = time.perf_counter()
         self.last_gen = 0  # generations completed after the initial population
 

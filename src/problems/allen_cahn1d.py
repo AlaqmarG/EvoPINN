@@ -8,9 +8,9 @@ import jax.numpy as jnp
 import jinns
 from jaxtyping import Array, Float
 
-from src.networks.mlp import create_pinn_mlp
+from src.networks.mlp import create_pinn_mlp, scalar_solution
 from src.problems._reference import allen_cahn_reference
-from src.problems.base import ProblemBundle, ProblemConfig
+from src.problems.base import EvolutionProblem, ProblemBundle, ProblemConfig
 
 
 class AllenCahnEquation(jinns.loss.PDENonStatio):
@@ -29,10 +29,10 @@ class AllenCahnEquation(jinns.loss.PDENonStatio):
     def equation(
         self,
         t_x: Float[Array, "1+dim"],
-        u: eqx.Module,
+        u: jinns.nn.AbstractPINN,
         params: jinns.parameters.Params,
     ) -> Float[Array, "1"]:
-        u_ = lambda z: jnp.squeeze(u(z, params)[u.slice_solution])
+        u_ = scalar_solution(u, params)
         du = jax.grad(u_)
         d2u_dx = jax.grad(lambda z: du(z)[1])
         du_vals = du(t_x)
@@ -52,7 +52,7 @@ class AllenCahnBoundary(jinns.loss.BoundaryConditionAbstract):
         return (ones, ones)
 
 
-class AllenCahn1D:
+class AllenCahn1D(EvolutionProblem):
     """Allen–Cahn on [0,T] x [-1,1] with cubic nonlinearity.
 
     The boundary condition is u = -1 at both walls. The common benchmark (Wang et al.,
@@ -128,6 +128,7 @@ class AllenCahn1D:
             data=data,
             loss=loss,
             config=config,
+            definition=self,
             eq_param_names=(),
             u_ref=allen_cahn_reference(eps, tmax),
             domain={"xmin": xmin, "xmax": xmax, "tmin": tmin, "tmax": tmax},

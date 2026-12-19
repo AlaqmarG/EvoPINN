@@ -10,7 +10,7 @@ import jax.numpy as jnp
 import numpy as np
 
 from src.networks.params import flatten_params, replace_nn_params, unflatten_params
-from src.problems.base import ProblemBundle
+from src.problems.base import Objective, ProblemBundle
 
 
 def _scalarize_term(term: Any) -> jnp.ndarray:
@@ -25,20 +25,17 @@ def _scalarize_term(term: Any) -> jnp.ndarray:
 class PINNObjectives:
     """Black-box fitness over flat NN weights.
 
-    Without scalarization weights, ``__call__`` returns the objective vector
-    ``(L_pde, L_ic, L_bc, ...)``. With ``weights`` (argument or bound on the
-    instance), it returns the weighted sum ``weights @ losses``.
+    Without scalarization weights, ``__call__`` returns the objective vector, one loss
+    per objective of the problem's class (``problem.objectives``, e.g. ``(L_pde, L_ic,
+    L_bc)``). With ``weights`` (argument or bound on the instance), it returns the
+    weighted sum ``weights @ losses``.
     """
 
     problem: ProblemBundle
     batch: Any
     unravel: Any
     base_params: Any
-    objective_names: tuple[str, ...] = (
-        "dyn_loss",
-        "initial_condition",
-        "boundary_loss",
-    )
+    objectives: tuple[Objective, ...]
     weights: jnp.ndarray | None = None
 
     @classmethod
@@ -63,12 +60,19 @@ class PINNObjectives:
             batch=batch if freeze_batch else None,
             unravel=unravel,
             base_params=problem.params,
-            objective_names=problem.objective_names,
+            objectives=problem.objectives,
             weights=bound_weights,
         )
 
+    @property
+    def objective_names(self) -> tuple[str, ...]:
+        return tuple(o.key for o in self.objectives)
+
     def n_objectives(self) -> int:
-        return len(self.objective_names)
+        return len(self.objectives)
+
+    def _term_values(self, terms: Any) -> list[jnp.ndarray]:
+        return [_scalarize_term(getattr(terms, o.term, None)) for o in self.objectives]
 
     def with_weights(self, weights: jnp.ndarray | np.ndarray) -> PINNObjectives:
         """Return a copy that scalarizes with the given objective weights."""
@@ -92,8 +96,7 @@ class PINNObjectives:
         if batch is None:
             self.problem.data, batch = self.problem.data.get_batch()
         _, terms = self.problem.loss.evaluate(params, batch=batch)
-        vals = [_scalarize_term(getattr(terms, name, None)) for name in self.objective_names]
-        return jnp.stack(vals)
+        return jnp.stack(self._term_values(terms))
 
     def __call__(
         self,
@@ -118,13 +121,11 @@ class PINNObjectives:
             self.problem.data, batch = self.problem.data.get_batch()
         total, terms = self.problem.loss.evaluate(params, batch=batch)
         out = {"total": float(total)}
-        for name in self.objective_names:
-            out[name] = float(_scalarize_term(getattr(terms, name, None)))
+        vals = self._term_values(terms)
+        for name, v in zip(self.objective_names, vals):
+            out[name] = float(v)
         if self.weights is not None:
-            vec = jnp.stack(
-                [_scalarize_term(getattr(terms, name, None)) for name in self.objective_names]
-            )
-            out["weighted_total"] = float(jnp.dot(self.weights, vec))
+            out["weighted_total"] = float(jnp.dot(self.weights, jnp.stack(vals)))
         return out
 
     def as_numpy_fn(

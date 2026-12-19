@@ -3,7 +3,17 @@
 from __future__ import annotations
 
 from .allen_cahn1d import AllenCahn1D
-from .base import ProblemBundle, ProblemConfig, build_problem
+from .base import (
+    OBJECTIVES,
+    EvolutionProblem,
+    Objective,
+    PINNProblem,
+    ProblemBundle,
+    ProblemConfig,
+    SteadyProblem,
+    TerminalValueProblem,
+    build_problem,
+)
 from .buckley_leverett1d import BuckleyLeverett1D
 from .burgers1d import Burgers1D
 from .convection1d import Convection1D
@@ -27,18 +37,24 @@ PROBLEM_REGISTRY = {
 }
 
 __all__ = [
+    "OBJECTIVES",
     "AllenCahn1D",
     "BuckleyLeverett1D",
     "Burgers1D",
     "Convection1D",
     "ConvectionDiffusion1D",
+    "EvolutionProblem",
     "HJB10D",
     "HJB2D",
     "Helmholtz2D",
     "InviscidBurgers1D",
+    "Objective",
+    "PINNProblem",
     "PROBLEM_REGISTRY",
     "ProblemBundle",
     "ProblemConfig",
     "Reaction1D",
+    "SteadyProblem",
+    "TerminalValueProblem",
     "build_problem",
 ]

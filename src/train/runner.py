@@ -21,13 +21,13 @@ from src.metrics.knee_solution import evaluate_knee_solution
 from src.metrics.nadir import load_nadir
 from src.metrics.pareto import mo_front_metrics, nondominated_mask, pick_min_total
 from src.metrics.residual import residual_on_grid
-from src.metrics.solution_error import relative_l2_error
 from src.networks.params import replace_nn_params, unflatten_params
 from src.objectives import PINNObjectives
 from src.optimizers import create_optimizer, is_moo
 from src.optimizers.base import Budget, RunResult
 from src.optimizers.taxonomy import objective_type, paradigm, taxonomy_label
 from src.problems.base import ProblemConfig, build_problem
+from src.train.history import TOTAL_KEY
 from src.train.logging_utils import (
     ExperimentLogger,
     wandb_config_from_dict,
@@ -231,9 +231,11 @@ def run_experiment(
 
         # Fixed nadir for this problem and architecture, shared by all seeds and methods
         # (configs/nadir.json). As a 1-row matrix its per-objective max is the nadir.
-        nadir = load_nadir(problem_name, pcfg.width, pcfg.depth)
+        labels = [o.label for o in problem.objectives]
+        nadir = load_nadir(problem_name, pcfg.width, pcfg.depth, labels=labels)
         random_ref_obj = nadir.reshape(1, -1)
-        elog.info("Nadir (L_pde, L_ic, L_bc): %s", nadir.tolist())
+        elog.info("Objectives: %s", ", ".join(labels))
+        elog.info("Nadir (%s): %s", ", ".join(labels), nadir.tolist())
 
         x0 = np.asarray(eval_fitness.initial_vector())
         n_params = int(x0.size)
@@ -302,6 +304,7 @@ def run_experiment(
             "objective": objective_type(opt_name, mode=run_mode),
             "paradigm": paradigm(opt_name, mode=run_mode),
             "taxonomy": taxonomy_label(opt_name, mode=run_mode),
+            "objectives": list(problem.objective_names),
             "residuals": residuals,
             "best_fitness": np.asarray(result.best_fitness).tolist(),
             "n_params": n_params,
@@ -322,19 +325,9 @@ def run_experiment(
         )
         elog.log_history(result.history)
 
-        if problem.u_ref is not None:
-            t_grid = jnp.linspace(problem.domain["tmin"], problem.domain["tmax"], 40)
-            x_grid = jnp.linspace(problem.domain["xmin"], problem.domain["xmax"], 80)
-
-            def predict_fn(z):
-                return problem.u(z, params)
-
-            rel_l2 = (
-                metrics_knee.get("relative_l2")
-                if knee_idx is not None and "relative_l2" in metrics_knee
-                else relative_l2_error(predict_fn, problem.u_ref, t_grid, x_grid)
-            )
-            metrics["relative_l2"] = rel_l2
+        # The problem's own measures of the solution (for MOO, of the selected member,
+        # whose weights ``params`` now holds).
+        metrics.update(problem.solution_metrics(params))
 
         if moo_result:
             metrics["single_solution"] = metrics_knee
@@ -345,16 +338,9 @@ def run_experiment(
             metrics["selected_objectives"] = metrics_knee["objectives"]
             np.save(run_dir / "knee_params.npy", np.asarray(X[knee_idx]))
         else:
-            # SOO: treat the single solution as a 1-point front in (L_pde, L_ic, L_bc).
+            # SOO: treat the single solution as a 1-point front of the problem's objectives.
             F = np.asarray(
-                [
-                    [
-                        float(residuals["dyn_loss"]),
-                        float(residuals["initial_condition"]),
-                        float(residuals["boundary_loss"]),
-                    ]
-                ],
-                dtype=float,
+                [[float(residuals[k]) for k in problem.objective_names]], dtype=float
             )
             mo_metrics = mo_front_metrics(F, random_ref_obj)
             metrics.update(mo_metrics)
@@ -390,6 +376,15 @@ def run_experiment(
             run_dir / "best_params.npy",
             np.asarray(X[knee_idx] if knee_idx is not None else result.best_theta),
         )
+        # Per-step losses of the problem's objectives and their total, saved here too
+        # because W&B may be off.
+        loss_history = {
+            k: np.asarray(result.history[k], dtype=float)
+            for k in (*problem.objective_names, TOTAL_KEY)
+            if result.history.get(k)
+        }
+        if loss_history:
+            np.savez(run_dir / "loss_history.npz", **loss_history)
         metrics["run_dir"] = str(run_dir)
         metrics["log_path"] = str(elog.log_path)
         # Whole run: setup, training, evaluation and saving (not the W&B upload).

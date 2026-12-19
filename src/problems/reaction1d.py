@@ -8,8 +8,8 @@ import jax.numpy as jnp
 import jinns
 from jaxtyping import Array, Float
 
-from src.networks.mlp import create_pinn_mlp
-from src.problems.base import ProblemBundle, ProblemConfig
+from src.networks.mlp import create_pinn_mlp, scalar_solution
+from src.problems.base import EvolutionProblem, ProblemBundle, ProblemConfig
 from src.problems.convection1d import TWO_PI, PeriodicBoundary
 
 SIGMA = float(jnp.pi) / 4.0
@@ -36,10 +36,10 @@ class ReactionEquation(jinns.loss.PDENonStatio):
     def equation(
         self,
         t_x: Float[Array, "1+dim"],
-        u: eqx.Module,
+        u: jinns.nn.AbstractPINN,
         params: jinns.parameters.Params,
     ) -> Float[Array, "1"]:
-        u_ = lambda z: jnp.squeeze(u(z, params)[u.slice_solution])
+        u_ = scalar_solution(u, params)
         du_vals = jax.grad(u_)(t_x)
         uu = u_(t_x)
         return du_vals[0:1] - self.rho * uu * (1.0 - uu)
@@ -55,7 +55,7 @@ def reaction_exact(t_x: jnp.ndarray, rho: float) -> jnp.ndarray:
     return growth / (growth + 1.0 - reaction_initial(x))
 
 
-class Reaction1D:
+class Reaction1D(EvolutionProblem):
     """Reaction: u_t - rho u (1-u) = 0 on [0,T] x [0,2pi], Gaussian start, periodic in x.
 
     ``config.extra["rho"]`` sets rho (default 5, Krishnapriyan et al. 2021,
@@ -130,6 +130,7 @@ class Reaction1D:
             data=data,
             loss=loss,
             config=config,
+            definition=self,
             eq_param_names=(),
             u_ref=u_ref,
             domain={"xmin": xmin, "xmax": xmax, "tmin": tmin, "tmax": tmax},

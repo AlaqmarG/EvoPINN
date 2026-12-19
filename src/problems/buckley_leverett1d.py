@@ -8,16 +8,16 @@ import jax.numpy as jnp
 import jinns
 from jaxtyping import Array, Float
 
-from src.networks.mlp import create_pinn_mlp
-from src.problems.base import ProblemBundle, ProblemConfig
+from src.networks.mlp import create_pinn_mlp, scalar_solution
+from src.problems.base import EvolutionProblem, ProblemBundle, ProblemConfig
 
 
-def fractional_flow(s: jnp.ndarray, m: float) -> jnp.ndarray:
+def fractional_flow(s: jnp.ndarray, m: float | Array) -> jnp.ndarray:
     """Non-convex flux f(S) = S^2 / (S^2 + (1 - S)^2 / M), Coutinho et al. 2023 Eq. 26."""
     return s**2 / (s**2 + (1.0 - s) ** 2 / m)
 
 
-def flux_slope(s: jnp.ndarray, m: float) -> jnp.ndarray:
+def flux_slope(s: jnp.ndarray, m: float | Array) -> jnp.ndarray:
     """f'(S) of ``fractional_flow``."""
     return (2.0 / m) * s * (1.0 - s) / (s**2 + (1.0 - s) ** 2 / m) ** 2
 
@@ -60,10 +60,10 @@ class BuckleyLeverettEquation(jinns.loss.PDENonStatio):
     def equation(
         self,
         t_x: Float[Array, "1+dim"],
-        u: eqx.Module,
+        u: jinns.nn.AbstractPINN,
         params: jinns.parameters.Params,
     ) -> Float[Array, "1"]:
-        u_ = lambda z: jnp.squeeze(u(z, params)[u.slice_solution])
+        u_ = scalar_solution(u, params)
         du = jax.grad(u_)
         d2u_dx = jax.grad(lambda z: du(z)[1])
         du_vals = du(t_x)
@@ -81,7 +81,7 @@ class InletBoundary(jinns.loss.BoundaryConditionAbstract):
         return (jnp.ones((1,)),)
 
 
-class BuckleyLeverett1D:
+class BuckleyLeverett1D(EvolutionProblem):
     """Buckley-Leverett: S_t + f(S)_x = nu S_xx on [0,T] x [0,1], S(0,x) = 0, S(t,0) = 1.
 
     ``config.extra``: ``m`` is the viscosity ratio M (default 2), ``nu`` the added
@@ -142,6 +142,7 @@ class BuckleyLeverett1D:
             data=data,
             loss=loss,
             config=config,
+            definition=self,
             u_ref=lambda t_x: buckley_leverett_exact(t_x, m),
             domain={"xmin": xmin, "xmax": xmax, "tmin": tmin, "tmax": tmax},
         )

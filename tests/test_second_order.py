@@ -18,7 +18,8 @@ from src.problems.base import ProblemConfig, build_problem
 def train(name, steps, monkeypatch=None, method="ngd", **kwargs):
     """``(result, fitness, real loss evaluations)`` of one run from a fixed start."""
     problem = build_problem(name, ProblemConfig(width=20, depth=3), jax.random.PRNGKey(0))
-    fitness = PINNObjectives.from_problem(problem).with_weights(jnp.ones(3))
+    fitness = PINNObjectives.from_problem(problem)
+    fitness = fitness.with_weights(jnp.ones(fitness.n_objectives()))
     calls = []
     cls = type(problem.loss)
     evaluate = cls.evaluate_per_sample

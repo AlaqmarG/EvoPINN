@@ -4,7 +4,9 @@ Wang et al. 2022 ("Is L2 Physics-Informed Loss Always Suitable for Training Phys
 Neural Network?"), Eq. 12 with mu = T = 1 and g(x) = ln((1 + |x|^2) / 2), in n = 2 and 10
 dimensions instead of their 100 and 250. Time runs backwards here, tau = T - t, so their
 terminal condition becomes the initial condition. As in the paper, x has no boundary: points
-are drawn from x ~ N(0, I) and tau ~ U(0, T), and the boundary loss is 0.
+are drawn from x ~ N(0, I) and tau ~ U(0, T). The objectives are the PDE and terminal condition
+losses (``TerminalValueProblem``), and runs are scored with the paper's errors
+(``relative_errors``).
 """
 
 from __future__ import annotations
@@ -19,8 +21,8 @@ import jax.numpy as jnp
 import jinns
 from jaxtyping import Array, Float
 
-from src.networks.mlp import create_pinn_mlp
-from src.problems.base import ProblemBundle, ProblemConfig
+from src.networks.mlp import create_pinn_mlp, scalar_solution
+from src.problems.base import ProblemBundle, ProblemConfig, TerminalValueProblem
 
 N_SCORE = 10_000  # scoring points, uniform in [0, 1]^n x [0, T] as in the paper
 SCORE_SEED = 987_654_321
@@ -32,10 +34,10 @@ class HJBEquation(jinns.loss.PDENonStatio):
     def equation(
         self,
         t_x: Float[Array, "1+dim"],
-        u: eqx.Module,
+        u: jinns.nn.AbstractPINN,
         params: jinns.parameters.Params,
     ) -> Float[Array, "1"]:
-        u_ = lambda z: jnp.squeeze(u(z, params)[u.slice_solution])
+        u_ = scalar_solution(u, params)
         grad, hvp = jax.linearize(jax.grad(u_), t_x)
         basis = jnp.eye(t_x.shape[0], dtype=t_x.dtype)[1:]
         laplacian = jnp.trace(jax.vmap(hvp)(basis)[:, 1:])
@@ -98,8 +100,8 @@ def sample_points(
 def relative_errors(u: Callable, params: Any, dim: int, tmax: float) -> dict[str, float]:
     """The paper's relative L1, L2 and W^{1,1} errors (Eqs. 98 and 99) and the largest error.
 
-    Not called during training: the runner scores every problem on its 40 x 80 grid, which for
-    HJB lies on the line x = (xi, ..., xi). Call this on saved weights for the paper's scores.
+    ``u`` is the network itself, a function of (tau, x). These are the run's solution metrics
+    (``HJB.solution_metrics``).
     """
     pts = jax.random.uniform(jax.random.PRNGKey(SCORE_SEED), (N_SCORE, 1 + dim))
     pts = pts.at[:, 0].multiply(tmax)
@@ -120,11 +122,16 @@ def relative_errors(u: Callable, params: Any, dim: int, tmax: float) -> dict[str
     }
 
 
-class HJB:
+class HJB(TerminalValueProblem):
     """u_tau - Lap u + |grad u|^2 = 0 on [0,T] x R^n, u(0, x) = ln((1 + |x|^2) / 2)."""
 
     name = "hjb"
     dim = 2
+
+    def solution_metrics(self, bundle: ProblemBundle, params: Any) -> dict[str, float]:
+        """The paper's errors at uniform points of [0, 1]^n x [0, T], not on the diagonal
+        the (t, x) plots show."""
+        return relative_errors(bundle.u.u, params, self.dim, float(bundle.config.tmax))
 
     def build(self, config: ProblemConfig, key: jax.Array) -> ProblemBundle:
         dim, tmax = self.dim, float(config.tmax)
@@ -184,6 +191,7 @@ class HJB:
             data=data,
             loss=loss,
             config=config,
+            definition=self,
             in_size=1 + dim,
             u_ref=lambda t_x: hjb_exact(to_diagonal(t_x, dim)),
             domain={"xmin": 0.0, "xmax": 1.0, "tmin": 0.0, "tmax": tmax},

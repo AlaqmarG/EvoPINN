@@ -11,8 +11,8 @@ import jax.numpy as jnp
 import jinns
 from jaxtyping import Array, Float
 
-from src.networks.mlp import create_pinn_mlp
-from src.problems.base import ProblemBundle, ProblemConfig
+from src.networks.mlp import create_pinn_mlp, scalar_solution
+from src.problems.base import EvolutionProblem, ProblemBundle, ProblemConfig
 
 
 class BurgersEquation(jinns.loss.PDENonStatio):
@@ -26,10 +26,10 @@ class BurgersEquation(jinns.loss.PDENonStatio):
     def equation(
         self,
         t_x: Float[Array, "1+dim"],
-        u: eqx.Module,
+        u: jinns.nn.AbstractPINN,
         params: jinns.parameters.Params,
     ) -> Float[Array, "1"]:
-        u_ = lambda z: jnp.squeeze(u(z, params)[u.slice_solution])
+        u_ = scalar_solution(u, params)
         du = jax.grad(u_)
         d2u_dx = jax.grad(lambda z: du(z)[1])
         du_vals = du(t_x)
@@ -59,7 +59,7 @@ def burgers_exact(
     return -jnp.sum(w * jnp.sin(jnp.pi * y), axis=-1, keepdims=True)
 
 
-class Burgers1D:
+class Burgers1D(EvolutionProblem):
     """Burgers: u_t + u u_x - nu u_xx = 0 on [0,T] x [-1,1]."""
 
     name = "burgers1d"
@@ -147,6 +147,7 @@ class Burgers1D:
             data=data,
             loss=loss,
             config=config,
+            definition=self,
             eq_param_names=(),
             u_ref=self.reference(nu, tmax),
             domain={"xmin": xmin, "xmax": xmax, "tmin": tmin, "tmax": tmax},

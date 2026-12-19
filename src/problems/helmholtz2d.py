@@ -8,11 +8,13 @@ import jax.numpy as jnp
 import jinns
 from jaxtyping import Array, Float
 
-from src.networks.mlp import create_pinn_mlp
-from src.problems.base import ProblemBundle, ProblemConfig
+from src.networks.mlp import create_pinn_mlp, scalar_solution
+from src.problems.base import ProblemBundle, ProblemConfig, SteadyProblem
 
 
-def helmholtz_source(xy: jnp.ndarray, a1: float, a2: float, k: float) -> jnp.ndarray:
+def helmholtz_source(
+    xy: jnp.ndarray, a1: float | Array, a2: float | Array, k: float | Array
+) -> jnp.ndarray:
     r"""Source term ``q`` that makes ``helmholtz_exact`` the solution.
 
     .. math::
@@ -26,7 +28,7 @@ def helmholtz_source(xy: jnp.ndarray, a1: float, a2: float, k: float) -> jnp.nda
     return coeff * helmholtz_exact(xy, a1, a2)
 
 
-def helmholtz_exact(xy: jnp.ndarray, a1: float, a2: float) -> jnp.ndarray:
+def helmholtz_exact(xy: jnp.ndarray, a1: float | Array, a2: float | Array) -> jnp.ndarray:
     r"""Exact solution :math:`u(x, y) = \sin(a_1 \pi x) \sin(a_2 \pi y)`.
 
     ``xy`` has shape ``(..., 2)`` and the result ``(..., 1)``. It is zero on the
@@ -46,17 +48,17 @@ class HelmholtzEquation(jinns.loss.PDEStatio):
     def equation(
         self,
         x: Float[Array, "2"],
-        u: eqx.Module,
+        u: jinns.nn.AbstractPINN,
         params: jinns.parameters.Params,
     ) -> Float[Array, "1"]:
-        u_ = lambda z: jnp.squeeze(u(z, params)[u.slice_solution])
+        u_ = scalar_solution(u, params)
         hess = jax.hessian(u_)(x)
         lap = hess[0, 0] + hess[1, 1]
         q = helmholtz_source(x, self.a1, self.a2, self.k)
         return (lap + self.k**2 * u_(x) - jnp.squeeze(q)).reshape(1)
 
 
-class Helmholtz2D:
+class Helmholtz2D(SteadyProblem):
     r"""Helmholtz: u_xx + u_yy + k^2 u = q on [-1,1]^2, u = 0 on the boundary.
 
     The exact solution is ``u = sin(a1 pi x) sin(a2 pi y)`` and ``q`` follows from it.
@@ -72,9 +74,8 @@ class Helmholtz2D:
     ``relative_l2_error`` and the solution plot work unchanged (plot axes labelled
     ``t`` and ``x`` show the first and second coordinate).
 
-    The objective vector is ``(dyn_loss, initial_condition, boundary_loss)`` as for the
-    other problems. A stationary problem has no initial condition, so that entry is
-    always 0. The boundary loss is the sum of the four facet mean squares, as jinns
+    The objective vector is ``(dyn_loss, boundary_loss)`` (``SteadyProblem``). The
+    boundary loss is the sum of the four facet mean squares, as jinns
     computes it for a 2-D square. ``ProblemConfig.tmax``, ``n_initial`` and
     ``initial_batch_size`` are not used.
 
@@ -145,6 +146,7 @@ class Helmholtz2D:
             data=data,
             loss=loss,
             config=config,
+            definition=self,
             eq_param_names=(),
             u_ref=u_ref,
             domain={"xmin": lo, "xmax": hi, "tmin": lo, "tmax": hi},

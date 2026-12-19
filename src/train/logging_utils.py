@@ -275,27 +275,28 @@ class ExperimentLogger:
             self.logger.removeHandler(h)
 
 
-_LOSS_TRAIN_KEYS = {
-    "total_loss": "total_loss",
-    "dyn_loss": "dyn_loss",
-    "initial_condition": "initial_condition_loss",
-    "boundary_loss": "boundary_loss",
-}
+def wandb_loss_name(key: str) -> str:
+    """W&B name of a loss: an objective's key with ``_loss`` added when it lacks it
+    (``initial_condition`` -> ``initial_condition_loss``), and ``total_loss``."""
+    if key in ("total", "total_loss"):
+        return "total_loss"
+    return key if key.endswith("_loss") else f"{key}_loss"
 
-_LOSS_EVAL_KEYS = {
-    "total": "total_loss",
-    "dyn_loss": "dyn_loss",
-    "initial_condition": "initial_condition_loss",
-    "boundary_loss": "boundary_loss",
-}
+
+def _loss_keys(total: str) -> tuple[str, ...]:
+    from src.problems.base import OBJECTIVES
+
+    return (total, *OBJECTIVES)
+
 
 def wandb_train_step_metrics(metrics: dict[str, float]) -> dict[str, float]:
-    """Map one optimization step to ``{loss}/train`` W&B keys."""
+    """Map one optimization step to ``{loss}/train`` W&B keys (the problem's objectives
+    and the total)."""
     out: dict[str, float] = {}
-    for src, name in _LOSS_TRAIN_KEYS.items():
+    for src in _loss_keys("total_loss"):
         v = metrics.get(src)
         if isinstance(v, (int, float)):
-            out[f"{name}/train"] = float(v)
+            out[f"{wandb_loss_name(src)}/train"] = float(v)
     elapsed = metrics.get("elapsed_s")
     if isinstance(elapsed, (int, float)):
         out["time/elapsed_s"] = float(elapsed)  # wall-clock seconds since training started
@@ -308,10 +309,10 @@ def wandb_eval_metrics(metrics: dict[str, Any]) -> dict[str, float]:
     residuals = metrics.get("residuals")
     if not isinstance(residuals, dict):
         return out
-    for src, name in _LOSS_EVAL_KEYS.items():
+    for src in _loss_keys("total"):
         v = residuals.get(src)
         if isinstance(v, (int, float)):
-            out[f"{name}/eval"] = float(v)
+            out[f"{wandb_loss_name(src)}/eval"] = float(v)
     return out
 
 
@@ -367,14 +368,16 @@ def wandb_time_metrics(metrics: dict[str, Any]) -> dict[str, float]:
 
 
 def wandb_heldout_metrics(metrics: dict[str, Any]) -> dict[str, float]:
-    """Losses on the held-out points for W&B (from ``metrics['heldout']``)."""
+    """Losses on the held-out points for W&B (from ``metrics['heldout']``): one per
+    objective of the problem (``pde``, ``ic``, ``bc``, ``tc``) and the ``total``."""
     heldout = metrics.get("heldout")
     if not isinstance(heldout, dict):
         return {}
     return {
-        f"heldout/{name}": float(heldout[name])
-        for name in ("pde", "ic", "bc", "total")
-        if isinstance(heldout.get(name), (int, float))
+        f"heldout/{name}": float(v)
+        for name, v in heldout.items()
+        if name != "seed" and not name.startswith("n_")
+        and isinstance(v, (int, float)) and not isinstance(v, bool)
     }
 
 

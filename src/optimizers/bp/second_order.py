@@ -165,18 +165,18 @@ class SecondOrderOptimizer:
 
         # jinns leaves zeros after an early stop.
         total_hist = [float(x) for x in np.asarray(total_loss_list)[:steps]]
-        history: dict[str, list] = {"total_loss": total_hist}
+        history: dict[str, list] = {}
         if loss_by_term is not None:
-            for term_name in ("dyn_loss", "initial_condition", "boundary_loss"):
-                vals = getattr(loss_by_term, term_name, None)
+            # One list per objective of the problem, in its order, then the total.
+            for obj in problem.objectives:
+                vals = getattr(loss_by_term, obj.term, None)
                 if vals is None:
                     continue
                 arr = np.asarray(vals)[:steps]
                 if arr.ndim > 1:
                     arr = arr.reshape(arr.shape[0], -1).sum(axis=1)
-                history[term_name] = [float(x) for x in arr]
-            # Steady problems have no initial condition: that loss is 0, as elsewhere.
-            history.setdefault("initial_condition", [0.0] * len(total_hist))
+                history[obj.key] = [float(x) for x in arr]
+        history["total_loss"] = total_hist
 
         emit_history(budget, history)
 

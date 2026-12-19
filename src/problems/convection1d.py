@@ -8,8 +8,8 @@ import jax.numpy as jnp
 import jinns
 from jaxtyping import Array, Float
 
-from src.networks.mlp import create_pinn_mlp
-from src.problems.base import ProblemBundle, ProblemConfig
+from src.networks.mlp import create_pinn_mlp, scalar_solution
+from src.problems.base import EvolutionProblem, ProblemBundle, ProblemConfig
 
 TWO_PI = 2.0 * float(jnp.pi)
 
@@ -25,10 +25,10 @@ class ConvectionEquation(jinns.loss.PDENonStatio):
     def equation(
         self,
         t_x: Float[Array, "1+dim"],
-        u: eqx.Module,
+        u: jinns.nn.AbstractPINN,
         params: jinns.parameters.Params,
     ) -> Float[Array, "1"]:
-        u_ = lambda z: jnp.squeeze(u(z, params)[u.slice_solution])
+        u_ = scalar_solution(u, params)
         du_vals = jax.grad(u_)(t_x)
         return du_vals[0:1] + self.beta * du_vals[1:2]
 
@@ -54,7 +54,7 @@ def convection_exact(t_x: jnp.ndarray, beta: float) -> jnp.ndarray:
     return jnp.sin(x - beta * t)
 
 
-class Convection1D:
+class Convection1D(EvolutionProblem):
     """Convection: u_t + beta u_x = 0 on [0,T] x [0,2pi], u(0,x)=sin x, periodic in x.
 
     ``config.extra["beta"]`` sets beta (default 30, the hard case of Krishnapriyan
@@ -132,6 +132,7 @@ class Convection1D:
             data=data,
             loss=loss,
             config=config,
+            definition=self,
             eq_param_names=(),
             u_ref=u_ref,
             domain={"xmin": xmin, "xmax": xmax, "tmin": tmin, "tmax": tmax},

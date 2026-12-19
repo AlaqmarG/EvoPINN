@@ -33,10 +33,12 @@ from src.metrics.pareto import nondominated_front, pick_min_total
 from src.optimizers.base import Budget, RunResult
 from src.optimizers.bp.weights import sample_scalar_weights
 from src.train.history import (
+    append_objectives_to_history,
     emit_training_step,
     empty_loss_history,
     log_step_due,
     moo_step_metrics,
+    objective_keys_of,
 )
 
 
@@ -120,7 +122,7 @@ def run_weighted_gd(
     states = jax.vmap(tx.init)(thetas)
     w_arr = jnp.asarray(weights, dtype=jnp.float64)
 
-    history = empty_loss_history()
+    history = empty_loss_history(objective_keys_of(fitness))
     trials: list[int] = []  # line-search trials of each step, all members together
     best_theta, best_total = thetas[0], np.inf  # best network of a ``soo`` run
     t0 = time.perf_counter()
@@ -145,10 +147,7 @@ def run_weighted_gd(
         if not moo and F_step[0].sum() < best_total:  # NaN is never better
             best_theta, best_total = thetas_before[0], F_step[0].sum()
         best = F_step[pick_min_total(F_step)]
-        history["dyn_loss"].append(float(best[0]))
-        history["initial_condition"].append(float(best[1]))
-        history["boundary_loss"].append(float(best[2]))
-        history["total_loss"].append(float(best.sum()))
+        append_objectives_to_history(history, best)
         if log_step_due(budget, len(history["total_loss"]) + step_offset):
             extra = moo_step_metrics(budget, F_step) if moo else None
             emit_training_step(budget, history, extra_metrics=extra, step_offset=step_offset)
