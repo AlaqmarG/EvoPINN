@@ -41,13 +41,13 @@ DEFAULT_OPTIMIZER_KWARGS: dict[str, dict[str, Any]] = {
     "cmaes": {
         "init_low": INIT_LOW,
         "init_high": INIT_HIGH,
-        "sigma_init": 0.1,
+        "sigma_init": 0.01,
     },
 
     "xnes": {
         "init_low": INIT_LOW,
         "init_high": INIT_HIGH,
-        "sigma_init": 0.1,
+        "sigma_init": 0.01,
         "learning_rate_mean": 1.0,
         "std_lr_scale": 1.0,
     },
@@ -55,14 +55,14 @@ DEFAULT_OPTIMIZER_KWARGS: dict[str, dict[str, Any]] = {
     "sep_cmaes": {
         "init_low": INIT_LOW,
         "init_high": INIT_HIGH,
-        "sigma_init": 0.1,
+        "sigma_init": 0.01,
         "cov_lr_power": 0.0,
     },
 
     "snes": {
         "init_low": INIT_LOW,
         "init_high": INIT_HIGH,
-        "sigma_init": 0.1,
+        "sigma_init": 0.01,
         "learning_rate_mean": 1.0,
         "std_lr_scale": 1.0,
     },
@@ -70,7 +70,7 @@ DEFAULT_OPTIMIZER_KWARGS: dict[str, dict[str, Any]] = {
     "pgpe": {
         "init_low": INIT_LOW,
         "init_high": INIT_HIGH,
-        "sigma_init": 0.1,
+        "sigma_init": 0.01,
         "learning_rate": 0.01,
         "max_velocity": 0.02,
         "std_lr": 0.1,
@@ -80,14 +80,14 @@ DEFAULT_OPTIMIZER_KWARGS: dict[str, dict[str, Any]] = {
     "lm_maes": {
         "init_low": INIT_LOW,
         "init_high": INIT_HIGH,
-        "sigma_init": 0.1,
+        "sigma_init": 0.01,
         "max_c_c": 1.0,
     },
 
     "openes": {
         "init_low": INIT_LOW,
         "init_high": INIT_HIGH,
-        "sigma_init": 0.1,
+        "sigma_init": 0.01,
         "learning_rate": 0.001,
         "optimizer": "sgd",
         "use_antithetic_sampling": True,
@@ -107,7 +107,7 @@ DEFAULT_OPTIMIZER_KWARGS: dict[str, dict[str, Any]] = {
     "ga": {
         "init_low": INIT_LOW,
         "init_high": INIT_HIGH,
-        "sigma_init": 0.1,
+        "sigma_init": 0.01,
         "cr_prob": 0.5,
 
     },

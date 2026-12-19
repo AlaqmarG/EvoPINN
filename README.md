@@ -52,7 +52,7 @@ PDE problems and losses are defined with [jinns](https://mia_jinns.gitlab.io/jin
 BP methods start from the network's default initialization $x_0$ (equinox `Linear`:
 $U(-1/\sqrt{\text{fan-in}}, 1/\sqrt{\text{fan-in}})$, as PyTorch's `nn.Linear`). All BP-free
 methods start from one shared population, seeded by the run seed: member 0 is $x_0$ and every
-weight of the other members is drawn uniformly from $[-0.5, 0.5]$ (`init_low`, `init_high`).
+weight of the other members is drawn uniformly from $[-0.1, 0.1]$ (`init_low`, `init_high`).
 Population-based methods and random search use it as their first population; CMA-ES, xNES,
 Sep-CMA-ES, SNES, Open-ES, PGPE and LM-MA-ES have no population and centre their search
 distribution on $x_0$. The search box `xl`, `xu` (pymoo methods) is

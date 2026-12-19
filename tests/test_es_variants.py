@@ -57,7 +57,7 @@ def test_random_search_is_not_worse_than_the_start():
     res = run(RandomSearchOptimizer, 0)
     start = float(quadratic(X0))
     assert res.best_fitness <= start
-    # 16 * 150 uniform draws in [-0.5, 0.5]^20 land well below the start (3.86).
+    # 16 * 150 uniform draws in [-0.1, 0.1]^20 land well below the start (3.86).
     assert res.best_fitness < 0.9 * start
 
 

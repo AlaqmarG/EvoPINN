@@ -20,8 +20,8 @@ budget:
 optimizer:
   name: mopso
   kwargs:
-    init_low: -0.5
-    init_high: 0.5
+    init_low: -0.1
+    init_high: 0.1
     xl: -2.0
     xu: 2.0
     archive_size: 80

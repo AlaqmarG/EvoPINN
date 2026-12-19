@@ -19,8 +19,8 @@ budget:
 optimizer:
   name: openes
   kwargs:
-    init_low: -0.5
-    init_high: 0.5
+    init_low: -0.1
+    init_high: 0.1
     sigma_init: 0.01
     learning_rate: 0.001
     optimizer: adam

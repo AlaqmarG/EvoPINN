@@ -19,9 +19,9 @@ budget:
 optimizer:
   name: cmaes
   kwargs:
-    init_low: -0.5
-    init_high: 0.5
-    sigma_init: 0.1
+    init_low: -0.1
+    init_high: 0.1
+    sigma_init: 0.01
 wandb:
   enabled: true
   group: burgers1d_cmaes

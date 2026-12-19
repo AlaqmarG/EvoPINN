@@ -19,8 +19,8 @@ budget:
 optimizer:
   name: pso
   kwargs:
-    init_low: -0.5
-    init_high: 0.5
+    init_low: -0.1
+    init_high: 0.1
     inertia: 0.75
     cognitive: 1.5
     social: 2.0

@@ -19,8 +19,8 @@ budget:
 optimizer:
   name: de
   kwargs:
-    init_low: -0.5
-    init_high: 0.5
+    init_low: -0.1
+    init_high: 0.1
     cr_prob: 0.9
     diff_weight: 0.8
     elitism: true

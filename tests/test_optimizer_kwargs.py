@@ -83,7 +83,7 @@ def test_optimizer_kwargs_helper_matches_defaults():
     assert optimizer_kwargs("de")["cr_prob"] == 0.9
     assert optimizer_kwargs("ga")["cr_prob"] == 0.5
     assert optimizer_kwargs("openes")["optimizer"] == "sgd"
-    assert optimizer_kwargs("cmaes") == {"init_low": -0.5, "init_high": 0.5, "sigma_init": 0.1}
+    assert optimizer_kwargs("cmaes") == {"init_low": -0.1, "init_high": 0.1, "sigma_init": 0.01}
 
     opt = create_optimizer("ga_sbxpm", seed=0, crossover_prob=0.8, mutation_eta=25.0)
     assert opt.crossover_prob == 0.8

@@ -3,7 +3,7 @@
 Member 0 is ``x0``, the run's default-initialized network (equinox ``Linear`` init,
 ``U(-1/sqrt(fan_in), 1/sqrt(fan_in))``, the same as PyTorch's ``nn.Linear``), which is
 also where the BP methods start. Every weight of the other members is drawn uniformly
-from ``[init_low, init_high]`` (default ``[-0.5, 0.5]``) with NumPy's generator and the
+from ``[init_low, init_high]`` (default ``[-0.1, 0.1]``) with NumPy's generator and the
 run seed. Population-based methods (DE, GA, PSO, GA SBX, NSGA-II, NSGA-III, MOPSO-CD)
 start from that population, so with the same seed and population size they all start
 from the same networks. Distribution-based methods (CMA-ES, Open-ES) have no population
@@ -14,8 +14,8 @@ from __future__ import annotations
 
 import numpy as np
 
-INIT_LOW = -0.5
-INIT_HIGH = 0.5
+INIT_LOW = -0.1
+INIT_HIGH = 0.1
 
 
 def uniform_population(

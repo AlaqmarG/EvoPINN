@@ -20,8 +20,8 @@ budget:
 optimizer:
   name: nsga2
   kwargs:
-    init_low: -0.5
-    init_high: 0.5
+    init_low: -0.1
+    init_high: 0.1
     xl: -2.0
     xu: 2.0
     crossover_prob: 1.0
