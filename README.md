@@ -113,7 +113,8 @@ python -m scripts.run --config configs/burgers1d/soo/bp_free/cmaes/cmaes_seed0.y
 - Results → `results/<problem>/<mode>/<paradigm>/<method>/<method>_seed<N>/`
   - `run.log` (text log), `metrics.json`, `config.yaml` (the config as run), `solution.png` (the trained u(t, x))
   - In `metrics.json`: `relative_l2` against the reference on a 40 x 80 grid (HJB adds the
-    paper's relative L1 and W1,1 errors and the largest error), and `test` with one loss per
+    paper's relative L1 and W1,1 errors and the largest error, all also in W&B as
+    `solution/<name>`), and `test` with one loss per
     objective of the problem (`pde`, `ic`, `bc` or `tc`) and the `total` on points not used for
     training (also in W&B as `test/<name>`)
   - `pareto_history.npz`: the non-dominated members of the population, their losses

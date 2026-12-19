@@ -355,7 +355,8 @@ def run_experiment(
 
         # The problem's own measures of the solution (for MOO, of the selected member,
         # whose weights ``params`` now holds).
-        metrics.update(problem.solution_metrics(params))
+        solution = problem.solution_metrics(params)
+        metrics.update(solution)
 
         # Front metrics, then the fronts during training plus the end of the run, with
         # weights: for MOO the final population's non-dominated members with the
@@ -447,7 +448,7 @@ def run_experiment(
 
         hist = result.history.get("total_loss") or []
         final_step = len(hist) if hist else None
-        elog.log_metrics(wandb_final_metrics(metrics), step=final_step)
+        elog.log_metrics(wandb_final_metrics(metrics, solution), step=final_step)
         elog.log_artifact_dir(run_dir, name=f"{run_name}-artifacts")
         elog.finish(metrics)
         return metrics

@@ -104,3 +104,14 @@ def test_wandb_final_metrics_combines_eval_and_mo():
     assert out["total_loss/eval"] == 1.0
     assert out["hypervolume/eval"] == 0.42
     assert out["norm_hypervolume/eval"] == 1.1
+    assert not any(k.startswith("solution/") for k in out)
+
+
+def test_wandb_final_metrics_adds_the_solution_measures():
+    solution = {"relative_l2": 0.43, "relative_l1": 0.2, "max_abs_error": 1.8}
+    out = wandb_final_metrics({"relative_l2": 0.43}, solution)
+    assert {k: v for k, v in out.items() if k.startswith("solution/")} == {
+        "solution/relative_l2": 0.43,
+        "solution/relative_l1": 0.2,
+        "solution/max_abs_error": 1.8,
+    }

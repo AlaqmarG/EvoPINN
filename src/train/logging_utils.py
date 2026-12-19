@@ -381,14 +381,27 @@ def wandb_test_metrics(metrics: dict[str, Any]) -> dict[str, float]:
     }
 
 
-def wandb_final_metrics(metrics: dict[str, Any]) -> dict[str, float]:
+def wandb_solution_metrics(solution: dict[str, Any] | None) -> dict[str, float]:
+    """The problem's measures of the solution (``solution/relative_l2``, and for HJB also
+    ``relative_l1``, ``relative_w11``, ``max_abs_error``)."""
+    return {
+        f"solution/{name}": float(v)
+        for name, v in (solution or {}).items()
+        if isinstance(v, (int, float)) and not isinstance(v, bool)
+    }
+
+
+def wandb_final_metrics(
+    metrics: dict[str, Any], solution: dict[str, Any] | None = None
+) -> dict[str, float]:
     """All end-of-run W&B scalars: loss ``/eval``, test losses, MOO ``/eval``
-    hypervolume, times."""
+    hypervolume, times, and the solution measures ``solution``."""
     return {
         **wandb_eval_metrics(metrics),
         **wandb_test_metrics(metrics),
         **wandb_mo_eval_metrics(metrics),
         **wandb_time_metrics(metrics),
+        **wandb_solution_metrics(solution),
     }
 
 
