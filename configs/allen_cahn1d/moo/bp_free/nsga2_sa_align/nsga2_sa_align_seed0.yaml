@@ -1,0 +1,40 @@
+seed: 0
+mode: moo
+run_name: allen_cahn1d_nsga2_sa_align_seed0
+group: allen_cahn1d_nsga2_sa_align
+output_dir: results
+problem:
+  name: allen_cahn1d
+  width: 20
+  depth: 3
+  n_domain: 256
+  n_boundary: 128
+  n_initial: 128
+  tmax: 1.0
+  extra:
+    eps: 0.01
+budget:
+  max_steps: 64000
+  population_size: 128
+  archive_size: 9
+optimizer:
+  name: nsga2_sa_align
+  kwargs:
+    init_low: -0.1
+    init_high: 0.1
+    sigma_init: 0.01
+    layer_scaled: false
+    crossover_prob: 1.0
+    recombination: units
+wandb:
+  enabled: true
+  group: allen_cahn1d_nsga2_sa_align
+  name: allen_cahn1d_nsga2_sa_align_seed0
+  mode: online
+  tags:
+  - allen_cahn1d
+  - nsga2_sa_align
+  - moo
+  - bp_free
+  - seed0
+result_subdir: allen_cahn1d/moo/bp_free/nsga2_sa_align/nsga2_sa_align_seed0

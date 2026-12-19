@@ -17,7 +17,7 @@ SHARED_BP = ("adam", "sgd", "sgd_nesterov", "lbfgs")  # same loop in SOO and MOO
 SOO_BP = (*SHARED_BP, "ngd", "ssbfgs")
 SOO_BP_FREE = ("cmaes", "openes", "de", "ga", "ga_sbxpm", "pso")
 MOO_BP = SHARED_BP  # parallel weighted-sum scalarization
-MOO_BP_FREE = ("nsga2", "nsga3", "mopso")
+MOO_BP_FREE = ("nsga2", "nsga2_sa_gm_without_x", "nsga2_sa_align", "nsga3", "mopso")
 
 
 def main() -> None:

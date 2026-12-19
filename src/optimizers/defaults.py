@@ -149,6 +149,23 @@ DEFAULT_OPTIMIZER_KWARGS: dict[str, dict[str, Any]] = {
         "mutation_eta": 20.0,
     },
 
+    # NSGA-II with variation for network weights (src/optimizers/bp_free/weight_space.py).
+    "nsga2_sa_gm_without_x": {
+        "init_low": INIT_LOW,
+        "init_high": INIT_HIGH,
+        "sigma_init": 0.01,
+        "layer_scaled": False,
+    },
+
+    "nsga2_sa_align": {
+        "init_low": INIT_LOW,
+        "init_high": INIT_HIGH,
+        "sigma_init": 0.01,
+        "layer_scaled": False,
+        "crossover_prob": 1.0,
+        "recombination": "units",
+    },
+
     "nsga3": {
         "init_low": INIT_LOW,
         "init_high": INIT_HIGH,

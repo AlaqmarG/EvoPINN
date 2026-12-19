@@ -1,0 +1,40 @@
+seed: 1
+mode: moo
+run_name: burgers1d_nsga2_sa_align_seed1
+group: burgers1d_nsga2_sa_align
+output_dir: results
+problem:
+  name: burgers1d
+  width: 20
+  depth: 3
+  n_domain: 256
+  n_boundary: 128
+  n_initial: 128
+  tmax: 1.0
+  extra:
+    nu: 0.003183098861837907
+budget:
+  max_steps: 64000
+  population_size: 128
+  archive_size: 9
+optimizer:
+  name: nsga2_sa_align
+  kwargs:
+    init_low: -0.1
+    init_high: 0.1
+    sigma_init: 0.01
+    layer_scaled: false
+    crossover_prob: 1.0
+    recombination: units
+wandb:
+  enabled: true
+  group: burgers1d_nsga2_sa_align
+  name: burgers1d_nsga2_sa_align_seed1
+  mode: online
+  tags:
+  - burgers1d
+  - nsga2_sa_align
+  - moo
+  - bp_free
+  - seed1
+result_subdir: burgers1d/moo/bp_free/nsga2_sa_align/nsga2_sa_align_seed1

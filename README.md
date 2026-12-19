@@ -7,7 +7,10 @@ Training **physics-informed neural networks (PINNs)** with JAX using optimizers:
    - **BP-free** (backprop-free): CMA-ES, xNES, Sep-CMA-ES, SNES, Open-ES, PGPE, LM-MA-ES, DE, GA, PSO; plus random search as a control
 2. **MOO** (multi-objective)
    - **BP**: the same four backprop optimizers, run as parallel weighted-sum scalarization: a population of networks, each on its own weighting of the loss terms (`mode: moo`; vectorized with `jax.vmap`)
-   - **BP-free**: NSGA-II, NSGA-III, MOPSO-CD
+   - **BP-free**: NSGA-II, NSGA-III, MOPSO-CD; plus two NSGA-II variants with variation for
+     network weights (`src/optimizers/bp_free/weight_space.py`): `nsga2_sa_gm_without_x`
+     (self-adaptive Gaussian mutation of every weight, no crossover) and `nsga2_sa_align`
+     (the same mutation after crossover of parents whose hidden units are aligned first)
 
 **BP** methods update the weights with gradients obtained by backpropagation; **BP-free**
 methods use loss values only.

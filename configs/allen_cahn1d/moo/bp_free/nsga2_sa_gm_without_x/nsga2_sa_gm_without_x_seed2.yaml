@@ -1,0 +1,38 @@
+seed: 2
+mode: moo
+run_name: allen_cahn1d_nsga2_sa_gm_without_x_seed2
+group: allen_cahn1d_nsga2_sa_gm_without_x
+output_dir: results
+problem:
+  name: allen_cahn1d
+  width: 20
+  depth: 3
+  n_domain: 256
+  n_boundary: 128
+  n_initial: 128
+  tmax: 1.0
+  extra:
+    eps: 0.01
+budget:
+  max_steps: 64000
+  population_size: 128
+  archive_size: 9
+optimizer:
+  name: nsga2_sa_gm_without_x
+  kwargs:
+    init_low: -0.1
+    init_high: 0.1
+    sigma_init: 0.01
+    layer_scaled: false
+wandb:
+  enabled: true
+  group: allen_cahn1d_nsga2_sa_gm_without_x
+  name: allen_cahn1d_nsga2_sa_gm_without_x_seed2
+  mode: online
+  tags:
+  - allen_cahn1d
+  - nsga2_sa_gm_without_x
+  - moo
+  - bp_free
+  - seed2
+result_subdir: allen_cahn1d/moo/bp_free/nsga2_sa_gm_without_x/nsga2_sa_gm_without_x_seed2

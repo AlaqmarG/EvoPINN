@@ -34,7 +34,9 @@ SOO_BP_FREE = frozenset(
     }
 )
 MOO_BP = SHARED_BP
-MOO_BP_FREE = frozenset({"nsga2", "nsga3", "mopso"})
+MOO_BP_FREE = frozenset(
+    {"nsga2", "nsga2_sa_gm_without_x", "nsga2_sa_align", "nsga3", "mopso"}
+)
 
 ALL_OPTIMIZERS = SOO_BP | SOO_BP_FREE | MOO_BP | MOO_BP_FREE
 
@@ -70,6 +72,8 @@ OPTIMIZER_DISPLAY_NAMES: dict[str, str] = {
     "pso": "PSO",
     "random_search": "Random search",
     "nsga2": "NSGA-II",
+    "nsga2_sa_gm_without_x": "NSGA-II (SA-GM)",
+    "nsga2_sa_align": "NSGA-II (AX+SA-GM)",
     "nsga3": "NSGA-III",
     "mopso": "MOPSO-CD",
 }

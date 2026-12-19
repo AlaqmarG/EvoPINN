@@ -17,6 +17,8 @@ from src.optimizers.bp.adversarial import AdversarialAdamOptimizer
 from src.optimizers.bp.second_order import SecondOrderOptimizer
 from src.optimizers.bp_free.moo.mopso import MOPSOOptimizer
 from src.optimizers.bp_free.moo.nsga2 import NSGA2Optimizer
+from src.optimizers.bp_free.moo.nsga2_sa_align import NSGA2SAAlignOptimizer
+from src.optimizers.bp_free.moo.nsga2_sa_gm_without_x import NSGA2SAGMWithoutXOptimizer
 from src.optimizers.bp_free.moo.nsga3 import NSGA3Optimizer
 from src.optimizers.bp_free.soo.cmaes import CMAESOptimizer
 from src.optimizers.bp_free.soo.de import DEOptimizer
@@ -74,6 +76,8 @@ SOO_REGISTRY: dict[str, type] = {
 MOO_REGISTRY: dict[str, type] = {
     "nsga2": NSGA2Optimizer,
     "nsga3": NSGA3Optimizer,
+    "nsga2_sa_gm_without_x": NSGA2SAGMWithoutXOptimizer,
+    "nsga2_sa_align": NSGA2SAAlignOptimizer,
     "mopso": MOPSOOptimizer,
 }
 
