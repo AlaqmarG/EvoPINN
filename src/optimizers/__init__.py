@@ -103,6 +103,14 @@ def _normalize_optimizer_kwargs(name: str, kwargs: dict[str, Any]) -> dict[str, 
     return out
 
 
+# Run by ``run_distribution_based``: they score each generation on its own and return the
+# mean of their search distribution, so they can train on new interior points every
+# generation (``problem.resample_domain``).
+RESAMPLING_OPTIMIZERS = frozenset(
+    {"cmaes", "sep_cmaes", "xnes", "snes", "openes", "pgpe", "lm_maes"}
+)
+
+
 def create_optimizer(name: str, *, mode: str | None = None, **kwargs: Any) -> Any:
     """Build an optimizer; for gradient optimizers ``mode`` picks SOO/BP or MOO/BP."""
     key = name.lower().strip()
@@ -138,6 +146,7 @@ __all__ = [
     "MOO_BP_FREE",
     "MOO_BP",
     "Optimizer",
+    "RESAMPLING_OPTIMIZERS",
     "RunResult",
     "SOO_REGISTRY",
     "SOO_BP_FREE",

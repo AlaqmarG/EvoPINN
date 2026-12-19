@@ -23,7 +23,7 @@ from src.metrics.residual import residual_on_grid
 from src.metrics.testset import TestSetConfig, losses_on_test_set
 from src.networks.params import replace_nn_params, unflatten_params
 from src.objectives import PINNObjectives
-from src.optimizers import create_optimizer, is_moo
+from src.optimizers import RESAMPLING_OPTIMIZERS, create_optimizer, is_moo
 from src.optimizers.base import Budget, RunResult
 from src.optimizers.taxonomy import objective_type, paradigm, taxonomy_label
 from src.problems.base import ProblemConfig, build_problem
@@ -83,6 +83,7 @@ def problem_config_from_dict(cfg: dict[str, Any]) -> ProblemConfig:
         border_batch_size=p.get("border_batch_size"),
         initial_batch_size=p.get("initial_batch_size"),
         tmax=float(p.get("tmax", 1.0)),
+        resample_domain=bool(p.get("resample_domain", False)),
         extra=dict(p.get("extra", {})),
     )
 
@@ -235,6 +236,11 @@ def run_experiment(
         if "heldout" in config:
             raise ValueError("the config section 'heldout' is now called 'test'")
         pcfg = problem_config_from_dict(config)
+        if pcfg.resample_domain and opt_name not in RESAMPLING_OPTIMIZERS:
+            raise ValueError(
+                f"problem.resample_domain works with {sorted(RESAMPLING_OPTIMIZERS)} "
+                f"only, not {opt_name}"
+            )
         budget = budget_from_dict(config)
         key = jax.random.PRNGKey(seed)
         problem = build_problem(problem_name, pcfg, key)

@@ -65,6 +65,8 @@ class ProblemConfig:
     border_batch_size: int | None = None
     initial_batch_size: int | None = None
     tmax: float = 1.0
+    # Gradient-free distribution ES only: draw new interior points every generation.
+    resample_domain: bool = False
     extra: dict[str, Any] = field(default_factory=dict)
 
 
@@ -112,6 +114,25 @@ class ProblemBundle:
         if self.definition is None:
             raise ValueError(f"{self.name}: the bundle has no problem definition")
         return self.definition.solution_metrics(self, params)
+
+    def draw_interior(self, key: jax.Array, n: int) -> jnp.ndarray:
+        """``n`` new interior points, drawn the way the training ones were.
+
+        Problems with ``sample_points`` use it. The others draw uniformly in the box of
+        their data generator, time first (if any) and then space, as jinns stores them.
+        """
+        if self.sample_points is not None:
+            return self.sample_points(key, n, 1)[0]
+        data = self.data
+        if getattr(data, "method", None) != "uniform" or not hasattr(data, "min_pts"):
+            raise ValueError(f"{self.name}: cannot draw new interior points")
+        lo = [float(v) for v in data.min_pts]
+        hi = [float(v) for v in data.max_pts]
+        if hasattr(data, "tmin"):
+            lo, hi = [float(data.tmin), *lo], [float(data.tmax), *hi]
+        return jax.random.uniform(
+            key, (n, len(lo)), minval=jnp.asarray(lo), maxval=jnp.asarray(hi)
+        )
 
     def predict(self, t_x: jnp.ndarray, params: Any | None = None) -> jnp.ndarray:
         p = self.params if params is None else params

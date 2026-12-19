@@ -10,7 +10,7 @@ import jax.numpy as jnp
 import numpy as np
 
 from src.metrics.front_history import front_snapshot_due, record_front_snapshot
-from src.objectives import population_objectives
+from src.objectives import population_fitness, population_objectives
 from src.optimizers.base import Budget, RunResult
 from src.optimizers.bp_free.init import INIT_HIGH, INIT_LOW, initial_population
 from src.train.history import (
@@ -59,6 +59,10 @@ def _best_from_state(es: Any, state: Any) -> tuple[jnp.ndarray, float]:
     raise RuntimeError(f"Cannot extract best solution from state type {type(state)}")
 
 
+# Stream of the keys that draw new interior points, apart from the strategy's own keys.
+POINTS_STREAM = 7
+
+
 def run_distribution_based(
     *,
     name: str,
@@ -71,7 +75,13 @@ def run_distribution_based(
     init_high: float = INIT_HIGH,
     es_params: Any | None = None,
 ) -> RunResult:
-    """Ask–eval–tell for CMA-ES / Open-ES style strategies."""
+    """Ask–eval–tell for CMA-ES / Open-ES style strategies.
+
+    If ``fitness_fn.resample`` is set, every generation is scored on new interior
+    points. A best member is then only the one with the easiest points, so the run
+    returns the final mean of the search distribution, with its losses on the fixed
+    training points like every other run.
+    """
     key = jax.random.PRNGKey(seed)
     # Mean at member 0 of the shared BP-free start: x0, the default-initialized network.
     solution = jnp.asarray(initial_population(x0, seed, 1, init_low, init_high)[0])
@@ -88,11 +98,25 @@ def run_distribution_based(
     n_evals = 0
     t0 = time.perf_counter()
 
-    eval_fn = jax.jit(jax.vmap(fitness_fn))
+    resample = bool(getattr(fitness_fn, "resample", False))
+    objectives: Any = fitness_fn
+    fixed_batch = getattr(fitness_fn, "batch", None)
+    points_key = jax.random.fold_in(jax.random.PRNGKey(seed), POINTS_STREAM)
+    draw = jax.jit(objectives.with_new_domain) if resample else None
+    if draw is not None:
+        if not hasattr(state, "mean"):
+            raise ValueError(f"{name}: new points every generation need a mean to return")
+
+        def eval_fn(pop):
+            return jnp.asarray(population_fitness(objectives, pop))
+    else:
+        eval_fn = jax.jit(jax.vmap(fitness_fn))
 
     n_done = 0
     for gen in range(n_gen):
         key, key_ask, key_tell = jax.random.split(key, 3)
+        if draw is not None:
+            objectives.batch = draw(jax.random.fold_in(points_key, gen))
         population, state = es.ask(key_ask, state, params)
         fitness = eval_fn(population)
         fitness = jnp.asarray(fitness).reshape((population.shape[0],))
@@ -105,11 +129,16 @@ def run_distribution_based(
         if budget.time_is_up(t0):
             break
 
-    best_theta, best_fit = _best_from_state(es, state)
-    if history["total_loss"]:
-        hist_best = min(history["total_loss"])
-        if hist_best < best_fit:
-            best_fit = hist_best
+    if draw is not None:
+        objectives.batch = fixed_batch
+        best_theta = jnp.asarray(state.mean)
+        best_fit = float(population_fitness(objectives, best_theta[None])[0])
+    else:
+        best_theta, best_fit = _best_from_state(es, state)
+        if history["total_loss"]:
+            hist_best = min(history["total_loss"])
+            if hist_best < best_fit:
+                best_fit = hist_best
     return RunResult(
         best_theta=np.asarray(best_theta),
         best_fitness=float(best_fit),
@@ -121,6 +150,7 @@ def run_distribution_based(
         extras={
             "population_size": pop_size,
             "steps": n_done,
+            "resample_domain": resample,
         },
     )
 
@@ -138,6 +168,10 @@ def run_population_based(
     es_params: Any | None = None,
 ) -> RunResult:
     """Ask–eval–tell for DE / GA / PSO (init needs population + fitness)."""
+    if getattr(fitness_fn, "resample", False):
+        # They keep members scored on earlier generations, which new points would make
+        # incomparable.
+        raise ValueError(f"{name}: cannot train on new interior points every generation")
     key = jax.random.PRNGKey(seed)
     pop_size = budget.population_size
     population = jnp.asarray(initial_population(x0, seed, pop_size, init_low, init_high))

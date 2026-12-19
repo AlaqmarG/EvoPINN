@@ -144,6 +144,14 @@ optional `test:` section in the config sets `n_domain`, `n_boundary`, `n_initial
 The boundary of `convection_diffusion1d` is only x = 0 and x = 1, so its test `bc` uses the
 two training points.
 
+**New interior points every generation.** With `problem.resample_domain: true`, a
+distribution ES (CMA-ES, Sep-CMA-ES, xNES, SNES, Open-ES, PGPE, LM-MA-ES) draws `n_domain` new
+interior points every generation and scores the whole population on them. The initial and
+boundary points stay fixed. The best member of a generation is then partly the one with the
+easiest points, so these runs return the final mean of the search distribution, with its
+losses on the fixed training points. `loss_history` holds each generation's losses on its own
+points. The other methods refuse the setting.
+
 Each problem belongs to a class that sets its objectives, the loss terms it is trained and
 scored on:
 

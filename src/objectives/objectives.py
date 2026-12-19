@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import Any, Callable
 
+import equinox as eqx
 import jax
 import jax.numpy as jnp
 import numpy as np
@@ -29,6 +30,10 @@ class PINNObjectives:
     per objective of the problem's class (``problem.objectives``, e.g. ``(L_pde, L_ic,
     L_bc)``). With ``weights`` (argument or bound on the instance), it returns the
     weighted sum ``weights @ losses``.
+
+    The losses are taken on ``batch``, the training points. With ``resample`` set (from
+    ``problem.resample_domain``) a distribution ES replaces its interior points every
+    generation (``with_new_domain``) and puts them back at the end.
     """
 
     problem: ProblemBundle
@@ -37,6 +42,7 @@ class PINNObjectives:
     base_params: Any
     objectives: tuple[Objective, ...]
     weights: jnp.ndarray | None = None
+    resample: bool = False
 
     @classmethod
     def from_problem(
@@ -62,6 +68,7 @@ class PINNObjectives:
             base_params=problem.params,
             objectives=problem.objectives,
             weights=bound_weights,
+            resample=bool(getattr(problem.config, "resample_domain", False)),
         )
 
     @property
@@ -90,9 +97,11 @@ class PINNObjectives:
         nn_params = unflatten_params(theta, self.unravel)
         return replace_nn_params(self.base_params, nn_params)
 
-    def loss_vector(self, theta: jnp.ndarray) -> jnp.ndarray:
+    def loss_vector(self, theta: jnp.ndarray, batch: Any = None) -> jnp.ndarray:
+        """Losses of ``theta`` on ``batch``, by default the instance's own batch."""
         params = self.params_from_vector(theta)
-        batch = self.batch
+        if batch is None:
+            batch = self.batch
         if batch is None:
             self.problem.data, batch = self.problem.data.get_batch()
         _, terms = self.problem.loss.evaluate(params, batch=batch)
@@ -102,8 +111,9 @@ class PINNObjectives:
         self,
         theta: jnp.ndarray,
         weights: jnp.ndarray | np.ndarray | None = None,
+        batch: Any = None,
     ) -> jnp.ndarray:
-        vec = self.loss_vector(theta)
+        vec = self.loss_vector(theta, batch)
         w = self.weights if weights is None else weights
         if w is None:
             return vec
@@ -113,6 +123,17 @@ class PINNObjectives:
                 f"weights length {int(w_arr.size)} != n_objectives {int(vec.size)}"
             )
         return jnp.dot(vec, w_arr)
+
+    def with_new_domain(self, key: jax.Array) -> Any:
+        """The training batch with as many new interior points, drawn with ``key``.
+
+        Its initial, boundary and terminal points are kept.
+        """
+        if self.batch is None:
+            raise ValueError("new interior points need a fixed training batch")
+        old = self.batch.domain_batch
+        points = self.problem.draw_interior(key, int(old.shape[0])).astype(old.dtype)
+        return eqx.tree_at(lambda b: b.domain_batch, self.batch, points)
 
     def evaluate_terms(self, theta: jnp.ndarray) -> dict[str, float]:
         params = self.params_from_vector(theta)
@@ -159,29 +180,37 @@ class PINNObjectives:
 
 
 def _batched(objectives: Any, kind: str) -> Callable:
-    """Jit-compiled ``vmap`` of the loss vector (``kind="vector"``) or of the bound
-    weighted sum (``kind="scalar"``), built once per objectives instance."""
+    """Jit-compiled loss vector of one member (``kind="single"``), or ``vmap`` of the
+    loss vector (``"vector"``) or of the bound weighted sum (``"scalar"``) over a
+    population. Built once per objectives instance. The batch is an argument, so a
+    batch the instance gets later is used without compiling again."""
     cache = objectives.__dict__.setdefault("_batched_cache", {})
     if kind not in cache:
         if kind == "single":
-            cache[kind] = jax.jit(objectives.loss_vector)
+            cache[kind] = jax.jit(lambda th, b: objectives.loss_vector(th, b))
         else:
             fn = objectives.loss_vector if kind == "vector" else objectives.__call__
-            cache[kind] = jax.jit(jax.vmap(fn))
+            cache[kind] = jax.jit(
+                jax.vmap(lambda th, b: fn(th, batch=b), in_axes=(0, None))
+            )
     return cache[kind]
 
 
+def _run(objectives: Any, kind: str, x: Any) -> np.ndarray:
+    out = _batched(objectives, kind)(jnp.asarray(x), getattr(objectives, "batch", None))
+    return np.asarray(out, dtype=float)
+
+
 def member_objectives(objectives: Any, theta: Any) -> np.ndarray:
-    """``(n_obj,)`` loss vector of one flat weight vector (jit-compiled once)."""
-    return np.asarray(_batched(objectives, "single")(jnp.asarray(theta)), dtype=float)
+    """``(n_obj,)`` loss vector of one flat weight vector on the current batch."""
+    return _run(objectives, "single", theta)
 
 
 def population_objectives(objectives: Any, population: Any) -> np.ndarray:
-    """``(n_pop, n_obj)`` loss vectors of a population of flat weight vectors."""
-    return np.asarray(_batched(objectives, "vector")(jnp.asarray(population)), dtype=float)
+    """``(n_pop, n_obj)`` loss vectors of a population on the current batch."""
+    return _run(objectives, "vector", population)
 
 
 def population_fitness(objectives: Any, population: Any) -> np.ndarray:
-    """``(n_pop,)`` weighted sums (the instance's bound weights) of a population."""
-    out = _batched(objectives, "scalar")(jnp.asarray(population))
-    return np.asarray(out, dtype=float).reshape(-1)
+    """``(n_pop,)`` weighted sums (the instance's bound weights) on the current batch."""
+    return _run(objectives, "scalar", population).reshape(-1)
