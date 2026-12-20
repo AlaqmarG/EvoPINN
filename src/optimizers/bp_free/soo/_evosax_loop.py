@@ -77,10 +77,11 @@ def run_distribution_based(
 ) -> RunResult:
     """Ask–eval–tell for CMA-ES / Open-ES style strategies.
 
-    If ``fitness_fn.resample`` is set, every generation is scored on new interior
-    points. A best member is then only the one with the easiest points, so the run
-    returns the final mean of the search distribution, with its losses on the fixed
-    training points like every other run.
+    If ``fitness_fn.sampling`` changes the points (``problem.sampling``), each
+    generation is scored on the interior points its ``update`` gives. A best member is
+    then partly the one with the easiest points, so the run returns the final mean of
+    the search distribution, with its losses on the starting training points like every
+    other run.
     """
     key = jax.random.PRNGKey(seed)
     # Mean at member 0 of the shared BP-free start: x0, the default-initialized network.
@@ -98,14 +99,11 @@ def run_distribution_based(
     n_evals = 0
     t0 = time.perf_counter()
 
-    resample = bool(getattr(fitness_fn, "resample", False))
     objectives: Any = fitness_fn
+    sampling = getattr(fitness_fn, "sampling", None)
     fixed_batch = getattr(fitness_fn, "batch", None)
-    points_key = jax.random.fold_in(jax.random.PRNGKey(seed), POINTS_STREAM)
-    draw = jax.jit(objectives.with_new_domain) if resample else None
-    if draw is not None:
-        if not hasattr(state, "mean"):
-            raise ValueError(f"{name}: new points every generation need a mean to return")
+    follow = _point_follower(name, objectives, sampling, seed, state)
+    if follow is not None:
 
         def eval_fn(pop):
             return jnp.asarray(population_fitness(objectives, pop))
@@ -115,8 +113,8 @@ def run_distribution_based(
     n_done = 0
     for gen in range(n_gen):
         key, key_ask, key_tell = jax.random.split(key, 3)
-        if draw is not None:
-            objectives.batch = draw(jax.random.fold_in(points_key, gen))
+        if follow is not None:
+            follow(gen, state.mean)
         population, state = es.ask(key_ask, state, params)
         fitness = eval_fn(population)
         fitness = jnp.asarray(fitness).reshape((population.shape[0],))
@@ -129,7 +127,7 @@ def run_distribution_based(
         if budget.time_is_up(t0):
             break
 
-    if draw is not None:
+    if follow is not None:
         objectives.batch = fixed_batch
         best_theta = jnp.asarray(state.mean)
         best_fit = float(population_fitness(objectives, best_theta[None])[0])
@@ -150,9 +148,35 @@ def run_distribution_based(
         extras={
             "population_size": pop_size,
             "steps": n_done,
-            "resample_domain": resample,
+            "sampling": None if sampling is None else sampling.describe(),
         },
     )
+
+
+def _point_follower(
+    name: str, objectives: Any, sampling: Any, seed: int, state: Any
+) -> Callable[[int, Any], None] | None:
+    """``follow(gen, mean)``, which puts generation ``gen``'s interior points into
+    ``objectives.batch`` as ``sampling`` gives them, or None if the points stay."""
+    if sampling is None or not sampling.changes:
+        return None
+    if not hasattr(state, "mean"):
+        raise ValueError(f"{name}: points that change need a mean to return")
+    rng = np.random.default_rng([seed, POINTS_STREAM])
+    region = objectives.problem.interior_region()
+    residual_at = jax.jit(objectives.residuals)  # compiled on first use, by adaptive ones
+    current = {"points": np.asarray(objectives.batch.domain_batch)}
+
+    def follow(gen: int, mean: Any) -> None:
+        residual = None
+        if sampling.adaptive:
+            residual = lambda x: np.asarray(residual_at(mean, jnp.asarray(x)))
+        new = sampling.update(rng, gen, current["points"], region, residual=residual)
+        if new is not None:
+            current["points"] = new
+            objectives.batch = objectives.with_domain(new)
+
+    return follow
 
 
 def run_population_based(
@@ -168,10 +192,11 @@ def run_population_based(
     es_params: Any | None = None,
 ) -> RunResult:
     """Ask–eval–tell for DE / GA / PSO (init needs population + fitness)."""
-    if getattr(fitness_fn, "resample", False):
+    sampling = getattr(fitness_fn, "sampling", None)
+    if sampling is not None and sampling.changes:
         # They keep members scored on earlier generations, which new points would make
         # incomparable.
-        raise ValueError(f"{name}: cannot train on new interior points every generation")
+        raise ValueError(f"{name}: cannot train on interior points that change")
     key = jax.random.PRNGKey(seed)
     pop_size = budget.population_size
     population = jnp.asarray(initial_population(x0, seed, pop_size, init_low, init_high))

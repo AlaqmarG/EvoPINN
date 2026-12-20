@@ -99,7 +99,7 @@ class AdversarialAdamOptimizer:
             updates, state = tx.update(grad, state, theta)
             return optax.apply_updates(theta, updates), state, key, losses
 
-        theta = jnp.asarray(x0, dtype=jnp.float64)
+        theta = jnp.asarray(x0, dtype=float)
         state, key = tx.init(theta), jax.random.PRNGKey(int(self.seed))
         history = empty_loss_history(tuple(o.key for o in objectives))
         t0 = time.perf_counter()

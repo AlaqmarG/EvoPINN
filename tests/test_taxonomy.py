@@ -28,12 +28,6 @@ def test_moo_bp_free_nsga2():
     assert taxonomy_label("nsga2") == "MOO/BP-free"
 
 
-def test_legacy_gradient_mode():
-    assert paradigm("unknown_opt", mode="gradient") == "bp"
-    assert objective_type("unknown_opt", mode="gradient") == "soo"
-    assert taxonomy_label("unknown_opt", mode="gradient") == "SOO/BP"
-
-
 def test_display_names():
     assert optimizer_display_name("adam") == "Adam"
     assert optimizer_display_name("ssbfgs") == "ssBFGS"
@@ -55,10 +49,3 @@ def test_display_names():
     out = annotate_dataframe(df)
     assert list(out["taxonomy"]) == ["SOO/BP", "MOO/BP-free"]
 
-
-def test_legacy_gd_ea_labels_map_to_bp():
-    from src.optimizers.taxonomy import canonical_taxonomy_label
-
-    assert canonical_taxonomy_label("SOO/GD") == "SOO/BP"
-    assert canonical_taxonomy_label("MOO/EA") == "MOO/BP-free"
-    assert canonical_taxonomy_label("SOO/BP-free") == "SOO/BP-free"

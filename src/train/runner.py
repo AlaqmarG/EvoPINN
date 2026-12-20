@@ -26,7 +26,8 @@ from src.objectives import PINNObjectives
 from src.optimizers import RESAMPLING_OPTIMIZERS, create_optimizer, is_moo
 from src.optimizers.base import Budget, RunResult
 from src.optimizers.taxonomy import objective_type, paradigm, taxonomy_label
-from src.problems.base import ProblemConfig, build_problem
+from src.problems.base import ProblemConfig, build_problem, precision
+from src.sampling import make_sampling
 from src.train.history import TOTAL_KEY
 from src.train.logging_utils import (
     ExperimentLogger,
@@ -76,6 +77,9 @@ def problem_config_from_dict(cfg: dict[str, Any]) -> ProblemConfig:
         seed=int(cfg.get("seed", p.get("seed", 0))),
         width=int(p.get("width", 32)),
         depth=int(p.get("depth", 3)),
+        weight_init=str(p.get("weight_init", "default")),
+        scale_inputs=bool(p.get("scale_inputs", False)),
+        dtype=str(p.get("dtype", "float64")),
         n_domain=int(p.get("n_domain", 256)),
         n_boundary=int(p.get("n_boundary", 128)),
         n_initial=int(p.get("n_initial", 128)),
@@ -83,16 +87,15 @@ def problem_config_from_dict(cfg: dict[str, Any]) -> ProblemConfig:
         border_batch_size=p.get("border_batch_size"),
         initial_batch_size=p.get("initial_batch_size"),
         tmax=float(p.get("tmax", 1.0)),
-        resample_domain=bool(p.get("resample_domain", False)),
+        sampling=make_sampling(p.get("sampling")),
         extra=dict(p.get("extra", {})),
     )
 
 
 def budget_from_dict(cfg: dict[str, Any]) -> Budget:
-    """Budget from ``budget:``. Old keys: ``n_steps``/``max_generations`` mean ``max_steps``;
-    ``max_evals`` no longer limits a run and is ignored."""
+    """Budget from ``budget:``."""
     b = cfg.get("budget", {})
-    steps = b.get("max_steps", b.get("max_generations", b.get("n_steps", b.get("n_iter"))))
+    steps = b.get("max_steps")
     kwargs: dict[str, Any] = {
         "max_steps": None if steps is None else int(steps),
         "archive_size": b.get("archive_size"),
@@ -135,7 +138,19 @@ def _default_run_name(problem_name: str, opt_name: str, seed: int) -> str:
     return f"{problem_name}_{opt_name}_seed{seed}"
 
 
-def run_experiment(
+def run_experiment(config: dict[str, Any] | str | Path, **kwargs: Any) -> dict[str, Any]:
+    """Run one training experiment and write artifacts + logs.
+
+    It runs in the precision of ``problem.dtype`` (float64 unless set). Keyword arguments
+    are those of ``_run_experiment``.
+    """
+    jax.config.update("jax_enable_x64", True)
+    cfg = config if isinstance(config, dict) else load_config(config)
+    with precision(str(cfg.get("problem", {}).get("dtype", "float64"))):
+        return _run_experiment(config, **kwargs)
+
+
+def _run_experiment(
     config: dict[str, Any] | str | Path,
     *,
     optimizer_name: str | None = None,
@@ -145,14 +160,11 @@ def run_experiment(
     wandb_entity: str | None = None,
     seed_override: int | None = None,
 ) -> dict[str, Any]:
-    """Run one training experiment and write artifacts + logs."""
     t_run = time.perf_counter()
     wandb_mode = wandb_mode or os.environ.get("WANDB_MODE") or None
     config_path = None if isinstance(config, dict) else str(config)
     if not isinstance(config, dict):
         config = load_config(config)
-
-    jax.config.update("jax_enable_x64", True)
 
     seed = int(seed_override if seed_override is not None else config.get("seed", 0))
     config = {**config, "seed": seed}
@@ -233,18 +245,23 @@ def run_experiment(
     elog.info("Problem=%s optimizer=%s mode=%s", problem_name, opt_name, mode)
 
     try:
-        if "heldout" in config:
-            raise ValueError("the config section 'heldout' is now called 'test'")
         pcfg = problem_config_from_dict(config)
-        if pcfg.resample_domain and opt_name not in RESAMPLING_OPTIMIZERS:
+        if pcfg.sampling is not None and pcfg.sampling.changes and (
+            opt_name not in RESAMPLING_OPTIMIZERS
+        ):
             raise ValueError(
-                f"problem.resample_domain works with {sorted(RESAMPLING_OPTIMIZERS)} "
-                f"only, not {opt_name}"
+                f"problem.sampling {pcfg.sampling.name!r} changes the points during "
+                f"training, which only {sorted(RESAMPLING_OPTIMIZERS)} can follow, "
+                f"not {opt_name}"
             )
         budget = budget_from_dict(config)
         key = jax.random.PRNGKey(seed)
         problem = build_problem(problem_name, pcfg, key)
-        elog.info("Built problem; collocation n=%s", pcfg.n_domain)
+        elog.info(
+            "Built problem; collocation n=%s, sampling %s",
+            pcfg.n_domain,
+            pcfg.sampling.describe() if pcfg.sampling is not None else "the problem's own",
+        )
 
         fitness = PINNObjectives.from_problem(problem, freeze_batch=True)
         moo = is_moo(opt_name, mode=mode) or mode == "moo"
@@ -256,7 +273,15 @@ def run_experiment(
         # Fixed nadir for this problem and architecture, shared by all seeds and methods
         # (configs/nadir.json). As a 1-row matrix its per-objective max is the nadir.
         labels = [o.label for o in problem.objectives]
-        nadir = load_nadir(problem_name, pcfg.width, pcfg.depth, labels=labels)
+        nadir = load_nadir(
+            problem_name,
+            pcfg.width,
+            pcfg.depth,
+            labels=labels,
+            weight_init=pcfg.weight_init,
+            scale_inputs=pcfg.scale_inputs,
+            dtype=pcfg.dtype,
+        )
         random_ref_obj = nadir.reshape(1, -1)
         elog.info("Objectives: %s", ", ".join(labels))
         elog.info("Nadir (%s): %s", ", ".join(labels), nadir.tolist())

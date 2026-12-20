@@ -69,7 +69,7 @@ def linear_layers(fitness: Any) -> list[LinearLayer]:
     chain of linear layers holding every weight.
     """
     n = int(fitness.vector_dim())
-    positions = fitness.unravel(jnp.arange(n, dtype=jnp.float64))
+    positions = fitness.unravel(jnp.arange(n, dtype=float))
     modules = [
         leaf
         for leaf in jax.tree_util.tree_leaves(
@@ -204,10 +204,6 @@ def sigmas_of(pop: Population, default: float) -> np.ndarray:
     return np.array([default if v is None else float(v) for v in values], dtype=float)
 
 
-def _rng(random_state: np.random.Generator | None) -> np.random.Generator:
-    return random_state if random_state is not None else np.random.default_rng()
-
-
 def _offspring(X: np.ndarray, sigma: np.ndarray) -> Population:
     off = Population.new("X", np.asarray(X, dtype=float))
     off.set(SIGMA_KEY, np.asarray(sigma, dtype=float))
@@ -239,16 +235,16 @@ class SelfAdaptiveGaussianMutation(Mutation):
         self.sigma_max = float(sigma_max)
 
     @default_random_state
-    def do(self, problem, pop, inplace=True, *args, random_state=None, **kwargs):
-        rng = _rng(random_state)
+    def do(self, problem, pop, inplace=True, *args, random_state: Any = None, **kwargs):
+        # random_state: set by @default_random_state.
         if not inplace:
             pop = deepcopy(pop)
         X = np.asarray(pop.get("X"), dtype=float).reshape(len(pop), -1)
         n = X.shape[1]
         tau = self.tau if self.tau is not None else 1.0 / np.sqrt(2.0 * n)
-        sigma = sigmas_of(pop, self.sigma_init) * np.exp(tau * rng.normal(size=len(X)))
+        sigma = sigmas_of(pop, self.sigma_init) * np.exp(tau * random_state.normal(size=len(X)))
         sigma = np.clip(sigma, self.sigma_min, self.sigma_max)
-        steps = rng.normal(size=X.shape)
+        steps = random_state.normal(size=X.shape)
         if self.scale is not None:
             steps = steps * self.scale
         pop.set("X", X + sigma[:, None] * steps)
@@ -311,17 +307,17 @@ class AlignedCrossover(Crossover):
         return a * p1 + (1 - a) * p2, (1 - a) * p1 + a * p2
 
     @default_random_state
-    def do(self, problem, pop, parents=None, *args, random_state=None, **kwargs):
+    def do(self, problem, pop, parents=None, *args, random_state: Any = None, **kwargs):
+        # random_state: set by @default_random_state.
         if parents is not None:
             pop = [pop[mating] for mating in parents]
-        rng = _rng(random_state)
         X, sigma = [], []
         for mating in pop:
             pair = Population.create(*mating)
             p = np.asarray(pair.get("X"), dtype=float).reshape(2, -1)
             s = sigmas_of(pair, self.sigma_init)
-            if rng.random() < self.cross_prob:
-                c1, c2 = self.recombine(p[0], p[1], rng)
+            if random_state.random() < self.cross_prob:
+                c1, c2 = self.recombine(p[0], p[1], random_state)
                 s = np.full(2, np.sqrt(s[0] * s[1]))
             else:
                 c1, c2 = p[0].copy(), p[1].copy()

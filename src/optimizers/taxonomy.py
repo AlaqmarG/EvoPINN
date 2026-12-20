@@ -42,14 +42,6 @@ ALL_OPTIMIZERS = SOO_BP | SOO_BP_FREE | MOO_BP | MOO_BP_FREE
 
 PARADIGM_LABELS: dict[str, str] = {"bp": "BP", "bp_free": "BP-free"}
 
-# Labels written by older runs and reports (GD/EA naming).
-LEGACY_TAXONOMY_LABELS: dict[str, str] = {
-    "SOO/GD": "SOO/BP",
-    "SOO/EA": "SOO/BP-free",
-    "MOO/GD": "MOO/BP",
-    "MOO/EA": "MOO/BP-free",
-}
-
 OPTIMIZER_DISPLAY_NAMES: dict[str, str] = {
     "adam": "Adam",
     "sgd": "SGD",
@@ -128,9 +120,6 @@ def paradigm(optimizer: str, *, mode: str | None = None) -> Paradigm:
         return "bp"
     if key in SOO_BP_FREE | MOO_BP_FREE:
         return "bp_free"
-    # Legacy metrics used mode="gradient" for backprop single-objective runs.
-    if mode == "gradient":
-        return "bp"
     if mode == "moo":
         return "bp_free"
     return "bp"
@@ -141,11 +130,6 @@ def taxonomy_label(optimizer: str, *, mode: str | None = None) -> str:
     obj = objective_type(optimizer, mode=mode).upper()
     par = PARADIGM_LABELS[paradigm(optimizer, mode=mode)]
     return f"{obj}/{par}"
-
-
-def canonical_taxonomy_label(label: str) -> str:
-    """Map an old ``SOO/GD``-style label to the current one; other labels pass through."""
-    return LEGACY_TAXONOMY_LABELS.get(str(label), str(label))
 
 
 def annotate_dataframe(df: pd.DataFrame) -> pd.DataFrame:

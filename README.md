@@ -17,7 +17,7 @@ methods use loss values only.
 
 ### Budget
 
-Every family runs the same number of iterations, $T$ = `budget.max_steps` (64,000 in the
+Every family runs the same number of iterations, $T$ = `budget.max_steps` (50,000 in the
 generated configs):
 
 | Family | Setup | Iterations |
@@ -52,7 +52,28 @@ one per step. `budget.max_seconds` is an optional time limit (NGD and ssBFGS ign
 
 PDE problems and losses are defined with [jinns](https://mia_jinns.gitlab.io/jinns/index.html). BP-free methods optimize the flattened weight vector through a black-box objective API.
 
-BP methods start from the network's default initialization $x_0$ (equinox `Linear`:
+**Network.** A tanh MLP with `depth` hidden layers of `width` units and a linear output. Two
+problem options change it: `weight_init: xavier` draws each weight from a normal with standard
+deviation $\sqrt{2/(\text{fan-in} + \text{fan-out})}$ cut at 2 deviations and sets the biases to
+0, and `scale_inputs: true` maps the problem's box to $[-1, 1]$ before the first layer. Burgers
+uses the network of Raissi, Perdikaris and Karniadakis (2019): 8 hidden layers of 20 (3,021
+weights), Xavier weights and scaled inputs. The other problems use 3 hidden layers of 20 (921
+weights) with equinox's default initialization and unscaled inputs.
+
+**Precision.** `problem.dtype` is `float64` (the default) or `float32`. The network, the
+points and training are in that precision. The solution error is always in float64: the
+network predicts in the run's precision and the reference and the error are float64, as
+Raissi et al. scored their float32 network against their float64 data. Burgers runs in
+float32, as they did.
+
+**Burgers and Raissi et al.** Besides the network, points and precision, the Burgers L-BFGS
+configs keep 50 past steps and allow up to 50 line-search trials (scipy's `maxcor` and `maxls`
+in their code), and its budget of 50,000 iterations is their `maxiter`. What still differs:
+they stop when the loss stops falling (`ftol` at machine precision, scipy's `gtol` of 1e-5)
+and also cap function evaluations at 50,000, where the runs here take every step. Their
+boundary time grid ends at t = 0.99, the last time of their data, and here at t = 1.
+
+BP methods start from the network's initialization $x_0$ (by default equinox `Linear`:
 $U(-1/\sqrt{\text{fan-in}}, 1/\sqrt{\text{fan-in}})$, as PyTorch's `nn.Linear`). All BP-free
 methods start from one shared population, seeded by the run seed: member 0 is $x_0$ and every
 weight of the other members is drawn uniformly from $[-0.1, 0.1]$ (`init_low`, `init_high`).
@@ -97,7 +118,8 @@ Each file sets:
 NHV is the hypervolume of the front after dividing each loss by a nadir point, with reference
 point (1, ..., 1). The nadir is the worst value of each objective of the problem over 100
 randomly initialized networks.
-It is computed once per problem and architecture (width, depth) with a fixed key and stored in
+It is computed once per problem and network (width, depth, `weight_init`, `scale_inputs`) with a
+fixed key and stored in
 `configs/nadir.json`, so every seed and method of a problem uses the same scale. A run stops with
 an error if its problem and architecture have no entry. Add missing entries with:
 
@@ -148,13 +170,39 @@ optional `test:` section in the config sets `n_domain`, `n_boundary`, `n_initial
 The boundary of `convection_diffusion1d` is only x = 0 and x = 1, so its test `bc` uses the
 two training points.
 
-**New interior points every generation.** With `problem.resample_domain: true`, a
-distribution ES (CMA-ES, Sep-CMA-ES, xNES, SNES, Open-ES, PGPE, LM-MA-ES) draws `n_domain` new
-interior points every generation and scores the whole population on them. The initial and
-boundary points stay fixed. The best member of a generation is then partly the one with the
-easiest points, so these runs return the final mean of the search distribution, with its
-losses on the fixed training points. `loss_history` holds each generation's losses on its own
-points. The other methods refuse the setting.
+**Collocation points.** `problem.sampling` sets how the `n_domain` interior points, where the
+PDE residual is evaluated, are drawn and whether they change during training
+(`src/sampling/`). The initial and boundary points are drawn uniformly and stay fixed.
+
+```yaml
+problem:
+  sampling:
+    name: fixed      # fixed | resample
+    points: lhs      # uniform | lhs | sobol | halton
+    every: 1         # resample only: steps between new sets
+    edges:           # optional: evenly spaced points on the edges, kept
+      initial: 256   # on the line t = tmin
+      boundary: 100  # on each end of x
+```
+
+- `points` spreads a set over the unit cube, which each problem maps to its domain (a box, or
+  the Gaussian space of HJB). `lhs` is a Latin hypercube, `sobol` and `halton` are scrambled
+  low-discrepancy sequences.
+- `edges` puts some of the `n_domain` points on the edges of a 2-D box, evenly spaced and
+  ends included, and keeps them when the rest is redrawn.
+- `fixed` draws one set before training. Burgers uses the points of Raissi, Perdikaris and
+  Karniadakis (2019): 10,000 from a Latin hypercube plus the 456 initial and boundary
+  candidates of their data grid (256 at t = 0, 100 on each side), so `n_domain` is 10,456.
+  Its initial and boundary loss has 56 initial and 44 boundary points.
+- `resample` draws a new set every `every` steps. Only a distribution ES (CMA-ES, Sep-CMA-ES,
+  xNES, SNES, Open-ES, PGPE, LM-MA-ES) can follow points that change. It scores each
+  generation on its own points and returns the final mean of its search distribution, with
+  its losses on the starting points. `loss_history` holds each generation's losses on its own
+  points. The other methods refuse it.
+- Without `sampling`, a problem keeps the uniform points it draws itself.
+- A new method subclasses `Sampling` in `src/sampling/strategies.py`. Residual-based ones (RAR,
+  RAD, R3) set `adaptive = True` and get the residual of the current solution at any points.
+- The test points are always uniform, 4 times as many as the training ones.
 
 Each problem belongs to a class that sets its objectives, the loss terms it is trained and
 scored on:

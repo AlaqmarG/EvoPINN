@@ -4,7 +4,6 @@ from src.train.logging_utils import (
     wandb_eval_metrics,
     wandb_final_metrics,
     wandb_mo_eval_metrics,
-    wandb_mo_metrics,
     wandb_mo_train_metrics,
     wandb_train_step_metrics,
 )
@@ -75,11 +74,6 @@ def test_wandb_mo_eval_metrics_maps_hypervolume():
         "hypervolume/eval": 0.3,
         "norm_hypervolume/eval": 1.5,
     }
-
-
-def test_wandb_mo_metrics_falls_back_to_legacy_hypervolume_3d():
-    out = wandb_mo_metrics({"hypervolume_3d": 0.42})
-    assert out == {"hypervolume/eval": 0.42}
 
 
 def test_wandb_final_metrics_combines_eval_and_mo():

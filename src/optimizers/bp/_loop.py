@@ -119,9 +119,9 @@ def run_weighted_gd(
     step = jax.jit(jax.vmap(member_step))
     objectives_of = jax.jit(jax.vmap(loss_vector))
 
-    thetas = jnp.tile(jnp.asarray(x0, dtype=jnp.float64)[None, :], (n_members, 1))
+    thetas = jnp.tile(jnp.asarray(x0, dtype=float)[None, :], (n_members, 1))
     states = jax.vmap(tx.init)(thetas)
-    w_arr = jnp.asarray(weights, dtype=jnp.float64)
+    w_arr = jnp.asarray(weights, dtype=float)
 
     history = empty_loss_history(objective_keys_of(fitness))
     trials: list[int] = []  # line-search trials of each step, all members together

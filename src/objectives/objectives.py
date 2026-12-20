@@ -12,6 +12,7 @@ import numpy as np
 
 from src.networks.params import flatten_params, replace_nn_params, unflatten_params
 from src.problems.base import Objective, ProblemBundle
+from src.sampling import Sampling
 
 
 def _scalarize_term(term: Any) -> jnp.ndarray:
@@ -19,7 +20,7 @@ def _scalarize_term(term: Any) -> jnp.ndarray:
         return jnp.asarray(0.0)
     if isinstance(term, tuple):
         return sum((_scalarize_term(t) for t in term), jnp.asarray(0.0))
-    return jnp.asarray(term).astype(jnp.float64).reshape(())
+    return jnp.asarray(term).astype(float).reshape(())
 
 
 @dataclass
@@ -31,9 +32,9 @@ class PINNObjectives:
     L_bc)``). With ``weights`` (argument or bound on the instance), it returns the
     weighted sum ``weights @ losses``.
 
-    The losses are taken on ``batch``, the training points. With ``resample`` set (from
-    ``problem.resample_domain``) a distribution ES replaces its interior points every
-    generation (``with_new_domain``) and puts them back at the end.
+    The losses are taken on ``batch``, the training points. With a ``sampling`` that
+    changes the points (from ``problem.config.sampling``) a distribution ES replaces the
+    interior points as it goes (``with_domain``) and puts them back at the end.
     """
 
     problem: ProblemBundle
@@ -42,7 +43,7 @@ class PINNObjectives:
     base_params: Any
     objectives: tuple[Objective, ...]
     weights: jnp.ndarray | None = None
-    resample: bool = False
+    sampling: Sampling | None = None
 
     @classmethod
     def from_problem(
@@ -60,7 +61,7 @@ class PINNObjectives:
         problem.data = data
         flat, unravel = flatten_params(problem.params.nn_params)
         _ = flat
-        bound_weights = None if weights is None else jnp.asarray(weights, dtype=jnp.float64)
+        bound_weights = None if weights is None else jnp.asarray(weights, dtype=float)
         return cls(
             problem=problem,
             batch=batch if freeze_batch else None,
@@ -68,7 +69,7 @@ class PINNObjectives:
             base_params=problem.params,
             objectives=problem.objectives,
             weights=bound_weights,
-            resample=bool(getattr(problem.config, "resample_domain", False)),
+            sampling=problem.config.sampling,
         )
 
     @property
@@ -83,7 +84,7 @@ class PINNObjectives:
 
     def with_weights(self, weights: jnp.ndarray | np.ndarray) -> PINNObjectives:
         """Return a copy that scalarizes with the given objective weights."""
-        return replace(self, weights=jnp.asarray(weights, dtype=jnp.float64))
+        return replace(self, weights=jnp.asarray(weights, dtype=float))
 
     def vector_dim(self) -> int:
         flat, _ = flatten_params(self.base_params.nn_params)
@@ -124,16 +125,31 @@ class PINNObjectives:
             )
         return jnp.dot(vec, w_arr)
 
-    def with_new_domain(self, key: jax.Array) -> Any:
-        """The training batch with as many new interior points, drawn with ``key``.
+    def with_domain(self, points: Any) -> Any:
+        """The training batch with ``points`` (as many) as its interior points.
 
         Its initial, boundary and terminal points are kept.
         """
         if self.batch is None:
             raise ValueError("new interior points need a fixed training batch")
         old = self.batch.domain_batch
-        points = self.problem.draw_interior(key, int(old.shape[0])).astype(old.dtype)
-        return eqx.tree_at(lambda b: b.domain_batch, self.batch, points)
+        new = jnp.asarray(points, dtype=old.dtype)
+        if new.shape != old.shape:
+            raise ValueError(f"{new.shape} interior points, expected {old.shape}")
+        return eqx.tree_at(lambda b: b.domain_batch, self.batch, new)
+
+    def residuals(self, theta: jnp.ndarray, points: Any) -> jnp.ndarray:
+        """|N[u](x)| of ``theta`` at each of ``points``: the PDE loss is the mean of its
+        square over the interior points."""
+        params = self.params_from_vector(theta)
+        loss = self.problem.loss
+        dyn = loss.dynamic_loss if isinstance(loss.dynamic_loss, tuple) else (loss.dynamic_loss,)
+        x = jnp.asarray(points)
+        r = jnp.concatenate(
+            [jax.vmap(lambda z, d=d: jnp.atleast_1d(d.evaluate(z, loss.u, params)))(x) for d in dyn],
+            axis=-1,
+        )
+        return jnp.sqrt(jnp.sum(r**2, axis=-1))
 
     def evaluate_terms(self, theta: jnp.ndarray) -> dict[str, float]:
         params = self.params_from_vector(theta)
@@ -167,7 +183,7 @@ class PINNObjectives:
 
             return vector_fn
 
-        w_arr = jnp.asarray(w, dtype=jnp.float64)
+        w_arr = jnp.asarray(w, dtype=float)
 
         @jax.jit
         def _scalar(theta):

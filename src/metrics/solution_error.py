@@ -2,27 +2,31 @@
 
 from __future__ import annotations
 
-from typing import Callable
+from typing import Any, Callable
 
 import jax
 import jax.numpy as jnp
+import numpy as np
 
 
 def relative_l2_error(
     predict_fn: Callable[[jnp.ndarray], jnp.ndarray],
     u_ref: Callable[[jnp.ndarray], jnp.ndarray],
-    t_grid: jnp.ndarray,
-    x_grid: jnp.ndarray,
+    t_grid: Any,
+    x_grid: Any,
 ) -> float:
-    """Compute ||u_hat - u_ref||_2 / ||u_ref||_2 on a tensor-product grid."""
-    tt, xx = jnp.meshgrid(t_grid, x_grid, indexing="ij")
-    t_x = jnp.stack([tt.ravel(), xx.ravel()], axis=-1)
+    """Compute ||u_hat - u_ref||_2 / ||u_ref||_2 on a tensor-product grid.
 
-    def _pred(z):
-        return jnp.asarray(predict_fn(z)).reshape(())
+    The network predicts in the run's precision. The reference and the error are in
+    float64, as Raissi, Perdikaris and Karniadakis (2019) scored their float32 network.
+    """
+    tt, xx = np.meshgrid(np.asarray(t_grid, float), np.asarray(x_grid, float), indexing="ij")
+    t_x = np.stack([tt.ravel(), xx.ravel()], axis=-1)
 
-    u_hat = jax.vmap(_pred)(t_x)
-    u_true = jax.vmap(lambda z: jnp.asarray(u_ref(z)).reshape(()))(t_x)
-    num = jnp.linalg.norm(u_hat - u_true)
-    den = jnp.linalg.norm(u_true) + 1e-12
-    return float(num / den)
+    def values(fn: Callable[[jnp.ndarray], jnp.ndarray], z: jnp.ndarray) -> np.ndarray:
+        return np.asarray(jax.vmap(lambda p: jnp.asarray(fn(p)).reshape(()))(z), dtype=float)
+
+    u_hat = values(predict_fn, jnp.asarray(t_x))
+    with jax.enable_x64(True):
+        u_true = values(u_ref, jnp.asarray(t_x, dtype=jnp.float64))
+    return float(np.linalg.norm(u_hat - u_true) / (np.linalg.norm(u_true) + 1e-12))

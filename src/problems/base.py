@@ -18,8 +18,12 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
+import equinox as eqx
 import jax
 import jax.numpy as jnp
+import numpy as np
+
+from src.sampling import Region, Sampling
 
 
 @dataclass(frozen=True)
@@ -46,9 +50,17 @@ TC = Objective("terminal_condition", "initial_condition", "tc", "TC")
 
 OBJECTIVES: dict[str, Objective] = {o.key: o for o in (PDE, IC, BC, TC)}
 
-# Objectives of runs saved before problems named their own (``metrics.json`` without
-# ``objectives``): every problem then had these three.
-LEGACY_OBJECTIVE_KEYS = (PDE.key, IC.key, BC.key)
+# Seeds the interior points of ``ProblemConfig.sampling``, with the run's seed.
+SAMPLING_STREAM = 11
+DTYPES = ("float32", "float64")
+
+
+def precision(dtype: str) -> Any:
+    """Context in which JAX makes ``dtype`` arrays by default: a run in ``dtype`` builds
+    its problem and trains inside it."""
+    if dtype not in DTYPES:
+        raise ValueError(f"unknown dtype {dtype!r}. Known: {', '.join(DTYPES)}")
+    return jax.enable_x64(dtype == "float64")
 
 
 @dataclass
@@ -58,6 +70,13 @@ class ProblemConfig:
     seed: int = 0
     width: int = 32
     depth: int = 3
+    # Network: ``"default"`` (equinox) or ``"xavier"`` weights, and whether the inputs are
+    # mapped from the problem's box to [-1, 1] (``src.networks.mlp.create_pinn_mlp``).
+    weight_init: str = "default"
+    scale_inputs: bool = False
+    # Precision of the network and of training (``precision``). Solution errors are in
+    # float64 either way.
+    dtype: str = "float64"
     n_domain: int = 256
     n_boundary: int = 128
     n_initial: int = 128
@@ -65,8 +84,9 @@ class ProblemConfig:
     border_batch_size: int | None = None
     initial_batch_size: int | None = None
     tmax: float = 1.0
-    # Gradient-free distribution ES only: draw new interior points every generation.
-    resample_domain: bool = False
+    # How the interior (collocation) points are drawn and changed (``src.sampling``).
+    # None keeps the points the problem draws itself (uniform, with the run's key).
+    sampling: Sampling | None = None
     extra: dict[str, Any] = field(default_factory=dict)
 
 
@@ -89,6 +109,8 @@ class ProblemBundle:
     u_ref: Callable[[jnp.ndarray], jnp.ndarray] | None = None
     # Problems without a spatial box only: ``(key, n_domain, n_initial)`` -> new points.
     sample_points: Callable[..., tuple[jnp.ndarray, jnp.ndarray]] | None = None
+    # Where the interior points live, for ``src.sampling``. None: the box of ``data``.
+    region: Region | None = None
     in_size: int = 2  # inputs of the network itself (1 for a steady 1-D problem)
     domain: dict[str, float] = field(
         default_factory=lambda: {
@@ -115,24 +137,36 @@ class ProblemBundle:
             raise ValueError(f"{self.name}: the bundle has no problem definition")
         return self.definition.solution_metrics(self, params)
 
-    def draw_interior(self, key: jax.Array, n: int) -> jnp.ndarray:
-        """``n`` new interior points, drawn the way the training ones were.
-
-        Problems with ``sample_points`` use it. The others draw uniformly in the box of
-        their data generator, time first (if any) and then space, as jinns stores them.
-        """
-        if self.sample_points is not None:
-            return self.sample_points(key, n, 1)[0]
+    def interior_region(self) -> Region:
+        """Where the interior points live: ``region`` if set, else the box of the data
+        generator, time first (if any) and then space, as jinns stores the points."""
+        if self.region is not None:
+            return self.region
         data = self.data
-        if getattr(data, "method", None) != "uniform" or not hasattr(data, "min_pts"):
-            raise ValueError(f"{self.name}: cannot draw new interior points")
+        if not hasattr(data, "min_pts"):
+            raise ValueError(f"{self.name}: no region to draw interior points in")
         lo = [float(v) for v in data.min_pts]
         hi = [float(v) for v in data.max_pts]
         if hasattr(data, "tmin"):
             lo, hi = [float(data.tmin), *lo], [float(data.tmax), *hi]
-        return jax.random.uniform(
-            key, (n, len(lo)), minval=jnp.asarray(lo), maxval=jnp.asarray(hi)
-        )
+        return Region.box(lo, hi, time_first=hasattr(data, "tmin"))
+
+    @property
+    def interior_points(self) -> jnp.ndarray:
+        """The interior points of the data generator (jinns calls them ``omega`` in
+        steady problems)."""
+        return self.data.domain if hasattr(self.data, "domain") else self.data.omega
+
+    def with_interior_points(self, points: Any) -> None:
+        """Replace the interior points of the data generator (same number)."""
+        old = self.interior_points
+        new = jnp.asarray(points, dtype=old.dtype)
+        if new.shape != old.shape:
+            raise ValueError(f"{self.name}: {new.shape} interior points, expected {old.shape}")
+        if hasattr(self.data, "domain"):
+            self.data = eqx.tree_at(lambda d: d.domain, self.data, new)
+        else:
+            self.data = eqx.tree_at(lambda d: d.omega, self.data, new)
 
     def predict(self, t_x: jnp.ndarray, params: Any | None = None) -> jnp.ndarray:
         p = self.params if params is None else params
@@ -158,8 +192,8 @@ class PINNProblem:
             return {}
         from src.metrics.solution_error import relative_l2_error
 
-        t_grid = jnp.linspace(bundle.domain["tmin"], bundle.domain["tmax"], 40)
-        x_grid = jnp.linspace(bundle.domain["xmin"], bundle.domain["xmax"], 80)
+        t_grid = np.linspace(bundle.domain["tmin"], bundle.domain["tmax"], 40)
+        x_grid = np.linspace(bundle.domain["xmin"], bundle.domain["xmax"], 80)
         rel_l2 = relative_l2_error(
             lambda z: bundle.u(z, params), bundle.u_ref, t_grid, x_grid
         )
@@ -202,4 +236,9 @@ def build_problem(name: str, config: ProblemConfig | None = None, key: jax.Array
     cfg = config or ProblemConfig()
     if key is None:
         key = jax.random.PRNGKey(cfg.seed)
-    return PROBLEM_REGISTRY[name]().build(cfg, key)
+    bundle = PROBLEM_REGISTRY[name]().build(cfg, key)
+    if cfg.sampling is not None:
+        rng = np.random.default_rng([cfg.seed, SAMPLING_STREAM])
+        n = int(bundle.interior_points.shape[0])
+        bundle.with_interior_points(cfg.sampling.initial(rng, n, bundle.interior_region()))
+    return bundle

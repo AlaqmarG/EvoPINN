@@ -20,6 +20,10 @@ MOO_BP = SHARED_BP  # parallel weighted-sum scalarization
 MOO_BP_FREE = ("nsga2", "nsga2_sa_gm_without_x", "nsga2_sa_align", "nsga3", "mopso")
 
 
+# Problem settings written to a config only when the problem sets them.
+OPTIONAL_PROBLEM_KEYS = ("weight_init", "scale_inputs", "dtype", "sampling")
+
+
 def main() -> None:
     # Clear the experiment configs, but keep the stored nadir (configs/nadir.json).
     if CONFIG_DIR.exists():
@@ -32,13 +36,32 @@ def main() -> None:
 
     seeds = list(DEFAULT_SEEDS)
     problems = {
+        # Setup of Raissi, Perdikaris and Karniadakis (2019), in float32 as theirs:
+        # - network: 8 hidden layers of 20, Xavier weights, zero biases, inputs mapped to
+        #   [-1, 1];
+        # - collocation: 10,000 points from a Latin hypercube, fixed, plus the 456
+        #   initial and boundary candidates of their data grid (256 at t = 0, 100 on
+        #   each side), so 10,456;
+        # - initial and boundary loss: 100 points, split as their random choice from
+        #   the 456 candidates does on average;
+        # - L-BFGS: 50 stored steps and up to 50 line-search trials (scipy's maxcor and
+        #   maxls).
         "burgers1d": {
             "extra": {"nu": 0.003183098861837907},
             "width": 20,
-            "depth": 3,
-            "n_domain": 256,
-            "n_boundary": 128,
-            "n_initial": 128,
+            "depth": 8,
+            "weight_init": "xavier",
+            "scale_inputs": True,
+            "dtype": "float32",
+            "n_domain": 10_456,
+            "n_boundary": 44,
+            "n_initial": 56,
+            "sampling": {
+                "name": "fixed",
+                "points": "lhs",
+                "edges": {"initial": 256, "boundary": 100},
+            },
+            "optimizer_kwargs": {"lbfgs": {"history_size": 50, "linesearch_steps": 50}},
         },
         "allen_cahn1d": {
             "extra": {"eps": 0.01},
@@ -50,14 +73,17 @@ def main() -> None:
         },
     }
 
-    soo_opts = {opt: {"kwargs": optimizer_kwargs(opt)} for opt in (*SOO_BP, *SOO_BP_FREE)}
+    def kwargs_for(pcfg: dict, opt: str) -> dict:
+        """The optimizer's defaults, with the problem's own settings for it on top."""
+        return optimizer_kwargs(opt) | pcfg.get("optimizer_kwargs", {}).get(opt, {})
+
     # (optimizer, paradigm); MOO/BP names get a "_moo" suffix in run names to stay
     # distinct from the SOO/BP runs of the same optimizer.
     moo_specs = [(opt, "bp") for opt in MOO_BP] + [(opt, "bp_free") for opt in MOO_BP_FREE]
 
     # Same number of iterations (steps / generations) for every family; MOO runs are
     # scored on a Pareto archive of ARCHIVE_SIZE members, as many as MOO/BP networks.
-    STEPS = 64_000
+    STEPS = 50_000
     BP_FREE_POP_SIZE = 128
     MOO_BP_NETWORKS = 9
     ARCHIVE_SIZE = MOO_BP_NETWORKS
@@ -98,7 +124,7 @@ def main() -> None:
         raise KeyError(opt)
 
     for pname, pcfg in problems.items():
-        for opt, ocfg in soo_opts.items():
+        for opt in (*SOO_BP, *SOO_BP_FREE):
             paradigm = soo_paradigm(opt)
             for seed in seeds:
                 run_name = f"{pname}_{opt}_seed{seed}"
@@ -121,9 +147,10 @@ def main() -> None:
                             "n_initial": pcfg["n_initial"],
                             "tmax": 1.0,
                             "extra": pcfg["extra"],
+                            **{k: pcfg[k] for k in OPTIONAL_PROBLEM_KEYS if k in pcfg},
                         },
                         "budget": budgets[("soo", paradigm)],
-                        "optimizer": {"name": opt, "kwargs": ocfg["kwargs"]},
+                        "optimizer": {"name": opt, "kwargs": kwargs_for(pcfg, opt)},
                         "wandb": {
                             "enabled": True,
                             "group": group,
@@ -157,9 +184,10 @@ def main() -> None:
                             "n_initial": pcfg["n_initial"],
                             "tmax": 1.0,
                             "extra": pcfg["extra"],
+                            **{k: pcfg[k] for k in OPTIONAL_PROBLEM_KEYS if k in pcfg},
                         },
                         "budget": budgets[("moo", par)],
-                        "optimizer": {"name": opt, "kwargs": optimizer_kwargs(opt)},
+                        "optimizer": {"name": opt, "kwargs": kwargs_for(pcfg, opt)},
                         "wandb": {
                             "enabled": True,
                             "group": group,

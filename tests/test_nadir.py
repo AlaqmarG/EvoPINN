@@ -24,7 +24,14 @@ def test_every_config_has_a_stored_nadir():
     assert configs
     for path in configs:
         p = yaml.safe_load(path.read_text())["problem"]
-        key = nadir_entry_key(p["name"], p.get("width", 32), p.get("depth", 3))
+        key = nadir_entry_key(
+            p["name"],
+            p.get("width", 32),
+            p.get("depth", 3),
+            p.get("weight_init", "default"),
+            p.get("scale_inputs", False),
+            p.get("dtype", "float64"),
+        )
         assert key in table, f"{path} has no nadir entry {key}"
         nadir = np.asarray(table[key]["nadir"])
         assert table[key]["objectives"] == objective_labels(p["name"])
@@ -33,7 +40,8 @@ def test_every_config_has_a_stored_nadir():
 
 def test_load_nadir_roundtrip_and_missing(tmp_path):
     path = tmp_path / "nadir.json"
-    write_nadir_table({nadir_entry_key("p", 4, 2): {"nadir": [1.0, 2.0, 3.0]}}, path)
+    entry = {"nadir": [1.0, 2.0, 3.0], "objectives": ["PDE", "IC", "BC"]}
+    write_nadir_table({nadir_entry_key("p", 4, 2): entry}, path)
     np.testing.assert_allclose(load_nadir("p", 4, 2, path), [1.0, 2.0, 3.0])
     with pytest.raises(KeyError, match="compute_nadir"):
         load_nadir("p", 8, 2, path)

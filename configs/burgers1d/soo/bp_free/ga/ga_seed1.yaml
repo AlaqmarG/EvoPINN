@@ -6,15 +6,24 @@ output_dir: results
 problem:
   name: burgers1d
   width: 20
-  depth: 3
-  n_domain: 256
-  n_boundary: 128
-  n_initial: 128
+  depth: 8
+  n_domain: 10456
+  n_boundary: 44
+  n_initial: 56
   tmax: 1.0
   extra:
     nu: 0.003183098861837907
+  weight_init: xavier
+  scale_inputs: true
+  dtype: float32
+  sampling:
+    name: fixed
+    points: lhs
+    edges:
+      initial: 256
+      boundary: 100
 budget:
-  max_steps: 64000
+  max_steps: 50000
   population_size: 128
 optimizer:
   name: ga

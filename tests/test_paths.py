@@ -12,11 +12,9 @@ def test_result_dir_mirrors_config_path():
     )
 
 
-def test_run_config_path_prefers_config_yaml(tmp_path):
+def test_run_config_path_finds_config_yaml(tmp_path):
     from src.utils.paths import run_config_path
 
     assert run_config_path(tmp_path) is None
-    (tmp_path / "config_resolved.yaml").write_text("seed: 0\n")
-    assert run_config_path(tmp_path) == tmp_path / "config_resolved.yaml"  # older runs
     (tmp_path / "config.yaml").write_text("seed: 0\n")
     assert run_config_path(tmp_path) == tmp_path / "config.yaml"

@@ -78,6 +78,8 @@ class Reaction1D(EvolutionProblem):
             width=config.width,
             depth=config.depth,
             out_size=1,
+            weight_init=config.weight_init,
+            input_box=((tmin, xmin), (tmax, xmax)) if config.scale_inputs else None,
         )
         # eq_params stay empty so several PDE problems can coexist in one process.
         params = jinns.parameters.Params(nn_params=init_nn_params, eq_params=None)

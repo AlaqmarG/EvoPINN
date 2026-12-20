@@ -59,19 +59,11 @@ def report_snapshot_dir(reports_root: str | Path, when: datetime | None = None) 
     return root / when.strftime("%Y-%m-%d") / when.strftime("%H-%M-%S")
 
 
-def legacy_run_dir(output_root: str | Path, run_name: str) -> Path:
-    """Flat layout used before nested results (``results/<run_name>/``)."""
-    return Path(output_root) / run_name
-
-
-# Name of the config copy saved in each result folder; older runs used the second.
-RUN_CONFIG_NAMES: tuple[str, ...] = ("config.yaml", "config_resolved.yaml")
+# Name of the config copy saved in each result folder.
+RUN_CONFIG_NAME = "config.yaml"
 
 
 def run_config_path(run_dir: str | Path) -> Path | None:
     """The config a run was trained with (its ``config.yaml``), or None if absent."""
-    for name in RUN_CONFIG_NAMES:
-        path = Path(run_dir) / name
-        if path.exists():
-            return path
-    return None
+    path = Path(run_dir) / RUN_CONFIG_NAME
+    return path if path.exists() else None

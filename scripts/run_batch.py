@@ -9,7 +9,7 @@ from pathlib import Path
 
 import yaml
 
-from src.utils.configs import discover_configs, find_result_dir, resolve_config_path
+from src.utils.configs import discover_configs, find_result_dir
 from src.utils.paths import run_config_path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,7 +86,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.configs:
         config_paths = [
-            Path(p) if Path(p).is_absolute() else resolve_config_path(configs_dir, p)
+            Path(p) if Path(p).is_absolute() else configs_dir / p
             for p in args.configs
         ]
     elif args.all_configs:

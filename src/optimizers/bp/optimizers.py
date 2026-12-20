@@ -66,11 +66,16 @@ class SGDNesterovOptimizer:
 
 @dataclass
 class LBFGSOptimizer:
-    """L-BFGS with Optax's zoom (strong-Wolfe) line search, one iteration per step."""
+    """L-BFGS with Optax's zoom (strong-Wolfe) line search, one iteration per step.
+
+    ``history_size`` is the number of past steps kept (scipy's ``maxcor``) and
+    ``linesearch_steps`` the most trials of the line search (scipy's ``maxls``).
+    """
 
     name: str = "lbfgs"
     learning_rate: float = 1.0
     history_size: int = 10
+    linesearch_steps: int = 20
     mode: str = "soo"
     seed: int = 0
     verbose: bool = False
@@ -79,7 +84,11 @@ class LBFGSOptimizer:
         return run_weighted_gd(
             name=self.name, fitness=fitness, x0=x0, budget=budget, seed=self.seed, mode=self.mode,
             make_transform=lambda: optax.lbfgs(
-                learning_rate=float(self.learning_rate), memory_size=int(self.history_size)
+                learning_rate=float(self.learning_rate),
+                memory_size=int(self.history_size),
+                linesearch=optax.scale_by_zoom_linesearch(
+                    max_linesearch_steps=int(self.linesearch_steps), initial_guess_strategy="one"
+                ),
             ),
             uses_linesearch=True,
         )

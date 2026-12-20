@@ -178,7 +178,7 @@ def sample_random_network_objectives(
     *,
     n_samples: int = DEFAULT_RANDOM_REFERENCE_SAMPLES,
 ) -> np.ndarray:
-    """Evaluate ``(L_pde, L_ic, L_bc)`` for default-initialized PINN weights."""
+    """The problem's objectives for networks initialized like the problem's own."""
     from src.networks.mlp import create_pinn_mlp
     from src.networks.params import flatten_params
 
@@ -194,6 +194,7 @@ def sample_random_network_objectives(
             width=int(cfg.width),
             depth=int(cfg.depth),
             out_size=1,
+            weight_init=cfg.weight_init,
         )
         flat, _ = flatten_params(init_nn_params)
         rows.append(np.asarray(fitness.loss_vector(flat), dtype=float))

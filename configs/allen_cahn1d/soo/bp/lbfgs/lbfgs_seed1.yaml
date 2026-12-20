@@ -14,13 +14,14 @@ problem:
   extra:
     eps: 0.01
 budget:
-  max_steps: 64000
+  max_steps: 50000
   population_size: 1
 optimizer:
   name: lbfgs
   kwargs:
     learning_rate: 1.0
     history_size: 10
+    linesearch_steps: 20
     verbose: false
 wandb:
   enabled: true

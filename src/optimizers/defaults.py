@@ -16,7 +16,7 @@ DEFAULT_OPTIMIZER_KWARGS: dict[str, dict[str, Any]] = {
     # Shared by SOO/BP and MOO/BP (with adam above).
     "sgd": {"learning_rate": 0.01, "verbose": False},
     "sgd_nesterov": {"learning_rate": 0.01, "momentum": 0.9, "verbose": False},
-    "lbfgs": {"learning_rate": 1.0, "history_size": 10, "verbose": False},
+    "lbfgs": {"learning_rate": 1.0, "history_size": 10, "linesearch_steps": 20, "verbose": False},
 
     "ssbfgs": {"verbose": False},
 

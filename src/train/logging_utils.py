@@ -325,7 +325,7 @@ _MO_STEP_METRIC_KEYS = (
 def wandb_mo_train_metrics(metrics: dict[str, Any]) -> dict[str, float]:
     """MOO metrics streamed during optimization."""
     out: dict[str, float] = {}
-    hv = metrics.get("hypervolume", metrics.get("hypervolume_3d"))
+    hv = metrics.get("hypervolume")
     if isinstance(hv, (int, float)):
         out["hypervolume/train"] = float(hv)
     nhv = metrics.get("normalized_hypervolume")
@@ -341,18 +341,13 @@ def wandb_mo_train_metrics(metrics: dict[str, Any]) -> dict[str, float]:
 def wandb_mo_eval_metrics(metrics: dict[str, Any]) -> dict[str, float]:
     """Final MOO hypervolume metrics for W&B."""
     out: dict[str, float] = {}
-    hv = metrics.get("hypervolume", metrics.get("hypervolume_3d"))
+    hv = metrics.get("hypervolume")
     if isinstance(hv, (int, float)):
         out["hypervolume/eval"] = float(hv)
     nhv = metrics.get("normalized_hypervolume")
     if isinstance(nhv, (int, float)):
         out["norm_hypervolume/eval"] = float(nhv)
     return out
-
-
-def wandb_mo_metrics(metrics: dict[str, Any]) -> dict[str, float]:
-    """Backward-compatible alias for final MOO metrics."""
-    return wandb_mo_eval_metrics(metrics)
 
 
 def wandb_time_metrics(metrics: dict[str, Any]) -> dict[str, float]:
@@ -381,27 +376,23 @@ def wandb_test_metrics(metrics: dict[str, Any]) -> dict[str, float]:
     }
 
 
-def wandb_solution_metrics(solution: dict[str, Any] | None) -> dict[str, float]:
-    """The problem's measures of the solution (``solution/relative_l2``, and for HJB also
-    ``relative_l1``, ``relative_w11``, ``max_abs_error``)."""
-    return {
-        f"solution/{name}": float(v)
-        for name, v in (solution or {}).items()
-        if isinstance(v, (int, float)) and not isinstance(v, bool)
-    }
-
-
 def wandb_final_metrics(
     metrics: dict[str, Any], solution: dict[str, Any] | None = None
 ) -> dict[str, float]:
     """All end-of-run W&B scalars: loss ``/eval``, test losses, MOO ``/eval``
-    hypervolume, times, and the solution measures ``solution``."""
+    hypervolume, times, and the problem's measures of the solution ``solution`` as
+    ``solution/<name>`` (``relative_l2``, and for HJB also ``relative_l1``,
+    ``relative_w11``, ``max_abs_error``)."""
     return {
         **wandb_eval_metrics(metrics),
         **wandb_test_metrics(metrics),
         **wandb_mo_eval_metrics(metrics),
         **wandb_time_metrics(metrics),
-        **wandb_solution_metrics(solution),
+        **{
+            f"solution/{name}": float(v)
+            for name, v in (solution or {}).items()
+            if isinstance(v, (int, float)) and not isinstance(v, bool)
+        },
     }
 
 

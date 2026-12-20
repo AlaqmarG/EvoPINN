@@ -199,7 +199,7 @@ def load_final_front(
 
     With ``archive`` (default), MOO runs return only their Pareto archive, the set they
     are scored on; SOO runs (no archive) return their single solution. Reads
-    ``pareto_history.npz``; older result folders used ``pareto_F.npy``/``pareto_X.npy``.
+    ``pareto_history.npz``.
     """
     run_dir = Path(run_dir)
     history = run_dir / HISTORY_FILE
@@ -210,7 +210,4 @@ def load_final_front(
             rows = final["in_archive"]
             return F[rows], (None if params is None else params[rows])
         return F, params
-    f_path, x_path = run_dir / "pareto_F.npy", run_dir / "pareto_X.npy"
-    if f_path.exists():
-        return np.load(f_path), (np.load(x_path) if x_path.exists() else None)
     return None

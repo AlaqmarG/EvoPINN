@@ -88,28 +88,9 @@ def _filter_kwargs(cls: type, kwargs: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in kwargs.items() if k in accepted}
 
 
-def _normalize_optimizer_kwargs(name: str, kwargs: dict[str, Any]) -> dict[str, Any]:
-    """Accept common aliases used in experiment YAMLs."""
-    out = dict(kwargs)
-    key = name.lower().strip()
-    if key == "de":
-        if "mut_rate" in out and "diff_weight" not in out:
-            out["diff_weight"] = out.pop("mut_rate")
-        if "crossover_rate" in out and "cr_prob" not in out:
-            out["cr_prob"] = out.pop("crossover_rate")
-    if key == "ga":
-        if "crossover_rate" in out and "cr_prob" not in out:
-            out["cr_prob"] = out.pop("crossover_rate")
-        if "mut_std" in out and "sigma_init" not in out:
-            out["sigma_init"] = out.pop("mut_std")
-    if key == "openes" and "optimizer_type" in out and "optimizer" not in out:
-        out["optimizer"] = out.pop("optimizer_type")
-    return out
-
-
 # Run by ``run_distribution_based``: they score each generation on its own and return the
-# mean of their search distribution, so they can train on new interior points every
-# generation (``problem.resample_domain``).
+# mean of their search distribution, so they can follow interior points that change
+# during training (a ``problem.sampling`` with ``changes``, such as ``resample``).
 RESAMPLING_OPTIMIZERS = frozenset(
     {"cmaes", "sep_cmaes", "xnes", "snes", "openes", "pgpe", "lm_maes"}
 )
@@ -118,7 +99,6 @@ RESAMPLING_OPTIMIZERS = frozenset(
 def create_optimizer(name: str, *, mode: str | None = None, **kwargs: Any) -> Any:
     """Build an optimizer; for gradient optimizers ``mode`` picks SOO/BP or MOO/BP."""
     key = name.lower().strip()
-    kwargs = _normalize_optimizer_kwargs(key, kwargs)
     if key in BP_REGISTRY:
         cls = BP_REGISTRY[key]
         gd_mode = "moo" if (mode or "").lower().strip() == "moo" else "soo"

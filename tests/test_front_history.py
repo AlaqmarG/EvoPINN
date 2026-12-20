@@ -104,12 +104,7 @@ def test_final_front_keeps_weights_when_weights_are_off(tmp_path):
     np.testing.assert_array_equal(final_params, X[:1])
 
 
-def test_load_final_front_reads_old_result_folders(tmp_path):
+def test_load_final_front_without_history_is_none(tmp_path):
     from src.metrics.front_history import load_final_front
 
     assert load_final_front(tmp_path) is None
-    np.save(tmp_path / "pareto_F.npy", np.ones((2, 3)))
-    old = load_final_front(tmp_path)
-    assert old is not None
-    F, X = old
-    assert F.shape == (2, 3) and X is None

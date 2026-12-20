@@ -54,7 +54,8 @@ def _round_up(n: int, multiple: int) -> int:
 def config_for_test_set(
     train: ProblemConfig, cfg: TestSetConfig | None = None
 ) -> ProblemConfig:
-    """Config for the test build: more points, and batch sizes left at their defaults.
+    """Config for the test build: more points, drawn uniformly whatever the training
+    ``sampling``, and batch sizes left at their defaults.
 
     The defaults of every problem use the whole point set in one batch, so the test
     losses cover all points. Boundary sizes are rounded up to a multiple of 4 (the
@@ -72,6 +73,7 @@ def config_for_test_set(
         domain_batch_size=None,
         border_batch_size=None,
         initial_batch_size=None,
+        sampling=None,
     )
 
 

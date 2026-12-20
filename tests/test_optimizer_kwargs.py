@@ -37,7 +37,7 @@ def test_create_optimizer_uses_yaml_kwargs():
         "de",
         seed=0,
         cr_prob=0.7,
-        mut_rate=0.5,
+        diff_weight=0.5,
         elitism=False,
         num_diff=2,
     )

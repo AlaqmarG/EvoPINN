@@ -69,6 +69,37 @@
       }
     }
   },
+  "burgers1d/width20_depth8_xavier_scaled_float32": {
+    "nadir": [
+      0.6284852027893066,
+      0.830009400844574,
+      0.266179621219635
+    ],
+    "objectives": [
+      "PDE",
+      "IC",
+      "BC"
+    ],
+    "n_samples": 100,
+    "key_seed": 0,
+    "problem_settings": {
+      "n_domain": 10456,
+      "n_boundary": 44,
+      "n_initial": 56,
+      "tmax": 1.0,
+      "extra": {
+        "nu": 0.003183098861837907
+      },
+      "sampling": {
+        "name": "fixed",
+        "points": "lhs",
+        "edges": {
+          "initial": 256,
+          "boundary": 100
+        }
+      }
+    }
+  },
   "burgers1d/width8_depth2": {
     "nadir": [
       0.09964683421413789,

@@ -19,10 +19,13 @@ import equinox as eqx
 import jax
 import jax.numpy as jnp
 import jinns
+import numpy as np
 from jaxtyping import Array, Float
+from scipy.special import ndtri
 
 from src.networks.mlp import create_pinn_mlp, scalar_solution
 from src.problems.base import ProblemBundle, ProblemConfig, TerminalValueProblem
+from src.sampling import Region
 
 N_SCORE = 10_000  # scoring points, uniform in [0, 1]^n x [0, T] as in the paper
 SCORE_SEED = 987_654_321
@@ -97,6 +100,17 @@ def sample_points(
     return jnp.concatenate([tau, x], axis=1), jax.random.normal(k_i, (n_initial, dim))
 
 
+def gaussian_region(dim: int, tmax: float) -> Region:
+    """(tau, x) with tau uniform on [0, T] and x ~ N(0, I) when the unit cube is uniform,
+    as ``sample_points`` draws them."""
+
+    def from_unit(u: np.ndarray) -> np.ndarray:
+        u = np.clip(u, 1e-12, 1 - 1e-12)
+        return np.concatenate([tmax * u[:, :1], ndtri(u[:, 1:])], axis=1)
+
+    return Region(1 + dim, from_unit, time_first=True, bounded=False)
+
+
 def relative_errors(u: Callable, params: Any, dim: int, tmax: float) -> dict[str, float]:
     """The paper's relative L1, L2 and W^{1,1} errors (Eqs. 98 and 99) and the largest error.
 
@@ -138,6 +152,8 @@ class HJB(TerminalValueProblem):
         for size in (config.domain_batch_size, config.initial_batch_size):
             if size is not None:
                 raise ValueError(f"{self.name} trains on all its points: leave batch sizes out")
+        if config.scale_inputs:
+            raise ValueError(f"{self.name} is on the whole space: it has no box to scale inputs to")
 
         key, net_key, data_key = jax.random.split(key, 3)
         u, init_nn_params = create_pinn_mlp(
@@ -147,6 +163,7 @@ class HJB(TerminalValueProblem):
             width=config.width,
             depth=config.depth,
             out_size=1,
+            weight_init=config.weight_init,
         )
         params = jinns.parameters.Params(nn_params=init_nn_params, eq_params=None)
 
@@ -196,6 +213,7 @@ class HJB(TerminalValueProblem):
             u_ref=lambda t_x: hjb_exact(to_diagonal(t_x, dim)),
             domain={"xmin": 0.0, "xmax": 1.0, "tmin": 0.0, "tmax": tmax},
             sample_points=sample,
+            region=gaussian_region(dim, tmax),
         )
 
 

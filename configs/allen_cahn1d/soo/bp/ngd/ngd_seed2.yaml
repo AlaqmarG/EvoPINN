@@ -14,7 +14,7 @@ problem:
   extra:
     eps: 0.01
 budget:
-  max_steps: 64000
+  max_steps: 50000
   population_size: 1
 optimizer:
   name: ngd
