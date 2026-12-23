@@ -9,8 +9,8 @@
 #   scripts/slurm/submit.sh def-myprof configs/burgers1d/soo -- --time=6:00:00
 #
 # Settings (environment variables): MAX_PARALLEL (default 20), CHUNK (configs per task,
-# default 1), WANDB_MODE (default offline), WANDB_PROJECT, WANDB_ENTITY, PY_MODULE, ENV_DIR,
-# CUDA_MODULE.
+# default 1), PARALLEL (configs run at once in a task, default 1), WANDB_MODE (default
+# offline), WANDB_PROJECT, WANDB_ENTITY, PY_MODULE, ENV_DIR, CUDA_MODULE.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
@@ -34,7 +34,12 @@ N=$(wc -l < "$LIST" | tr -d ' ')
 if [[ $N -eq 0 ]]; then echo "No configs found under: ${paths[*]}"; exit 1; fi
 
 CHUNK=${CHUNK:-1}
+SCRIPT=scripts/slurm/run_array.sbatch
+if [[ ${CC_CLUSTER:-} == trillium ]]; then  # memory comes with the GPU share there
+  SCRIPT=$(mktemp)
+  grep -v -- '--mem=' scripts/slurm/run_array.sbatch > "$SCRIPT"
+fi
 TASKS=$(((N + CHUNK - 1) / CHUNK))
 echo "$N configs listed in $LIST: $TASKS tasks of up to $CHUNK"
 sbatch --account="$ACCOUNT" --array="0-$((TASKS - 1))%${MAX_PARALLEL:-20}" \
-  --export=ALL,LIST="$LIST",CHUNK="$CHUNK" "$@" scripts/slurm/run_array.sbatch
+  --export=ALL,LIST="$LIST",CHUNK="$CHUNK" "$@" "$SCRIPT"

@@ -20,11 +20,19 @@ export XLA_PYTHON_CLIENT_PREALLOCATE=false
 echo "host:   $(hostname)"
 python -c "import jax; print('devices:', jax.devices())"
 
-# A config whose metrics.json exists is skipped, so a resubmitted array only runs the rest.
-sed -n "${FIRST},$((FIRST + ${CHUNK:-1} - 1))p" "$LIST" | while read -r CONFIG; do
+run() {
+  python -m scripts.run --config "$1" --wandb-mode "${WANDB_MODE:-offline}" < /dev/null \
+    > "$2" 2>&1 || echo "failed: $1"
+}
+
+# PARALLEL configs at a time share the GPU (default 1). A config whose metrics.json exists
+# is skipped, so a resubmitted array only runs the rest.
+mkdir -p logs/slurm/runs
+while read -r CONFIG; do
   SUB=$(sed -n 's/^result_subdir: //p' "$CONFIG")
   if [[ -n $SUB && -f results/$SUB/metrics.json ]]; then echo "done:   $CONFIG"; continue; fi
+  while (($(jobs -rp | wc -l) >= ${PARALLEL:-1})); do wait -n; done
   echo "config: $CONFIG"
-  python -m scripts.run --config "$CONFIG" --wandb-mode "${WANDB_MODE:-offline}" < /dev/null \
-    || echo "failed: $CONFIG"
-done
+  run "$CONFIG" "logs/slurm/runs/$(basename "$CONFIG" .yaml)_${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}.log" &
+done < <(sed -n "${FIRST},$((FIRST + ${CHUNK:-1} - 1))p" "$LIST")
+wait
