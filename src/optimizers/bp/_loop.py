@@ -15,6 +15,10 @@ All members are updated in one ``jax.vmap``-ed, jit-compiled step.
 A ``soo`` run returns the best network it evaluated, as the BP-free methods do: a gradient
 run can end on a loss spike, and its last iterate would then depend on the step count. The
 last iterate is kept in ``extras`` (``final_theta``, ``final_fitness``).
+
+If ``fitness.sampling`` changes the interior points (``problem.sampling``), each step is
+taken on its own points. Losses of different steps are then not comparable, so a ``soo``
+run returns the last network, scored on the starting points, as the distribution ES do.
 """
 
 from __future__ import annotations
@@ -32,6 +36,7 @@ from src.metrics.front_history import front_snapshot_due, record_front_snapshot
 from src.metrics.pareto import nondominated_front, pick_min_total
 from src.optimizers.base import Budget, RunResult
 from src.optimizers.bp.weights import sample_scalar_weights
+from src.sampling.follow import point_follower
 from src.train.history import (
     append_objectives_to_history,
     emit_training_step,
@@ -94,15 +99,21 @@ def run_weighted_gd(
     else:
         n_members = 1
         weights = np.ones((1, n_obj), dtype=np.float64)
-    loss_vector = fitness.loss_vector
     tx = make_transform()
+    fixed_batch = getattr(fitness, "batch", None)
+    follow = point_follower(fitness, getattr(fitness, "sampling", None), seed)
+    if follow is not None and (moo or uses_linesearch):
+        raise ValueError(f"{name}: only SOO runs without a line search can follow new points")
 
-    def member_step(theta, state, w):
+    def loss_vector(t, batch=None):
+        return fitness.loss_vector(t) if batch is None else fitness.loss_vector(t, batch)
+
+    def member_step(theta, state, w, batch):
         def scalarized(t):
-            return jnp.dot(w, loss_vector(t))
+            return jnp.dot(w, loss_vector(t, batch))
 
         def value_and_aux(t):
-            objs = loss_vector(t)
+            objs = loss_vector(t, batch)
             return jnp.dot(w, objs), objs
 
         (value, objs), grad = jax.value_and_grad(value_and_aux, has_aux=True)(theta)
@@ -116,7 +127,7 @@ def run_weighted_gd(
         trials = _linesearch_trials(state) if count_linesearch else None
         return optax.apply_updates(theta, updates), state, objs, trials
 
-    step = jax.jit(jax.vmap(member_step))
+    step = jax.jit(jax.vmap(member_step, in_axes=(0, 0, 0, None)))
     objectives_of = jax.jit(jax.vmap(loss_vector))
 
     thetas = jnp.tile(jnp.asarray(x0, dtype=float)[None, :], (n_members, 1))
@@ -132,7 +143,11 @@ def run_weighted_gd(
     for t in range(n_steps):
         # ``objs`` are the members' objectives at the parameters before this update.
         thetas_before = thetas
-        thetas, states, objs, step_trials = step(thetas, states, w_arr)
+        if follow is not None:
+            follow(t, thetas[0])
+        thetas, states, objs, step_trials = step(
+            thetas, states, w_arr, None if follow is None else fitness.batch
+        )
         n_done = t + 1
         F_step = np.asarray(objs, dtype=float)
         if front_snapshot_due(budget, t + step_offset):
@@ -145,7 +160,7 @@ def run_weighted_gd(
             )
         if step_trials is not None:
             trials.append(int(np.asarray(step_trials).sum()))
-        if not moo and F_step[0].sum() < best_total:  # NaN is never better
+        if not moo and follow is None and F_step[0].sum() < best_total:  # NaN is never better
             best_theta, best_total = thetas_before[0], F_step[0].sum()
         best = F_step[pick_min_total(F_step)]
         append_objectives_to_history(history, best)
@@ -155,6 +170,8 @@ def run_weighted_gd(
         if budget.time_is_up(t0):
             break
 
+    if follow is not None:
+        fitness.batch = fixed_batch
     # Objectives at the final parameters.
     F = np.asarray(objectives_of(thetas), dtype=float)
     thetas_np = np.asarray(thetas)

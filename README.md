@@ -194,11 +194,12 @@ problem:
   Karniadakis (2019): 10,000 from a Latin hypercube plus the 456 initial and boundary
   candidates of their data grid (256 at t = 0, 100 on each side), so `n_domain` is 10,456.
   Its initial and boundary loss has 56 initial and 44 boundary points.
-- `resample` draws a new set every `every` steps. Only a distribution ES (CMA-ES, Sep-CMA-ES,
-  xNES, SNES, Open-ES, PGPE, LM-MA-ES) can follow points that change. It scores each
-  generation on its own points and returns the final mean of its search distribution, with
-  its losses on the starting points. `loss_history` holds each generation's losses on its own
-  points. The other methods refuse it.
+- `resample` draws a new set every `every` steps. A distribution ES (CMA-ES, Sep-CMA-ES,
+  xNES, SNES, Open-ES, PGPE, LM-MA-ES) scores each generation on its own points and returns
+  the final mean of its search distribution; Adam and SGD (SOO only) take each step on its own
+  points and return the last network. Both report losses on the starting points.
+  `loss_history` holds each step's losses on its own points. The other methods (L-BFGS, NGD,
+  DE, GA, PSO, the MOO methods) refuse it.
 - Without `sampling`, a problem keeps the uniform points it draws itself.
 - A new method subclasses `Sampling` in `src/sampling/strategies.py`. Residual-based ones (RAR,
   RAD, R3) set `adaptive = True` and get the residual of the current solution at any points.
@@ -262,6 +263,22 @@ scripts/slurm/submit.sh def-<account> configs/burgers1d/soo -- --time=6:00:00
   `WANDB_MODE=disabled scripts/slurm/submit.sh def-<account> configs/burgers1d`.
 - Compute nodes may have no internet, so W&B runs offline by default. Upload from a login node afterwards:
   `wandb sync wandb/offline-run-*`.
+
+### Sampling study: fixed against resampled points
+
+`scripts/generate_sampling_study.py` writes 1,800 configs to `configs_sampling/`: the six
+benchmark problems, 256 and 4096 interior points, fixed points or a new set every 1 or 10
+steps, Adam, SNES, PGPE, Sep-CMA-ES and xNES, seeds 0 to 9, repository defaults, 50,000 steps.
+
+```bash
+python -m scripts.generate_sampling_study
+CHUNK=10 MAX_PARALLEL=40 WANDB_MODE=disabled scripts/slurm/submit.sh def-<account> configs_sampling
+python -m scripts.summarize_sampling_study    # medians per setting, results/sampling_study/summary.csv
+```
+
+`CHUNK` runs that many configs in each array task (180 tasks here, under the 1,000-job
+limit). A config with a `metrics.json` is skipped, so the same command resubmits only what
+is missing.
 
 ## Layout
 

@@ -33,7 +33,7 @@ class PINNObjectives:
     weighted sum ``weights @ losses``.
 
     The losses are taken on ``batch``, the training points. With a ``sampling`` that
-    changes the points (from ``problem.config.sampling``) a distribution ES replaces the
+    changes the points (from ``problem.config.sampling``) the optimizer replaces the
     interior points as it goes (``with_domain``) and puts them back at the end.
     """
 

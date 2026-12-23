@@ -13,6 +13,7 @@ from src.metrics.front_history import front_snapshot_due, record_front_snapshot
 from src.objectives import population_fitness, population_objectives
 from src.optimizers.base import Budget, RunResult
 from src.optimizers.bp_free.init import INIT_HIGH, INIT_LOW, initial_population
+from src.sampling.follow import point_follower
 from src.train.history import (
     emit_training_step,
     empty_loss_history,
@@ -59,10 +60,6 @@ def _best_from_state(es: Any, state: Any) -> tuple[jnp.ndarray, float]:
     raise RuntimeError(f"Cannot extract best solution from state type {type(state)}")
 
 
-# Stream of the keys that draw new interior points, apart from the strategy's own keys.
-POINTS_STREAM = 7
-
-
 def run_distribution_based(
     *,
     name: str,
@@ -102,7 +99,9 @@ def run_distribution_based(
     objectives: Any = fitness_fn
     sampling = getattr(fitness_fn, "sampling", None)
     fixed_batch = getattr(fitness_fn, "batch", None)
-    follow = _point_follower(name, objectives, sampling, seed, state)
+    follow = point_follower(objectives, sampling, seed)
+    if follow is not None and not hasattr(state, "mean"):
+        raise ValueError(f"{name}: points that change need a mean to return")
     if follow is not None:
 
         def eval_fn(pop):
@@ -151,32 +150,6 @@ def run_distribution_based(
             "sampling": None if sampling is None else sampling.describe(),
         },
     )
-
-
-def _point_follower(
-    name: str, objectives: Any, sampling: Any, seed: int, state: Any
-) -> Callable[[int, Any], None] | None:
-    """``follow(gen, mean)``, which puts generation ``gen``'s interior points into
-    ``objectives.batch`` as ``sampling`` gives them, or None if the points stay."""
-    if sampling is None or not sampling.changes:
-        return None
-    if not hasattr(state, "mean"):
-        raise ValueError(f"{name}: points that change need a mean to return")
-    rng = np.random.default_rng([seed, POINTS_STREAM])
-    region = objectives.problem.interior_region()
-    residual_at = jax.jit(objectives.residuals)  # compiled on first use, by adaptive ones
-    current = {"points": np.asarray(objectives.batch.domain_batch)}
-
-    def follow(gen: int, mean: Any) -> None:
-        residual = None
-        if sampling.adaptive:
-            residual = lambda x: np.asarray(residual_at(mean, jnp.asarray(x)))
-        new = sampling.update(rng, gen, current["points"], region, residual=residual)
-        if new is not None:
-            current["points"] = new
-            objectives.batch = objectives.with_domain(new)
-
-    return follow
 
 
 def run_population_based(

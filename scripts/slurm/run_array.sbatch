@@ -1,5 +1,5 @@
 #!/bin/bash
-# One experiment config per array task. Submit through scripts/slurm/submit.sh,
+# CHUNK experiment configs per array task (default 1). Submit through scripts/slurm/submit.sh,
 # which sets --account, --array and LIST (the file of config paths).
 #SBATCH --job-name=pinn
 #SBATCH --time=03:00:00
@@ -14,11 +14,17 @@ module load StdEnv/2023 "${PY_MODULE:-python/3.13}" ${CUDA_MODULE:-}
 # shellcheck disable=SC1091
 source "${ENV_DIR:-$HOME/envs/evopinn}/bin/activate"
 
-CONFIG=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" "$LIST")
+FIRST=$((SLURM_ARRAY_TASK_ID * ${CHUNK:-1} + 1))
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
 
 echo "host:   $(hostname)"
-echo "config: $CONFIG"
 python -c "import jax; print('devices:', jax.devices())"
 
-python -m scripts.run --config "$CONFIG" --wandb-mode "${WANDB_MODE:-offline}"
+# A config whose metrics.json exists is skipped, so a resubmitted array only runs the rest.
+sed -n "${FIRST},$((FIRST + ${CHUNK:-1} - 1))p" "$LIST" | while read -r CONFIG; do
+  SUB=$(sed -n 's/^result_subdir: //p' "$CONFIG")
+  if [[ -n $SUB && -f results/$SUB/metrics.json ]]; then echo "done:   $CONFIG"; continue; fi
+  echo "config: $CONFIG"
+  python -m scripts.run --config "$CONFIG" --wandb-mode "${WANDB_MODE:-offline}" < /dev/null \
+    || echo "failed: $CONFIG"
+done

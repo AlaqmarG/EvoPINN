@@ -16,6 +16,7 @@ jax.config.update("jax_enable_x64", True)
 from src.metrics.testset import config_for_test_set
 from src.objectives import PINNObjectives, population_fitness
 from src.optimizers.base import Budget
+from src.optimizers.bp.optimizers import AdamOptimizer
 from src.optimizers.bp_free.soo.de import DEOptimizer
 from src.optimizers.bp_free.soo.openes import OpenESOptimizer
 from src.problems import PROBLEM_REGISTRY
@@ -230,6 +231,23 @@ def test_openes_on_points_that_stay_is_repeatable(sampling):
     np.testing.assert_array_equal(runs[0].best_theta, runs[1].best_theta)
 
 
+def test_adam_follows_new_points_and_returns_its_last_network():
+    budget = Budget(max_steps=4, population_size=1)
+    runs = {}
+    for name, sampling in (("fixed", Fixed()), ("resample", Resample())):
+        fit = _fitness(sampling=sampling)
+        fixed = fit.batch
+        runs[name] = AdamOptimizer(seed=0).minimize(fit, np.asarray(fit.initial_vector()), budget)
+        assert fit.batch is fixed
+    res = runs["resample"]
+    np.testing.assert_array_equal(res.best_theta, res.extras["final_theta"])
+    assert float(res.best_fitness) == pytest.approx(res.extras["final_fitness"])
+    # Step 0 uses the starting points; later steps use new ones.
+    fixed_hist, new_hist = runs["fixed"].history["total_loss"], res.history["total_loss"]
+    assert fixed_hist[0] == pytest.approx(new_hist[0])
+    assert not np.allclose(fixed_hist[1:], new_hist[1:])
+
+
 def test_population_methods_refuse_points_that_change():
     fit = _fitness(sampling=Resample())
     with pytest.raises(ValueError, match="change"):
@@ -250,7 +268,11 @@ def _config(method: str, sampling: dict | None) -> dict:
 
 @pytest.mark.parametrize(
     ("method", "sampling"),
-    [("openes", {"name": "resample"}), ("adam", {"name": "fixed", "points": "lhs"})],
+    [
+        ("openes", {"name": "resample"}),
+        ("adam", {"name": "fixed", "points": "lhs"}),
+        ("adam", {"name": "resample", "every": 2}),
+    ],
 )
 def test_runner_trains_with_a_sampling(tmp_path, method, sampling):
     from src.train.runner import run_experiment
@@ -264,7 +286,7 @@ def test_runner_trains_with_a_sampling(tmp_path, method, sampling):
     assert saved["best_fitness"] == pytest.approx(saved["residuals"]["total"])
 
 
-@pytest.mark.parametrize("method", ["adam", "de", "nsga2"])
+@pytest.mark.parametrize("method", ["lbfgs", "de", "nsga2"])
 def test_runner_refuses_points_that_change_for_other_methods(tmp_path, method):
     from src.train.runner import run_experiment
 
