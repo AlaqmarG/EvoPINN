@@ -6,12 +6,16 @@ Settings are the repository defaults (``optimizer_kwargs``) and the 50,000-step 
 All runs of a seed start from the same points. Written to ``configs_sampling/``, which
 ``generate_configs.py`` does not clear.
 
-    python -m scripts.generate_sampling_study
+``forgetting`` is a smaller grid with the forgetting probe (``src.metrics.forgetting``) every
+500 steps: three problems at 256 points, Adam and SNES, 5 seeds, in ``configs_forgetting/``.
+
+    python -m scripts.generate_sampling_study [sampling|forgetting]
 """
 
 from __future__ import annotations
 
 import shutil
+import sys
 from pathlib import Path
 
 import yaml
@@ -19,7 +23,6 @@ import yaml
 from src.optimizers.defaults import optimizer_kwargs
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "configs_sampling"
 
 PROBLEMS = {
     "burgers1d": {"nu": 0.003183098861837907},
@@ -42,21 +45,39 @@ METHODS = {
     "sep_cmaes": "bp_free",
     "xnes": "bp_free",
 }
-SEEDS = range(10)
 STEPS = 50_000
 POP_SIZE = {"bp": 1, "bp_free": 128}
+STUDIES = {
+    "sampling": {
+        "problems": PROBLEMS,
+        "n_domain": N_DOMAIN,
+        "methods": METHODS,
+        "seeds": range(10),
+    },
+    "forgetting": {
+        "problems": {
+            k: PROBLEMS[k] for k in ("reaction1d", "burgers1d", "helmholtz2d")
+        },
+        "n_domain": (256,),
+        "methods": {k: METHODS[k] for k in ("adam", "snes")},
+        "seeds": range(5),
+        "probe": {"every": 500},
+    },
+}
 
 
-def main() -> None:
-    shutil.rmtree(OUT, ignore_errors=True)
+def main(study: str = "sampling") -> None:
+    spec = STUDIES[study]
+    out = ROOT / f"configs_{study}"
+    shutil.rmtree(out, ignore_errors=True)
     n = 0
-    for pname, extra in PROBLEMS.items():
-        for n_domain in N_DOMAIN:
+    for pname, extra in spec["problems"].items():
+        for n_domain in spec["n_domain"]:
             for sname, sampling in SAMPLINGS.items():
-                for opt, paradigm in METHODS.items():
-                    for seed in SEEDS:
+                for opt, paradigm in spec["methods"].items():
+                    for seed in spec["seeds"]:
                         rel = f"{pname}/points{n_domain}/{sname}/{opt}/{opt}_seed{seed}"
-                        group = f"sampling_{pname}_points{n_domain}_{sname}_{opt}"
+                        group = f"{study}_{pname}_points{n_domain}_{sname}_{opt}"
                         cfg = {
                             "seed": seed,
                             "mode": "soo",
@@ -85,7 +106,7 @@ def main() -> None:
                                 "name": f"{group}_seed{seed}",
                                 "mode": "online",
                                 "tags": [
-                                    "sampling_study",
+                                    f"{study}_study",
                                     pname,
                                     f"points{n_domain}",
                                     sname,
@@ -93,16 +114,18 @@ def main() -> None:
                                     paradigm,
                                 ],
                             },
-                            "result_subdir": f"sampling_study/{rel}",
+                            "result_subdir": f"{study}_study/{rel}",
                         }
-                        path = OUT / f"{rel}.yaml"
+                        if "probe" in spec:
+                            cfg["probe"] = spec["probe"]
+                        path = out / f"{rel}.yaml"
                         path.parent.mkdir(parents=True, exist_ok=True)
                         path.write_text(
                             yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8"
                         )
                         n += 1
-    print(f"Created {n} configs in {OUT}")
+    print(f"Created {n} configs in {out}")
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:])

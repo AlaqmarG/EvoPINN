@@ -40,6 +40,9 @@ class Budget:
     mo_random_reference: np.ndarray | None = field(default=None, repr=False, compare=False)
     # Pareto-front snapshots during training (src.metrics.front_history.FrontRecorder).
     front_recorder: Any = field(default=None, repr=False, compare=False)
+    # Called as probe(step, solution) at step 0 and after each step of a SOO run
+    # (src.metrics.forgetting.ForgettingProbe).
+    probe: Any = field(default=None, repr=False, compare=False)
 
     def resolved_steps(self) -> int:
         return int(self.max_steps) if self.max_steps is not None else DEFAULT_STEPS

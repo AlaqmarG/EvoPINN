@@ -15,6 +15,7 @@ import numpy as np
 import yaml
 
 from src.metrics.archive import hv_archive_mask
+from src.metrics.forgetting import ForgettingProbe
 from src.metrics.front_history import HISTORY_FILE, front_recorder_from_config
 from src.metrics.knee_solution import evaluate_knee_solution
 from src.metrics.nadir import load_nadir
@@ -316,6 +317,8 @@ def _run_experiment(
             archive_size=budget.archive_size if moo else None,
             nadir=nadir,
         )
+        if config.get("probe"):
+            budget.probe = ForgettingProbe(eval_fitness, config["probe"]["every"], seed)
         t_train.append(time.perf_counter())
         if opt_name in ("ngd", "ssbfgs") and hasattr(optimizer, "minimize_problem"):
             key, subkey = jax.random.split(key)
@@ -417,6 +420,8 @@ def _run_experiment(
                 params=np.asarray(result.best_theta)[None, :],
             )
         budget.front_recorder.save(run_dir / HISTORY_FILE)
+        if budget.probe is not None:
+            budget.probe.save(run_dir / "probe.npz")
 
         def predict_fn(z):
             return problem.u(z, params)
@@ -458,7 +463,7 @@ def _run_experiment(
         budget_dict = {
             f.name: getattr(budget, f.name)
             for f in fields(budget)
-            if f.name not in ("step_callback", "mo_random_reference", "front_recorder")
+            if f.name not in ("step_callback", "mo_random_reference", "front_recorder", "probe")
         }
         # The config this run actually used: the YAML plus defaults, overrides and paths.
         with open(run_dir / "config.yaml", "w", encoding="utf-8") as f:

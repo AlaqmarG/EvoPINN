@@ -109,6 +109,8 @@ def run_distribution_based(
     else:
         eval_fn = jax.jit(jax.vmap(fitness_fn))
 
+    if budget.probe is not None:
+        budget.probe(0, state.mean)
     n_done = 0
     for gen in range(n_gen):
         key, key_ask, key_tell = jax.random.split(key, 3)
@@ -118,6 +120,8 @@ def run_distribution_based(
         fitness = eval_fn(population)
         fitness = jnp.asarray(fitness).reshape((population.shape[0],))
         state, _metrics = es.tell(key_tell, population, fitness, state, params)
+        if budget.probe is not None:
+            budget.probe(gen + 1, state.mean)
         n_evals += int(population.shape[0])
         record_best_in_population(history, fitness_fn, population, fitness)
         emit_training_step(budget, history)

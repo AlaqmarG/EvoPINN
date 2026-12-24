@@ -139,6 +139,9 @@ def run_weighted_gd(
     best_theta, best_total = thetas[0], np.inf  # best network of a ``soo`` run
     t0 = time.perf_counter()
 
+    probe = None if moo else budget.probe
+    if probe is not None and step_offset == 0:
+        probe(0, thetas[0])
     n_done = 0
     for t in range(n_steps):
         # ``objs`` are the members' objectives at the parameters before this update.
@@ -149,6 +152,8 @@ def run_weighted_gd(
             thetas, states, w_arr, None if follow is None else fitness.batch
         )
         n_done = t + 1
+        if probe is not None:
+            probe(t + 1 + step_offset, thetas[0])
         F_step = np.asarray(objs, dtype=float)
         if front_snapshot_due(budget, t + step_offset):
             record_front_snapshot(
