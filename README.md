@@ -268,12 +268,13 @@ scripts/slurm/submit.sh def-<account> configs/burgers1d/soo -- --time=6:00:00
 
 `scripts/generate_sampling_study.py` writes 1,800 configs to `configs_sampling/`: the six
 benchmark problems, 256 and 4096 interior points, fixed points or a new set every 1 or 10
-steps, Adam, SNES, PGPE, Sep-CMA-ES and xNES, seeds 0 to 9, repository defaults, 50,000 steps.
+steps, Adam, SNES, PGPE, Sep-CMA-ES and xNES, seeds 0 to 9, with the settings and budgets of the benchmark's main runs (64,000 Adam
+steps, 8,000 ES generations).
 
 ```bash
 python -m scripts.generate_sampling_study
 CHUNK=10 MAX_PARALLEL=40 WANDB_MODE=disabled scripts/slurm/submit.sh def-<account> configs_sampling
-python -m scripts.summarize_sampling_study    # medians per setting, results/sampling_study/summary.csv
+python -m scripts.summarize_sampling_study    # medians per setting, results/sampling_tuned/summary.csv
 ```
 
 `CHUNK` runs that many configs in each array task (180 tasks here, under the 1,000-job

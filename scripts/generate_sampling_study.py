@@ -2,12 +2,13 @@
 
 Every problem of the ES benchmark, at 256 and 4096 interior points, trained on one fixed
 set or on a new set every 1 or 10 steps, by Adam and the four strongest distribution ES.
-Settings are the repository defaults (``optimizer_kwargs``) and the 50,000-step budget.
+Settings and budgets are those of the ES benchmark's main runs (its settings table, tuned at
+4096 fixed points): 64,000 steps for Adam, 8,000 generations of 128 for the ES.
 All runs of a seed start from the same points. Written to ``configs_sampling/``, which
 ``generate_configs.py`` does not clear.
 
 ``forgetting`` is a smaller grid with the forgetting probe (``src.metrics.forgetting``) every
-500 steps: three problems at 256 points, Adam and SNES, 5 seeds, in ``configs_forgetting/``.
+500 steps: three problems at 256 points, Adam and SNES, 5 seeds, 16 probes per run, in ``configs_forgetting/``.
 
     python -m scripts.generate_sampling_study [sampling|forgetting]
 """
@@ -19,8 +20,6 @@ import sys
 from pathlib import Path
 
 import yaml
-
-from src.optimizers.defaults import optimizer_kwargs
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -45,7 +44,32 @@ METHODS = {
     "sep_cmaes": "bp_free",
     "xnes": "bp_free",
 }
-STEPS = 50_000
+STEPS = {"bp": 64_000, "bp_free": 8_000}
+BOX = {"init_low": -0.5, "init_high": 0.5}
+SETTINGS = {
+    "adam": {"learning_rate": 0.001588, "verbose": False},
+    "snes": {
+        **BOX,
+        "sigma_init": 0.09039,
+        "learning_rate_mean": 1.816,
+        "std_lr_scale": 1.599,
+    },
+    "pgpe": {
+        **BOX,
+        "sigma_init": 0.03953,
+        "learning_rate": 0.01824,
+        "max_velocity": 0.0516,
+        "std_lr": 0.09135,
+        "std_max_change": 0.2,
+    },
+    "sep_cmaes": {**BOX, "sigma_init": 0.05918, "cov_lr_power": 1.257},
+    "xnes": {
+        **BOX,
+        "sigma_init": 0.0156,
+        "learning_rate_mean": 0.8481,
+        "std_lr_scale": 17.43,
+    },
+}
 POP_SIZE = {"bp": 1, "bp_free": 128}
 STUDIES = {
     "sampling": {
@@ -61,7 +85,7 @@ STUDIES = {
         "n_domain": (256,),
         "methods": {k: METHODS[k] for k in ("adam", "snes")},
         "seeds": range(5),
-        "probe": {"every": 500},
+        "probe": True,
     },
 }
 
@@ -96,17 +120,17 @@ def main(study: str = "sampling") -> None:
                                 "sampling": sampling,
                             },
                             "budget": {
-                                "max_steps": STEPS,
+                                "max_steps": STEPS[paradigm],
                                 "population_size": POP_SIZE[paradigm],
                             },
-                            "optimizer": {"name": opt, "kwargs": optimizer_kwargs(opt)},
+                            "optimizer": {"name": opt, "kwargs": SETTINGS[opt]},
                             "wandb": {
                                 "enabled": True,
                                 "group": group,
                                 "name": f"{group}_seed{seed}",
                                 "mode": "online",
                                 "tags": [
-                                    f"{study}_study",
+                                    f"{study}_tuned",
                                     pname,
                                     f"points{n_domain}",
                                     sname,
@@ -114,10 +138,10 @@ def main(study: str = "sampling") -> None:
                                     paradigm,
                                 ],
                             },
-                            "result_subdir": f"{study}_study/{rel}",
+                            "result_subdir": f"{study}_tuned/{rel}",
                         }
-                        if "probe" in spec:
-                            cfg["probe"] = spec["probe"]
+                        if spec.get("probe"):
+                            cfg["probe"] = {"every": STEPS[paradigm] // 16}
                         path = out / f"{rel}.yaml"
                         path.parent.mkdir(parents=True, exist_ok=True)
                         path.write_text(

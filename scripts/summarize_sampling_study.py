@@ -1,6 +1,6 @@
 """Median relative L2 error and test loss of the sampling study, one row per setting.
 
-python -m scripts.summarize_sampling_study [results/sampling_study] [out.csv]
+python -m scripts.summarize_sampling_study [results/sampling_tuned] [out.csv]
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from pathlib import Path
 
 
 def main() -> None:
-    root = Path(sys.argv[1] if len(sys.argv) > 1 else "results/sampling_study")
+    root = Path(sys.argv[1] if len(sys.argv) > 1 else "results/sampling_tuned")
     out = Path(sys.argv[2] if len(sys.argv) > 2 else root / "summary.csv")
     runs = defaultdict(list)
     for f in root.glob("*/points*/*/*/*/metrics.json"):
