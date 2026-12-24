@@ -25,9 +25,7 @@ def point_follower(
         return None
     rng = np.random.default_rng([seed, POINTS_STREAM])
     region = objectives.problem.interior_region()
-    residual_at = jax.jit(
-        objectives.residuals
-    )  # compiled on first use, by adaptive ones
+    residual_at = jax.jit(objectives.residuals)
     current = {"points": np.asarray(objectives.batch.domain_batch)}
 
     def follow(step: int, theta: Any) -> None:

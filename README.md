@@ -267,9 +267,10 @@ scripts/slurm/submit.sh def-<account> configs/burgers1d/soo -- --time=6:00:00
 ### Sampling study: fixed against resampled points
 
 `scripts/generate_sampling_study.py` writes 1,800 configs to `configs_sampling/`: the six
-benchmark problems, 256 and 4096 interior points, fixed points or a new set every 1 or 10
-steps, Adam, SNES, PGPE, Sep-CMA-ES and xNES, seeds 0 to 9, with the settings and budgets of the benchmark's main runs (64,000 Adam
-steps, 8,000 ES generations).
+benchmark problems at 256 and 4096 interior points, on fixed points or a new set every 1 or
+10 steps, for Adam, SNES, PGPE, Sep-CMA-ES and xNES, seeds 0 to 9. Settings and budgets are
+those of the benchmark's main runs (64,000 Adam steps, 8,000 ES generations). With the
+argument `forgetting` it writes 90 configs with the forgetting probe to `configs_forgetting/`.
 
 ```bash
 python -m scripts.generate_sampling_study

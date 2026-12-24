@@ -88,10 +88,9 @@ def _filter_kwargs(cls: type, kwargs: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in kwargs.items() if k in accepted}
 
 
-# They score each step on its own points and return the mean of their search distribution
-# (``run_distribution_based``) or the last network (``run_weighted_gd``, SOO only), so they
-# can follow interior points that change during training (a ``problem.sampling`` with
-# ``changes``, such as ``resample``).
+# Optimizers that can train on interior points that change during training, such as
+# ``problem.sampling: resample``. They return the mean of their search distribution or,
+# for Adam and SGD, the last network.
 RESAMPLING_OPTIMIZERS = frozenset(
     {"cmaes", "sep_cmaes", "xnes", "snes", "openes", "pgpe", "lm_maes", "adam", "sgd",
      "sgd_nesterov"}

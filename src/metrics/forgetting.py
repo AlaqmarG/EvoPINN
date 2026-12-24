@@ -30,7 +30,9 @@ class ForgettingProbe:
         self.every = int(every)
         n = objectives.batch.domain_batch.shape[0]
         region = objectives.problem.interior_region()
-        points = UniformPoints().draw(np.random.default_rng([seed, PROBE_STREAM]), n, region)
+        points = UniformPoints().draw(
+            np.random.default_rng([seed, PROBE_STREAM]), n, region
+        )
         self.unseen = objectives.with_domain(points)
         self.losses = jax.jit(objectives.loss_vector)
         self.kept: list[Any] = []
@@ -39,8 +41,8 @@ class ForgettingProbe:
         self.unseen_losses: list[np.ndarray] = []
 
     def __call__(self, step: int, theta: Any) -> None:
-        """Record step ``step`` (1-based) of a solution ``theta`` trained on
-        ``objectives.batch``; only every ``every`` steps, and at step 0."""
+        """Score ``theta`` on every kept batch and the unseen points if ``step`` is a
+        multiple of ``every``. Step 0 is before training."""
         if step % self.every:
             return
         self.kept.append(self.objectives.batch)

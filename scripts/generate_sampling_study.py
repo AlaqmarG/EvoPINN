@@ -1,14 +1,13 @@
-"""Configs for the sampling study: fixed against resampled collocation points.
+"""Configs for the sampling study: fixed against resampled interior points.
 
-Every problem of the ES benchmark, at 256 and 4096 interior points, trained on one fixed
-set or on a new set every 1 or 10 steps, by Adam and the four strongest distribution ES.
-Settings and budgets are those of the ES benchmark's main runs (its settings table, tuned at
-4096 fixed points): 64,000 steps for Adam, 8,000 generations of 128 for the ES.
-All runs of a seed start from the same points. Written to ``configs_sampling/``, which
-``generate_configs.py`` does not clear.
+The six ES benchmark problems at 256 and 4096 interior points, on fixed points or new points
+every 1 or 10 steps, trained by Adam, SNES, PGPE, Sep-CMA-ES and xNES with the settings and
+budgets of the benchmark's main runs (64,000 Adam steps, 8,000 ES generations of 128). All
+runs of a seed start from the same points. Output: ``configs_sampling/``, which
+``generate_configs.py`` leaves alone.
 
-``forgetting`` is a smaller grid with the forgetting probe (``src.metrics.forgetting``) every
-500 steps: three problems at 256 points, Adam and SNES, 5 seeds, 16 probes per run, in ``configs_forgetting/``.
+``forgetting``: reaction, Burgers and Helmholtz at 256 points, Adam and SNES, 5 seeds, with
+the forgetting probe 16 times per run. Output: ``configs_forgetting/``.
 
     python -m scripts.generate_sampling_study [sampling|forgetting]
 """
